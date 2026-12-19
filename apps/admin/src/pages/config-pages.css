@@ -1,0 +1,614 @@
+/*
+ * 配置页（第三批D）：模型/定价与通道/密钥。
+ *
+ * 只在 `.config-page` 根类（以及 portal 的 `.config-portal`）下生效，
+ * 不碰全局样式与 antd 主题变量，白标覆盖继续生效。
+ * 正文 14、标签/操作 13、辅助 12；控件 32 左右。
+ */
+
+.config-page {
+  min-width: 0;
+  font-size: 14px;
+}
+
+/* 工具栏与筛选：动作和筛选分开，放不下时整组换行 */
+.config-page .cfg-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.config-page .cfg-toolbar .cfg-sub {
+  margin-left: auto;
+}
+
+.config-page .cfg-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.config-page .cfg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.config-page .cfg-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.config-page .cfg-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.config-page .cfg-mono {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+/* 宽表只在容器内滚动 */
+.config-page .cfg-table {
+  min-width: 0;
+}
+
+/* 抽屉/弹窗里的分区 */
+.config-page .cfg-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.config-page .cfg-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 表单字段：标签 13、控件 32，Switch 保持内容尺寸不被拉满 */
+.config-page .cfg-form .ant-form-item {
+  margin-bottom: 14px;
+}
+
+.config-page .cfg-form .ant-form-item-label > label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 根内的小号按钮统一 32px / 13px（表格操作列也在这个根里，不会被 portal 隔开） */
+.config-page .ant-btn-sm {
+  height: 32px;
+  font-size: 13px;
+}
+
+.config-page .cfg-grid .ant-switch,
+.config-page .cfg-field .ant-switch {
+  align-self: flex-start;
+}
+
+.config-page .ant-switch {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* 字段网格：靠上对齐，Switch/数字框不会被拉成整列宽 */
+.config-page .cfg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.config-page .cfg-state {
+  padding: 20px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.config-page .cfg-state--error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--danger);
+}
+
+/* footer 由 Drawer 渲染在 body 外（.ant-drawer-footer），所以用 portal 类兜住 */
+.config-portal .cfg-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Key 池添加区：一行放不下时换行，按钮 32 */
+.config-page .cfg-key-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.config-page .cfg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+/* portal 里的抽屉/弹窗：内容区自己滚动，底部操作始终可见 */
+.config-portal .ant-drawer-body {
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.config-portal .ant-drawer-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-l1);
+}
+
+.config-portal .ant-modal-body {
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+}
+
+.config-portal .ant-table-wrapper .ant-table {
+  font-size: 13px;
+}
+
+/* ---------- 分类 / 快捷筛选 / 分组 / 批量操作（模型页） ---------- */
+
+/* 分类分段控件独占一行，与下面的筛选、表格拉开层级 */
+.config-page .cfg-kinds {
+  margin-bottom: 10px;
+}
+
+/* 快捷筛选条：chip 组 + 供应商多选 + 视图切换，放不下整组换行 */
+.config-page .cfg-filterbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.config-page .cfg-chip-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.config-page .cfg-chip-group--grow {
+  flex: 1 1 240px;
+}
+
+.config-page .cfg-chip-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/*
+ * chip：多选、点一下就生效。
+ * 刻意用中性强调（选中 = 更亮的描边 + 淡底），不占品牌青——品牌色留给主按钮与分段选中项。
+ */
+.config-page .cfg-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.config-page .cfg-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-l2, rgba(255, 255, 255, 0.24));
+}
+
+.config-page .cfg-chip[aria-pressed='true'] {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 8%, transparent);
+  border-color: var(--border-l2, rgba(255, 255, 255, 0.24));
+}
+
+.config-page .cfg-chip:focus-visible {
+  outline: 2px solid var(--border-l2, rgba(255, 255, 255, 0.24));
+  outline-offset: 1px;
+}
+
+/* 已选条件回显：跟搜索框同一行，空间不够就整行下移 */
+.config-page .cfg-active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 320px;
+  min-height: 32px;
+}
+
+.config-page .cfg-active-filters .ant-tag {
+  margin: 0;
+}
+
+/* 批量操作条：勾了行才出现，跟表格同宽 */
+.config-page .cfg-batch-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-l2, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 4%, transparent);
+}
+
+.config-page .cfg-batch-count {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.config-page .cfg-batch-fail {
+  color: var(--danger, #ff7875);
+}
+
+/* 分组视图：组头一行说清「谁 · 多少个 · 其中免费几个」 */
+.config-page .cfg-groups .ant-collapse {
+  background: transparent;
+  border: none;
+}
+
+.config-page .cfg-groups .ant-collapse > .ant-collapse-item {
+  border-bottom: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+}
+
+.config-page .cfg-group-title {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.config-page .cfg-group-extra {
+  display: inline-flex;
+  align-items: center;
+}
+
+.config-page .cfg-group-extra .ant-checkbox-wrapper {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ---------- 免费额度页：分区容器 / 字段排版 / 审计表 ---------- */
+
+/*
+ * 分区容器。轮廓与 .cfg-batch-bar 同一套（1px --border-l1 + 8px 圆角），
+ * 这样"工具条 / 提示条 / 分区"在任一配置页看起来是同一块料，而不是三种卡片。
+ * 底色只给 2% 白，不抢表格（表格自己带 antd 底色）。
+ */
+.config-page .cfg-panel {
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 2%, transparent);
+}
+
+/* 分区头：标题左、状态/口径右，放不下就整行换行（不挤压标题） */
+.config-page .cfg-panel-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.config-page .cfg-panel-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-panel-head .cfg-sub {
+  margin-left: auto;
+}
+
+/* 分区说明：12px 次要色（原先这页用内联 11px，跟正文层级打架） */
+.config-page .cfg-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* 一行字段：放不下整组换行，不把控件压窄 */
+.config-page .cfg-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  margin: 12px 0 0;
+}
+
+.config-page .cfg-fields--end {
+  align-items: flex-end;
+}
+
+/* 字段固定宽：控件铺满字段（输入框不会再被 antd 的默认 90px 卡住） */
+.config-page .cfg-field--grow {
+  flex: 1 1 220px;
+}
+
+.config-page .cfg-field--168 {
+  width: 168px;
+}
+
+.config-page .cfg-field--220 {
+  width: 220px;
+}
+
+.config-page .cfg-field > .ant-input-number,
+.config-page .cfg-field > .ant-input,
+.config-page .cfg-field > .ant-input-affix-wrapper {
+  width: 100%;
+}
+
+/* 字段下方的口径说明：12px 三级色，两行以内 */
+.config-page .cfg-field-hint {
+  max-width: 220px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+/* 数字 + 小一号单位：金额/积分统一等宽，单位不跟着一起放大 */
+.config-page .cfg-unit {
+  margin-left: 2px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-value {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* 单用户回显：标签在上、值在下，列宽自适应（1024 视口两列自动折行） */
+.config-page .cfg-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 20px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+}
+
+.config-page .cfg-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.config-page .cfg-fact-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-fact-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 审计表：40px 行高与其它页表格一致，时间不跳位 */
+.config-page .cfg-audit-table .ant-table-tbody > tr > td {
+  height: 40px;
+  padding: 6px 8px;
+}
+
+@media (max-width: 720px) {
+  .config-page .cfg-toolbar .cfg-sub {
+    margin-left: 0;
+  }
+
+  .config-page .cfg-panel-head .cfg-sub {
+    margin-left: 0;
+  }
+}
+
+/* ---------- 案例审核页：工作流形状 / 节点卡 / 安静空态 / 驳回原因 ---------- */
+
+/*
+ * 只补这一页真正缺的三样：形状行（14px 正文）、节点卡（与 .cfg-panel 同一套描边）、
+ * 空态行（一行字 + 刷新按钮，不用插画）。其余块（工具条 / 分区 / 事实格 / 标签条）
+ * 全部复用上面已有的 .cfg-*，不另起视觉语言。
+ */
+.config-page .cfg-review-shape {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.config-page .cfg-review-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 节点卡：1px --border-l1 + 8px 圆角 + 2% 白，与 .cfg-panel / .cfg-batch-bar 同一块料 */
+.config-page .cfg-review-node {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 2%, transparent);
+}
+
+/* 品类 + 标题同一行：品类 12px 三级色在前，标题 13px 正文色在后，放不下先挤标题 */
+.config-page .cfg-review-node-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  min-width: 0;
+}
+
+.config-page .cfg-review-kind {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.config-page .cfg-review-node-title {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* 空态：一行安静说明 + 刷新，不占半屏、不放插画 */
+.config-page .cfg-review-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 16px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 表单内联报错：12px 危险色，贴在字段下面，不整块铺红 */
+.config-page .cfg-review-err {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+/* 统一筛选面板：模型页等把分类 / chip / 搜索收在同一容器内 */
+.config-page .cfg-filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+}
+
+.config-page .cfg-filter-box .cfg-kinds,
+.config-page .cfg-filter-box .cfg-filterbar,
+.config-page .cfg-filter-box .cfg-filters {
+  margin-bottom: 0;
+}
+
+.config-page .cfg-filter-box .cfg-filters {
+  padding-top: var(--space-2, 8px);
+  border-top: 1px solid var(--border-l1, #ffffff12);
+}
+
+/* 可点击行（模型表、案例审核表）给出明确指针反馈 */
+.config-page .cfg-row-clickable {
+  cursor: pointer;
+}
+
+/* 未保存修改提示条（免费额度策略等） */
+.config-page .cfg-dirty-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px) var(--space-3, 12px);
+  margin-top: var(--space-3, 12px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--warning, #f59e0b);
+  border-radius: var(--radius-sm, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 8%, transparent);
+  font-size: var(--fs-label, 13px);
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+/* 单用户余额调整结果预览 */
+.config-page .cfg-adjust-preview {
+  margin-top: var(--space-2, 8px);
+  font-size: var(--fs-label, 13px);
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+  font-variant-numeric: tabular-nums;
+}
+
+.config-page .cfg-adjust-preview strong {
+  color: var(--text-primary, #f5f7fa);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.config-page .cfg-adjust-preview--warn strong {
+  color: var(--danger, #ef4444);
+}
+
+/* 常用驳回原因预设芯片组 */
+.config-page .cfg-preset-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-3, 12px);
+}

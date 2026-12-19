@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    本页是本项目自建的 3D 导演台（不是外部资源包）：three.js 以站点静态文件形式随仓库发布，
+    页面里用 import map 把裸 `three` 指到 ./vendor/three.module.js，所以 studio-app.js 里
+    可以保留标准的 `import ... from 'three'`，无需打包器。
+
+    vendor/ 下的 three.module.js 与 three.core.js 由 integrations/studios/build-bridges.mjs
+    从 apps/client/node_modules/three/build/ 原样拷贝（版本 0.184.0，见根 package 依赖），
+    这两个文件不进版本库，克隆后重新构建即可再生。
+
+    本页只加载 ./studio-app.js（界面 + 渲染 + 宿主通讯，桥接模块由它静态 import）。
+  -->
+  <title>3D 导演台</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d1114; color: #dce5e8; }
+    body { font: 13px/1.5 system-ui, -apple-system, "Noto Sans SC", sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { min-height: 32px; }
+    #app { position: absolute; inset: 0; }
+    .d3d-root { display: grid; grid-template-columns: 190px minmax(0, 1fr) 320px; width: 100%; height: 100%; min-width: 0; background: #0d1114; }
+    .d3d-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-width: 0; min-height: 0; }
+    .d3d-stage-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 15px 20px 12px; border-bottom: 1px solid #1b2228; }
+    .d3d-stage-heading { min-width: 0; }
+    .d3d-title { margin: 0; color: #f0f5f6; font-size: 18px; font-weight: 650; letter-spacing: .02em; }
+    .d3d-hint { margin: 3px 0 0; color: #8f9da5; font-size: 12px; }
+    .d3d-frame { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; margin: 14px 20px; overflow: hidden; }
+    .d3d-canvas { display: block; max-width: 100%; max-height: 100%; background: #111619; border: 1px solid #2a353c; border-radius: 6px; cursor: grab; touch-action: none; }
+    .d3d-canvas:active { cursor: grabbing; }
+    .d3d-viewport-footer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; min-width: 0; padding: 0 20px 10px; }
+    .d3d-status { flex: 1 1 240px; min-width: 0; color: #93a2aa; font-size: 11px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .d3d-backend { flex: 0 1 auto; max-width: 100%; padding: 2px 8px; border: 1px solid #3b3530; border-radius: 5px; color: #d8b46a; background: #1b1a17; font-size: 11px; overflow-wrap: anywhere; }
+    .d3d-backend[data-level='ok'] { color: #65dce3; border-color: #28575b; background: #102023; }
+    .d3d-backend[data-level='error'] { color: #ff9b91; border-color: #67403d; background: #241919; }
+    .d3d-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; background: #111619; border-left: 1px solid #263139; }
+    .d3d-panel-title { margin: 0; padding: 16px 14px 3px; color: #dce5e8; font-size: 13px; font-weight: 650; }
+    .d3d-shot-nav { min-width: 0; min-height: 0; padding-bottom: 14px; overflow-y: auto; background: #101417; border-right: 1px solid #263139; }
+    .d3d-shot-list { display: grid; gap: 5px; margin: 10px 8px 14px; padding: 0; list-style: none; }
+    .d3d-shot-list[role='list'] { list-style: none; }
+    .d3d-shot-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 6px; width: 100%; min-height: 52px; padding: 7px 8px; color: #bdc9ce; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+    .d3d-shot-link:hover, .d3d-shot-item.is-active .d3d-shot-link { background: #172328; border-color: #28575b; }
+    .d3d-shot-id { color: #65dce3; font-size: 11px; font-weight: 650; }
+    .d3d-shot-intent { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    .d3d-shot-state { color: #8998a0; font-size: 10px; }
+    .d3d-shot-nav-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 8px 8px; }
+    .d3d-shot-nav > .d3d-secondary { display: block; width: calc(100% - 16px); margin: 0 8px; }
+    .d3d-section-subtitle { margin: 14px 0 6px; color: #8f9da5; font-size: 12px; font-weight: 600; }
+    .d3d-textarea { display: block; width: 100%; min-height: 76px; margin: 6px 0 14px; padding: 8px; resize: vertical; color: #e2eaed; background: #1b2228; border: 1px solid #35434c; border-radius: 6px; }
+    .d3d-reference-identity { margin: 0 0 14px; padding-left: 20px; color: #a8b6bd; font-size: 11px; overflow-wrap: anywhere; }
+    .d3d-advanced { margin-top: 10px; border-top: 1px solid #263139; }
+    .d3d-advanced > summary { min-height: 44px; padding: 12px 14px; color: #bdc9ce; cursor: pointer; }
+    .d3d-advanced-body { min-width: 0; }
+    .d3d-model-status { margin: 8px 0 14px; color: #93a2aa; font-size: 11px; overflow-wrap: anywhere; }
+    .d3d-model-status[data-level='ok'] { color: #65dce3; }
+    .d3d-model-status[data-level='warn'] { color: #e0b15a; }
+    .d3d-model-status[data-level='error'] { color: #ff9b91; }
+    .d3d-tabs { display: flex; flex: 0 0 auto; margin: 8px 12px 0; overflow-x: auto; border-bottom: 1px solid #2b363e; scrollbar-width: thin; }
+    .d3d-tab { position: relative; flex: 1 0 52px; min-height: 38px; padding: 7px 8px; border: 0; color: #91a0a8; background: transparent; font-weight: 600; cursor: pointer; }
+    .d3d-tab[aria-selected='true'] { color: #65dce3; background: #172328; }
+    .d3d-tab[aria-selected='true']::after { content: ''; position: absolute; inset: auto 7px -1px; border-bottom: 3px solid #2bc5ce; }
+    .d3d-panels { flex: 0 0 auto; min-height: 0; overflow: visible; }
+    .d3d-tabpanel[hidden] { display: none; }
+    .d3d-section { padding: 16px 14px 5px; }
+    .d3d-section-title { margin: 0 0 14px; color: #8f9da5; font-size: 12px; font-weight: 600; }
+    .d3d-field { display: block; margin-bottom: 14px; }
+    .d3d-field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .d3d-field-name { color: #bdc9ce; }
+    .d3d-field-value { color: #65dce3; font-variant-numeric: tabular-nums; }
+    .d3d-slider { display: block; width: 100%; min-height: 28px; margin: 0; accent-color: #2bc5ce; cursor: pointer; }
+    .d3d-select { display: block; width: 100%; min-height: 36px; margin-top: 6px; padding: 5px 8px; color: #e2eaed; background: #1b2228; border: 1px solid #35434c; border-radius: 6px; }
+    .d3d-check { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+    .d3d-check input { width: 18px; height: 18px; margin: 0; accent-color: #2bc5ce; }
+    .d3d-file { display: block; width: 100%; min-height: 36px; margin-top: 6px; color: #a8b6bd; font-size: 12px; }
+    .d3d-file::file-selector-button { min-height: 32px; margin-right: 8px; padding: 5px 9px; color: #dce5e8; background: #1b2228; border: 1px solid #35434c; border-radius: 6px; cursor: pointer; }
+    .d3d-refs { display: grid; gap: 8px; margin-bottom: 14px; }
+    .d3d-refs-empty { margin: 0 0 12px; color: #8998a0; font-size: 12px; }
+    .d3d-ref { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+    .d3d-ref-image { width: 44px; height: 44px; object-fit: cover; border: 1px solid #2b363e; border-radius: 5px; background: #1b2228; }
+    .d3d-ref-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #bdc9ce; font-size: 12px; }
+    .d3d-primary, .d3d-secondary, .d3d-danger, .d3d-ref-remove { min-height: 34px; padding: 6px 12px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: background-color .12s ease, border-color .12s ease, color .12s ease; }
+    .d3d-primary { color: #071416; background: #2bc5ce; border-color: #2bc5ce; font-weight: 650; }
+    .d3d-secondary { color: #dce5e8; background: #1b2228; border-color: #35434c; }
+    .d3d-danger { width: 100%; color: #ff9b91; background: #251a1a; border-color: #74443f; font-weight: 600; }
+    .d3d-ref-remove { min-height: 32px; padding: 4px 8px; color: #b7c4ca; background: transparent; border-color: #35434c; font-size: 11px; }
+    .d3d-primary:hover:not(:disabled) { background: #55d2d9; border-color: #55d2d9; }
+    .d3d-secondary:hover:not(:disabled), .d3d-ref-remove:hover:not(:disabled) { border-color: #2bc5ce; color: #7ce7ed; }
+    .d3d-danger:hover:not(:disabled) { background: #342020; border-color: #c5685f; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .d3d-export-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; border-top: 1px solid #263139; background: #111619; }
+    .d3d-export-bar .d3d-primary { flex: 1 1 220px; }
+    .d3d-export-bar .d3d-secondary { flex: 0 1 auto; }
+    .d3d-edit-dock { flex: 0 0 auto; padding: 12px 14px 14px; border-top: 1px solid #263139; background: #111619; }
+    .d3d-edits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .d3d-edits .d3d-secondary { width: 100%; }
+    /* 完整存档位置、风险与错误保留在文本和 title 中；警告/错误不截断。 */
+    .d3d-save { display: -webkit-box; margin: 10px 0; overflow: hidden; color: #8f9da5; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+    .d3d-save[data-level='warn'], .d3d-save[data-level='error'] { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
+    .d3d-save[data-level='warn'] { color: #e0b15a; }
+    .d3d-save[data-level='error'] { color: #ff9b91; }
+    .d3d-guide { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow-y: auto; color: #dce5e8; background: #111619; border: 1px solid #35434c; border-radius: 10px; }
+    .d3d-guide:modal { overscroll-behavior: contain; }
+    .d3d-guide::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / 65%); }
+    .d3d-guide-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 12px; }
+    .d3d-guide-title { margin: 0; color: #f0f5f6; font-size: 18px; }
+    .d3d-guide-close { flex: 0 0 auto; }
+    .d3d-guide-body { padding: 0 20px 20px; }
+    .d3d-guide-steps { margin: 0; padding-left: 24px; }
+    .d3d-guide-steps li + li { margin-top: 12px; }
+    .d3d-guide-steps strong { color: #f0f5f6; }
+    .d3d-guide-details { margin-top: 18px; border: 1px solid #2b363e; border-radius: 6px; background: #0d1114; }
+    .d3d-guide-details summary { min-height: 40px; padding: 9px 12px; cursor: pointer; }
+    .d3d-guide-details p { margin: 10px 12px; color: #a8b6bd; }
+    :where(button, input, select, summary):focus-visible { outline: 2px solid #7ce7ed; outline-offset: 2px; }
+    @media (max-width: 900px) {
+      .d3d-root { grid-template-columns: 164px minmax(0, 1fr) 260px; }
+      .d3d-stage-header { padding: 12px 14px 10px; }
+      .d3d-frame { margin: 10px 12px; }
+      .d3d-viewport-footer { padding: 0 12px 8px; }
+      .d3d-export-bar { padding: 10px 12px; }
+      .d3d-export-bar .d3d-primary { flex-basis: 170px; }
+    }
+    @media (max-width: 640px) {
+      html, body { overflow: auto; }
+      #app { position: relative; inset: auto; min-height: 100vh; min-height: 100dvh; }
+      .d3d-root { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(460px, 68vh) auto; height: auto; min-height: 100vh; min-height: 100dvh; }
+      .d3d-shot-nav { max-height: 230px; border-right: 0; border-bottom: 1px solid #263139; }
+      .d3d-stage { min-height: 460px; }
+      .d3d-panel { min-height: 420px; border-top: 1px solid #263139; border-left: 0; }
+      .d3d-panels { overflow: visible; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="d3d-guide" class="d3d-guide" aria-labelledby="d3d-guide-title">
+    <header class="d3d-guide-header">
+      <h1 id="d3d-guide-title" class="d3d-guide-title">3D 导演台教程</h1>
+      <form method="dialog">
+        <button class="d3d-secondary d3d-guide-close" value="close" autofocus>关闭教程</button>
+      </form>
+    </header>
+    <div class="d3d-guide-body">
+      <ol class="d3d-guide-steps">
+        <li><strong>选分镜与镜头意图。</strong>先选分镜，再明确镜头意图：主体、动作、情绪和画面重点；后续构图都服务于此。</li>
+        <li><strong>导入模型。</strong>支持 GLB/GLTF/OBJ+MTL/FBX/STL/PLY/DAE，可多选主模型与 sidecar 文件（如材质和纹理）。没有骨骼的静态模型不冒充骨骼摆姿，仅用于静态构图。</li>
+        <li><strong>设置景别、视角与运镜。</strong>先调整景别和视角，再按需设置运镜；用“导出运镜三帧”检查开头、中间、结尾的构图。</li>
+        <li><strong>页内导出后还要宿主回存。</strong>页内导出 PNG 后，还需宿主回存成功才会成为独立画布素材/节点；只打开或阅读教程不会自动生成，也不会扣费。</li>
+      </ol>
+      <details class="d3d-guide-details">
+        <summary>格式、保存与限制说明</summary>
+        <p><strong>模型格式：</strong>支持 GLB/GLTF/OBJ+MTL/FBX/STL/PLY/DAE；多选时请同时带上主模型所需 sidecar 文件。</p>
+        <p><strong>缓存与持久化：</strong>自定义源模型缓存于当前浏览器；只有导出 PNG 并经宿主回存才会持久回存为画布素材。</p>
+        <p><strong>渲染限制：</strong>CPU 软件渲染无阴影、无纹理贴图，复杂模型的预览与导出可能较慢。</p>
+        <p><strong>模型授权：</strong>默认银发少女为用户原创，非 CC0；请按项目授权使用，不要当作公共领域素材再分发。</p>
+      </details>
+    </div>
+  </dialog>
+  <!-- 界面语言：在挂载界面之前把简体中文（或用户手动选的 English）写进本台自己的偏好键
+       huabu.studio.language.director3d，与另外两个工作台同一套约定。 -->
+  <script type="module">
+    import { seedStudioLanguage } from '../language.js'
+    seedStudioLanguage('director3d')
+  </script>
+  <script type="module" src="./studio-app.js"></script>
+</body>
+</html>

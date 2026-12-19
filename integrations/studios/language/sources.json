@@ -1,0 +1,55 @@
+{
+  "$comment": "派生构建的源码输入。tar.gz 由 codeload 按固定 commit 生成；sha256 为本机实测，用于发现输入漂移（换了平台或 codeload 重新打包会不同，见 build-derived.mjs --allow-source-drift）。",
+  "schema": 1,
+  "apps": {
+    "photo": {
+      "product": "PhotoCraft",
+      "repo": "storytold/photocraft",
+      "tag": "v0.17.0",
+      "commit": "b8c3f3aa8e2918032cadc0e042664414a03be333",
+      "tarballUrl": "https://codeload.github.com/storytold/photocraft/tar.gz/b8c3f3aa8e2918032cadc0e042664414a03be333",
+      "tarballSha256": "f594f36c2405d86cd88984d57666f9f698f0d640e8c5e8be1ec88430980ab422",
+      "patch": "integrations/studios/language/patches/photocraft-0.17.0-cjk-language.patch",
+      "siteSubdir": "<work>/photo-site/photocraft-web-0.17.0（由 package.sh 的 zip 解出）",
+      "requires": [
+        "rust",
+        "wasm32-unknown-unknown",
+        "trunk",
+        "python3+fonttools"
+      ]
+    },
+    "film": {
+      "product": "FilmCraft",
+      "repo": "storytold/filmcraft",
+      "tag": "v0.14.0",
+      "commit": "a2d8e9ce269aba9c399e36262522e11456df6fbf",
+      "tarballUrl": "https://codeload.github.com/storytold/filmcraft/tar.gz/a2d8e9ce269aba9c399e36262522e11456df6fbf",
+      "tarballSha256": "a182f46fb5ae847cd7e775d5dfa1fe09a6b4be79f7bfba2cb7cd525e52cd183b",
+      "patch": "integrations/studios/language/patches/filmcraft-0.14.0-cjk-language.patch",
+      "siteSubdir": "<CARGO_TARGET_DIR>/web/dist（cargo xtask web 输出）",
+      "requires": [
+        "rust",
+        "wasm32-unknown-unknown",
+        "wasm-bindgen-cli 0.2.129",
+        "python3+fonttools"
+      ]
+    }
+  },
+  "toolchain": {
+    "$comment": "派生构建记录用/校验用的确切版本。版本变了产物哈希就会变，install-derived --verify 会报差异，需要显式 --accept-drift 重记账。",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "target": "wasm32-unknown-unknown",
+    "trunk": "trunk 0.21.14",
+    "wasm-bindgen": "wasm-bindgen 0.2.129",
+    "fonttools": "fonttools[woff]==4.60.1",
+    "python": "3.14.8"
+  },
+  "setup": [
+    "rustup toolchain install 1.99.0 --profile minimal --target wasm32-unknown-unknown",
+    "cargo install trunk --version 0.21.14 --locked",
+    "cargo install wasm-bindgen-cli --version 0.2.129 --locked",
+    "python3 -m venv .venv && .venv/bin/pip install \"fonttools[woff]==4.60.1\"",
+    "export PYTHON=$PWD/.venv/bin/python"
+  ]
+}

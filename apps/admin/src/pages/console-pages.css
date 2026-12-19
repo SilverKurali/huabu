@@ -1,0 +1,2091 @@
+/*
+ * 后台查询页共享局部样式（第三批C）。
+ *
+ * 只在根 class `.console-page` 下生效，不碰全局样式与主题变量：
+ * 运营页正文 14、必要标签/操作 13、辅助 12；控件 30–34。
+ */
+
+.console-page {
+  min-width: 0;
+}
+
+/* 筛选区：按字段成组，放不下时"标签 + 控件"一起换行 */
+.console-page .cp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.console-page .cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.console-page .cp-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.console-page .cp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* 表格容器：宽表只在这里横向滚动，不把整页拖走 */
+.console-page .cp-table {
+  min-width: 0;
+}
+
+.console-page .cp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .cp-mono {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+}
+
+.console-page .cp-sub {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+.console-page .cp-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+}
+
+.console-page .cp-stale {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--warning, #faad14);
+  border-radius: 8px;
+  background: rgba(250, 173, 20, 0.08);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.console-page .cp-state {
+  padding: 20px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.console-page .cp-pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* 详情抽屉：分区标题 + 14px 正文 */
+.console-page .cp-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.console-page .cp-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.console-page .cp-detail-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.console-page .cp-error-text {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 4%, transparent);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* 用量汇总卡片 */
+/* 汇总卡片：宽屏 4 列；≤1200 形成平衡的 2×2；更窄单列。只改列数，不缩字号 */
+.console-page .cp-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1200px) {
+  .console-page .cp-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .console-page .cp-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.console-page .cp-stat {
+  padding: 14px 16px;
+  border: 1px solid var(--border-l1);
+  border-radius: 12px;
+  background: var(--surface-panel, var(--float-bg, #191e22));
+  min-width: 0;
+}
+
+.console-page .cp-stat-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.console-page .cp-stat-value {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .cp-stat-value--warn {
+  color: var(--danger);
+}
+
+.console-page .cp-stat-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+/* 每日趋势：容器自己横向滚动，日期 12px 不被压成 9px */
+.console-page .cp-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 132px;
+  padding: 8px 2px 0;
+  border-bottom: 1px solid var(--border-l1);
+  overflow-x: auto;
+}
+
+/* 最小 44px：12px 的 "10-31" 约 33px，26px 会跟相邻日期碰字 */
+.console-page .cp-bar-col {
+  flex: 1 0 44px;
+  max-width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 120px;
+}
+
+.console-page .cp-bar {
+  width: 70%;
+  border-radius: 3px 3px 0 0;
+  background: var(--brand);
+}
+
+.console-page .cp-bar--bad {
+  background: var(--danger);
+}
+
+.console-page .cp-bar-date {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* 用量卡片 */
+.console-page .cp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.console-page .cp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border-l1);
+  border-radius: 12px;
+  background: var(--surface-panel, var(--float-bg, #191e22));
+  min-width: 0;
+}
+
+.console-page .cp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.console-page .cp-card-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.console-page .cp-card-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-page .cp-metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.console-page .cp-metric-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.console-page .cp-metric-value {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .cp-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-l1);
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .console-page .cp-actions {
+    margin-left: 0;
+  }
+}
+
+/* 展开的变更 JSON：至少 12px，长中文/ID 换行不撑破表格 */
+.console-page .cp-json {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}
+
+/*
+ * 本批范围内的控件高度：antd size="small" 默认 24px，
+ * 运营页的刷新/查询/导出/详情/复制统一到 32px（30–34 区间）。
+ * 只在 .console-page 根内生效，不影响其它页面。
+ */
+.console-page .ant-btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* 详情字段：标签 13、正文 14（抽屉 portal 到 body，靠自带根类命中） */
+.console-page .cp-field-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.console-page .cp-field-label {
+  flex: 0 0 auto;
+  min-width: 64px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.console-page .cp-field-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* 详情块内的小标题与复制按钮同一行 */
+.console-page .cp-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 任务页：汇总条 / 分类 tab / 快捷筛选 / 分组（运营先看"哪类多、哪类老坏"） ---------- */
+
+/* 分类分段控件与下面的筛选、表格拉开层级 */
+.console-page .cp-kinds {
+  margin-bottom: 10px;
+}
+
+/* 顶部汇总条：本窗口任务数 / 失败率 / P50·P95 / 失败 Top 错误码 */
+.console-page .cp-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-l1);
+  border-radius: 12px;
+  background: var(--surface-panel, var(--float-bg, #191e22));
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.console-page .cp-kpi {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.console-page .cp-kpi-num {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .cp-kpi-num--warn {
+  color: var(--danger);
+}
+
+.console-page .cp-kpi-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* 已选条件回显：跟搜索框同一行，放不下整组换行 */
+.console-page .cp-active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 320px;
+  min-height: 32px;
+}
+
+.console-page .cp-active-filters .ant-tag {
+  margin: 0;
+}
+
+.console-page .cp-err-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 错误码标签：可点的 chip，等宽字体，长错误码换行不撑破 */
+.console-page .cp-err-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.console-page .cp-err-tag:hover {
+  color: var(--text-primary);
+  border-color: var(--border-l2, rgba(255, 255, 255, 0.24));
+}
+
+.console-page .cp-err-tag[aria-pressed='true'] {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 8%, transparent);
+  border-color: var(--border-l2, rgba(255, 255, 255, 0.24));
+}
+
+.console-page .cp-err-tag:focus-visible {
+  outline: 2px solid var(--border-l2, rgba(255, 255, 255, 0.24));
+  outline-offset: 1px;
+}
+
+.console-page .cp-err-count {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 快捷筛选条：chip 组 + 下拉，放不下整组换行 */
+.console-page .cp-filterbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.console-page .cp-chip-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.console-page .cp-chip-group--grow {
+  flex: 1 1 200px;
+}
+
+.console-page .cp-chip-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/*
+ * chip：多选、点一下就生效。
+ * 选中 = 更亮的描边 + 淡底（中性强调），不占品牌青——品牌色留给查询主按钮与分段选中项。
+ */
+.console-page .cp-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-l1, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.console-page .cp-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-l2, rgba(255, 255, 255, 0.24));
+}
+
+.console-page .cp-chip[aria-pressed='true'] {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 8%, transparent);
+  border-color: var(--border-l2, rgba(255, 255, 255, 0.24));
+}
+
+.console-page .cp-chip:focus-visible {
+  outline: 2px solid var(--border-l2, rgba(255, 255, 255, 0.24));
+  outline-offset: 1px;
+}
+
+/* 自定义时间窗的两个日期框 */
+.console-page .cp-date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.console-page .cp-date-range .ant-input {
+  width: 128px;
+  font-size: 13px;
+}
+
+/* 分组视图：组头一行说清「谁 · 多少个 · 失败几个」，点一下折叠 */
+.console-page .cp-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.console-page .cp-group {
+  border: 1px solid var(--border-l1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.console-page .cp-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary, #f5f7fa) 3%, transparent);
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+
+.console-page .cp-group-head[aria-expanded='true'] {
+  border-bottom-color: var(--border-l1);
+}
+
+.console-page .cp-group-head:focus-visible {
+  outline: 2px solid var(--border-l2, rgba(255, 255, 255, 0.24));
+  outline-offset: -2px;
+}
+
+.console-page .cp-group-caret {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.console-page .cp-group-title {
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-page .cp-group-meta {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .cp-group-fail {
+  color: var(--danger);
+}
+
+/* 底部：总数（≥N 上限）+ 加载更多 */
+.console-page .cp-loadmore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+/* 降级说明：接口没上线时如实告诉运营哪些筛选只作用于已加载的行 */
+.console-page .cp-degraded {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--warning, #faad14);
+  border-radius: 8px;
+  background: rgba(250, 173, 20, 0.08);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* 空窗口引导：窗口内没任务时不说"没有符合条件的任务"，而是给一句能看懂的话 + 一键放宽 */
+.console-page .cp-empty-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  padding: 20px 16px;
+  border: 1px dashed var(--border-l2);
+  border-radius: 10px;
+  background: var(--surface-panel);
+}
+
+.console-page .cp-empty-guide .cp-empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.console-page .cp-empty-guide .cp-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ===========================================================================
+ * 工作台（#/workspace）L1–L4
+ *
+ * 只在根 class `.dash-page` 下生效，不碰全局样式与主题变量。
+ * 版式契约：内容左右内边距由 METRICS.contentPadding 给，卡片间距一律 16px；
+ * 字号只有四级 —— 卡片标题 13 / 主数值 28 / 副行 12 / 表格正文 14。
+ * 颜色一律走令牌（--brand / --success / --warning / --danger / --text-*）：
+ * 品牌青全屏只有两处可见强调 —— 任务数卡片左侧色条 + 消耗曲线本体，
+ * 其余（失败/取消/昨日同期/流失）用语义色与中性灰，避免"到处发光"。
+ * 卡片无投影（设计合约：石墨中性表面 + 单一品牌青）。
+ * 图表都是内联 SVG（viewBox + preserveAspectRatio），不引第三方图表库。
+ * ========================================================================= */
+
+/* 页面纵向节奏：卡片之间统一 16px */
+.dash-page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+/* ---------- 顶部：时间窗 / 更新时间 / 刷新 ---------- */
+
+.dash-page .dash-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dash-page .dash-windows {
+  display: inline-flex;
+  border: 1px solid var(--border-l1);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.dash-page .dash-window-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 5px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dash-page .dash-window-btn + .dash-window-btn {
+  border-left: 1px solid var(--border-l1);
+}
+
+.dash-page .dash-window-btn[aria-pressed='true'] {
+  background: var(--controls-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.dash-page .dash-updated {
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-page .dash-alert {
+  margin: 0;
+}
+
+.dash-page .dash-loading {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* 刷新失败条 */
+.dash-page .dash-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-md, 8px);
+  background: var(--float-bg);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.dash-page .dash-strip__label {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dash-page .dash-strip__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-strip__retry {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+/* ---------- 卡片基座（KPI / 图表 / 待办 / 漏斗共用同一张皮） ---------- */
+
+.dash-page .dash-card {
+  /* --surface-raised 来自设计合约 tokens.css；后台主题没注入时退回 --float-bg */
+  background: var(--surface-raised, var(--float-bg));
+  border: 1px solid var(--border-l1);
+  border-radius: var(--radius-panel, 14px);
+  padding: 16px 18px;
+  min-width: 0;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+/* ---------- L1 决策条：四卡等宽等高，窄屏 2 列 / 1 列 ---------- */
+
+.dash-page .dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4, 16px);
+  align-items: stretch;
+}
+
+@media (max-width: 1200px) {
+  .dash-page .dash-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dash-page .dash-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dash-page .dash-card--kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dash-page .dash-card--static {
+  cursor: default;
+}
+
+.dash-page button.dash-card--kpi:hover {
+  border-color: var(--border-l2);
+}
+
+.dash-page button.dash-card--kpi:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* 品牌青可见强调 ①：任务数卡片的左侧色条（全屏仅此一处 + 消耗曲线） */
+.dash-page .dash-card--kpi[data-accent='brand'] {
+  border-left: 2px solid var(--brand);
+}
+
+/* 四级字号 —— 标题 13 */
+.dash-page .dash-card__label {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 主数值 28，单位 16 跟在后面不换行；太长先缩字号再省略号（title 里有全量） */
+.dash-page .dash-card__value {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.dash-page .dash-card__unit {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 副行 12：涨跌只用一处彩色文字，其余中性 */
+.dash-page .dash-card__delta {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* 溢出时先压缩「对比昨日」这类前缀，百分比永远完整 */
+.dash-page .dash-card__delta-prefix {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-page .dash-card__delta-value {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-page .dash-card__delta.is-up {
+  color: var(--success);
+}
+
+.dash-page .dash-card__delta.is-down {
+  color: var(--danger);
+}
+
+.dash-page .dash-card__meta {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-spark {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin-top: 2px;
+}
+
+/* ---------- L2 待办队列 ---------- */
+
+.dash-page .dash-todo {
+  min-width: 0;
+}
+
+.dash-page .dash-todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dash-page .dash-todo__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-l1);
+}
+
+.dash-page .dash-todo__row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dash-page .dash-todo__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+.dash-page .dash-todo__row[data-severity='high'] .dash-todo__dot {
+  background: var(--danger);
+}
+
+.dash-page .dash-todo__row[data-severity='medium'] .dash-todo__dot {
+  background: var(--warning);
+}
+
+.dash-page .dash-todo__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dash-page .dash-todo__title {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-todo__meta {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-todo__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.dash-page .dash-todo__action {
+  appearance: none;
+  border: 1px solid var(--border-l1);
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 3px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dash-page .dash-todo__action:hover {
+  border-color: var(--border-l2);
+  color: var(--text-primary);
+}
+
+.dash-page .dash-todo__action[data-kind='dismiss'] {
+  border-color: transparent;
+  color: var(--text-tertiary);
+}
+
+.dash-page .dash-todo__action[data-kind='dismiss']:hover {
+  color: var(--text-primary);
+}
+
+/* ---------- L3 图表区：两列，卡片高度按内容收紧 ---------- */
+
+.dash-page .dash-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4, 16px);
+  /* 关键：不要 stretch，否则空表会被旁边的高卡片撑成大坑 */
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .dash-page .dash-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dash-page .dash-chart {
+  min-width: 0;
+}
+
+.dash-page .dash-chart--wide {
+  grid-column: 1 / -1;
+}
+
+/* 右列堆叠：漏斗 + 供应商，和左侧 10 行模型表高度接近，避免大块留白 */
+.dash-page .dash-charts__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+  min-width: 0;
+}
+
+.dash-page .dash-chart-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+.dash-page .dash-chart-title {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.dash-page .dash-chart-unit {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dash-page .dash-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.dash-page .dash-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.dash-page .dash-swatch {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--text-tertiary);
+}
+
+.dash-page .dash-swatch[data-tone='success'] {
+  background: var(--success);
+}
+
+.dash-page .dash-swatch[data-tone='danger'] {
+  background: var(--danger);
+}
+
+.dash-page .dash-swatch[data-tone='muted'] {
+  background: var(--text-tertiary);
+  opacity: 0.55;
+}
+
+/* 品牌青可见强调 ②：消耗曲线本体（图例同样） */
+.dash-page .dash-swatch[data-tone='brand'] {
+  background: var(--brand);
+}
+
+.dash-page .dash-swatch[data-tone='dashed'] {
+  width: 12px;
+  height: 0;
+  border-radius: 0;
+  background: none;
+  border-top: 1.5px dashed var(--text-tertiary);
+}
+
+/* ---------- L3-3 排行表：固定 5 列、行高 40、名称省略号 ---------- */
+
+.dash-page .dash-rank {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dash-page .dash-rank th {
+  padding: 0 8px 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-page .dash-rank th:not(:first-child),
+.dash-page .dash-rank td:not(:first-child) {
+  text-align: right;
+}
+
+.dash-page .dash-rank td {
+  height: 40px;
+  padding: 0 8px;
+  border-top: 1px solid var(--border-l1);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-page .dash-rank th:first-child,
+.dash-page .dash-rank td:first-child {
+  padding-left: 0;
+}
+
+.dash-page .dash-rank th:last-child,
+.dash-page .dash-rank td:last-child {
+  padding-right: 0;
+}
+
+/* 名称格：名字占满剩余宽度并在超长时省略号，右侧「已停用」标固定不被挤掉 */
+.dash-page .dash-rank__cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dash-page .dash-rank__name {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 只有 enabled === false 才出现；enabled 为 null（未知）不渲染 */
+.dash-page .dash-rank__tag {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  border: 1px solid var(--border-l2);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* 失败率 > 10% 的行：只把该列染红 + 一个小标，不整行铺红 */
+.dash-page .dash-rank tr[data-risk='high'] td:nth-child(3) {
+  color: var(--danger);
+}
+
+.dash-page .dash-risk {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid var(--danger);
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--danger);
+}
+
+/* ---------- L4 漏斗 ---------- */
+
+.dash-page .dash-funnel {
+  min-width: 0;
+}
+
+/* 漏斗用定尺 DOM 行：字号/行高不随卡片宽度放大，只有横条按比例伸缩。
+   之前是 SVG + preserveAspectRatio，宽屏下整块被等比放大，一屏放不下四行。 */
+.dash-page .dash-funnel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dash-page .dash-funnel-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 48px 128px;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  min-height: 28px;
+  font-size: var(--fs-meta, 12px);
+}
+
+.dash-page .dash-funnel-label {
+  color: var(--text-secondary, #b2bbc5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-page .dash-funnel-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-raised, rgba(255, 255, 255, 0.06));
+  overflow: hidden;
+}
+
+.dash-page .dash-funnel-bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 4px;
+  background: var(--text-tertiary, #89949f);
+  opacity: 0.45;
+}
+
+.dash-page .dash-funnel-bar.is-success {
+  background: var(--success, #22c55e);
+  opacity: 0.75;
+}
+
+.dash-page .dash-funnel-count {
+  color: var(--text-primary, #f5f7fa);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.dash-page .dash-funnel-delta {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- 降级时保留的「失败集中的模型」 ---------- */
+
+.dash-page .dash-failmodel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-l1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.dash-page .dash-failmodel:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dash-page .dash-failmodel__name {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-failmodel__id {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-page .dash-failmodel__stat {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.dash-page .dash-failmodel__action {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* ---------- 空态：不占半屏 ---------- */
+
+.dash-page .dash-empty {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  padding: 6px 0;
+}
+
+.dash-page .dash-notice {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  padding: 4px 0;
+}
+
+/* ============================================================
+   用量统计（pages/Usage.tsx + UsageCards.tsx）
+   - 品牌青只出现 2 处：主图「成功」柱、月度预算进度条；其余走中性令牌与语义色。
+   - 图表是内联 SVG（无图表库），颜色只能来自这里的 CSS 变量。
+   ============================================================ */
+
+.console-page .usage-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.console-page .usage-header-extra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- 时间窗工具条 ---------- */
+
+.console-page .usage-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.console-page .usage-toolbar-right {
+  margin-left: auto;
+}
+
+.console-page .usage-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 回落提示 ---------- */
+
+.console-page .usage-fallback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-l1);
+  background: var(--surface-panel, var(--float-bg, #191e22));
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* ---------- KPI ---------- */
+
+.console-page .usage-kpis {
+  gap: 12px;
+}
+
+.console-page .usage-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.console-page .usage-kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.console-page .usage-kpi-unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.console-page .usage-kpi-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.console-page .usage-delta {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.console-page .usage-delta--up {
+  color: var(--warning, #faad14);
+}
+
+.console-page .usage-delta--down {
+  color: var(--text-secondary);
+}
+
+.console-page .usage-delta--flat {
+  color: var(--text-tertiary);
+}
+
+.console-page .usage-spark {
+  width: 96px;
+  height: 26px;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.console-page .usage-spark--empty {
+  display: block;
+}
+
+.console-page .usage-spark-line {
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.console-page .usage-spark-dot {
+  fill: var(--text-secondary);
+}
+
+/* ---------- 栅格：主区 + 右侧栏 ---------- */
+
+.console-page .usage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.console-page .usage-main,
+.console-page .usage-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.console-page .usage-panel {
+  border: 1px solid var(--border-l1);
+  border-radius: 10px;
+  background: var(--surface-panel, var(--float-bg, #191e22));
+  padding: 12px 14px 14px;
+}
+
+.console-page .usage-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.console-page .usage-panel-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.console-page .usage-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 主图 ---------- */
+
+.console-page .usage-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.console-page .usage-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.console-page .usage-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.console-page .usage-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.console-page .usage-legend-dot--ok {
+  background: var(--brand);
+}
+
+.console-page .usage-legend-dot--bad {
+  background: var(--danger);
+}
+
+.console-page .usage-legend-line {
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--warning, #faad14);
+  display: inline-block;
+}
+
+.console-page .usage-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.console-page .usage-chart-grid {
+  stroke: var(--border-l1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.console-page .usage-chart-axis {
+  fill: var(--text-tertiary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .usage-chart-bar {
+  transition: opacity 0.12s ease;
+}
+
+.console-page .usage-chart-col:hover .usage-chart-bar {
+  opacity: 0.78;
+}
+
+.console-page .usage-chart-bar--ok {
+  fill: var(--brand);
+}
+
+.console-page .usage-chart-bar--bad {
+  fill: var(--danger);
+}
+
+.console-page .usage-chart-spend {
+  stroke: var(--warning, #faad14);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.console-page .usage-chart-spend-dot {
+  fill: var(--warning, #faad14);
+}
+
+/* ---------- 占比条 ---------- */
+
+.console-page .usage-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.console-page .usage-share-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  /* 40px 时 33% 只有 13px，条子看着像装饰；给到 72px 才看得出「三分之一」 */
+  min-width: 72px;
+  border-radius: 3px;
+  background: var(--surface-raised, rgba(255, 255, 255, 0.06));
+  overflow: hidden;
+}
+
+.console-page .usage-share-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--text-tertiary);
+}
+
+.console-page .usage-share-text {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ---------- 表格 ---------- */
+
+.console-page .usage-table .ant-table {
+  background: transparent;
+}
+
+/* 列宽固定 + 单元格裁剪：长模型名 / 供应商名一律省略号，完整名字看 title */
+.console-page .usage-table--fixed table {
+  table-layout: fixed;
+}
+
+.console-page .usage-table--fixed .ant-table-cell {
+  overflow: hidden;
+}
+
+.console-page .usage-table--fixed .usage-name {
+  display: block;
+  max-width: none;
+  vertical-align: baseline;
+}
+
+.console-page .usage-name {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 260px;
+  vertical-align: bottom;
+}
+
+.console-page .usage-kind {
+  font-size: 11px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-l1);
+  border-radius: 4px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+.console-page .usage-fail {
+  white-space: nowrap;
+  color: var(--danger);
+}
+
+.console-page .usage-sub-inline {
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.console-page .usage-help {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  border-bottom: 1px dashed var(--border-l2);
+  cursor: help;
+}
+
+/* ---------- 侧栏列表 ---------- */
+
+.console-page .usage-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.console-page .usage-rail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.console-page .usage-rail-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.console-page .usage-rail-row-head .usage-name {
+  max-width: 150px;
+}
+
+.console-page .usage-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+/* ---------- 月度预算 ---------- */
+
+.console-page .usage-budget-line {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.console-page .usage-budget-used {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.console-page .usage-budget-track {
+  margin: 8px 0 6px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-raised, rgba(255, 255, 255, 0.06));
+  overflow: hidden;
+}
+
+.console-page .usage-budget-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--brand);
+}
+
+.console-page .usage-budget-fill[data-over='true'] {
+  background: var(--danger);
+}
+
+.console-page .usage-budget-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+.console-page .usage-budget-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* ---------- 卡片视图 ---------- */
+
+.console-page .usage-cards {
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+}
+
+.console-page .usage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.console-page .usage-card-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---------- 空态 / 骨架 / 说明 ---------- */
+
+.console-page .usage-empty-inline {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 6px 0;
+}
+
+.console-page .usage-empty-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 48px 16px;
+  border: 1px dashed var(--border-l1);
+  border-radius: 10px;
+  background: var(--surface-panel, var(--float-bg, #191e22));
+}
+
+.console-page .usage-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.console-page .usage-empty-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.console-page .usage-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.console-page .usage-skeleton-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.console-page .usage-skeleton-block {
+  border-radius: 10px;
+  background: var(--surface-raised, rgba(255, 255, 255, 0.06));
+  min-height: 96px;
+  animation: usage-pulse 1.4s ease-in-out infinite;
+}
+
+.console-page .usage-skeleton-chart {
+  min-height: 220px;
+}
+
+.console-page .usage-notes {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes usage-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-page .usage-skeleton-block {
+    animation: none;
+  }
+  .console-page .usage-chart-bar {
+    transition: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .console-page .usage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .console-page .usage-skeleton-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .console-page .usage-skeleton-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .console-page .usage-kpi-value {
+    font-size: 22px;
+  }
+  .console-page .usage-spark {
+    width: 72px;
+  }
+}
+
+/* ---------- 统一筛选面板（任务日志等） ---------- */
+.console-page .cp-filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+}
+
+.console-page .cp-filter-box .cp-kinds,
+.console-page .cp-filter-box .cp-filterbar,
+.console-page .cp-filter-box .cp-filters {
+  margin-bottom: 0;
+}
+
+.console-page .cp-filter-box .cp-filters {
+  padding-top: var(--space-2, 8px);
+  border-top: 1px solid var(--border-l1, #ffffff12);
+}
+
+/* ---------- 账本体检：可点击规则列表与卡片 ---------- */
+.console-page .lh-list {
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+  overflow: hidden;
+}
+
+.console-page .lh-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: 10px var(--space-4, 16px);
+  border: none;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-label, 13px);
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.console-page .lh-row:first-child {
+  border-top: none;
+}
+
+.console-page .lh-row:hover {
+  background: var(--surface-hover, #ffffff0f);
+}
+
+.console-page .lh-row:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.console-page .lh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-l3, #ffffff2b);
+  flex: 0 0 auto;
+}
+
+.console-page .lh-row-title {
+  font-weight: var(--font-weight-medium, 500);
+  flex: 0 0 auto;
+}
+
+.console-page .lh-severity {
+  font-size: var(--fs-meta, 12px);
+  flex: 0 0 auto;
+}
+
+.console-page .lh-row-hint {
+  margin-left: auto;
+  margin-right: var(--space-2, 8px);
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-page .lh-affordance {
+  flex: 0 0 auto;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+  transition: color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.console-page .lh-row:hover .lh-affordance,
+.console-page .lh-card:hover .lh-affordance {
+  color: var(--text-primary, #f5f7fa);
+}
+
+.console-page .lh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-items: stretch;
+  gap: var(--space-3, 12px);
+}
+
+.console-page .lh-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  transition:
+    background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.console-page .lh-card--empty {
+  border-color: var(--border-l1, #ffffff12);
+  opacity: 0.78;
+}
+
+.console-page .lh-card:hover {
+  background: var(--surface-hover, #ffffff0f);
+  border-color: var(--border-l3, #ffffff2b);
+  opacity: 1;
+}
+
+.console-page .lh-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.console-page .lh-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.console-page .lh-card-title {
+  font-size: var(--fs-label, 13px);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.console-page .lh-card-head .lh-severity {
+  margin-left: auto;
+}
+
+.console-page .lh-card-count {
+  margin-top: var(--space-2, 8px);
+  font-size: var(--fs-page-title, 22px);
+  font-weight: var(--font-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.console-page .lh-card--empty .lh-card-count {
+  color: var(--text-tertiary, #89949f);
+}
+
+.console-page .lh-card-unit {
+  font-size: var(--fs-meta, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.console-page .lh-card-hint {
+  margin-top: var(--space-1, 4px);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.console-page .lh-card-foot {
+  margin-top: auto;
+  padding-top: var(--space-2, 8px);
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,0 +1,363 @@
+/*
+ * 视频剪辑条弹窗样式：只引用主题变量。
+ */
+
+.vc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.5);
+}
+.vc-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 640px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: var(--space-4, 16px);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: var(--elev-flat, none);
+}
+.vc-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.vc-state {
+  padding: var(--space-4, 16px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-body, 14px);
+  text-align: center;
+}
+.vc-error {
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--danger, #ef4444);
+  border-radius: var(--radius-control, 10px);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-body, 14px);
+}
+.vc-video {
+  width: 100%;
+  max-height: 320px;
+  border-radius: var(--radius-control, 10px);
+  background: #000;
+}
+.vc-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+.vc-timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-timeline-length {
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font-weight: 600;
+}
+.vc-timeline input[type='range'] {
+  width: 100%;
+  accent-color: var(--brand, #04caf6);
+}
+.vc-notice {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--warning, #f59e0b);
+  font-size: var(--fs-body, 14px);
+}
+.vc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2, 8px);
+}
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.vc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.vc-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+.vc-btn--quiet {
+  border-color: var(--stroke-subtle, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+/* 剪辑条工具栏（整数秒吸附 / 循环选区 / 精确模式） */
+.vc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+.vc-toggle {
+  min-height: var(--control-h-compact, 32px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.vc-toggle:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.vc-toggle--on {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 14%, transparent);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+/* 精确模式：数字输入 */
+.vc-precise {
+  display: flex;
+  gap: var(--space-3, 12px);
+}
+.vc-precise-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  flex: 1;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-precise-field input {
+  min-height: var(--control-h-compact, 32px);
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-body, 14px);
+}
+/* 移动选区（整体平移，保持长度） */
+.vc-shift {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+.vc-shift-label {
+  flex: 1;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  text-align: center;
+}
+/* AI 智能剪辑 */
+.vc-ai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+.vc-ai-row {
+  display: flex;
+  gap: var(--space-2, 8px);
+}
+.vc-ai-input {
+  flex: 1;
+  min-height: var(--control-h-compact, 32px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-body, 14px);
+}
+.vc-ai-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px);
+}
+.vc-ai-seg {
+  min-height: var(--space-6, 24px);
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-chip, 6px);;
+  background: transparent;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.vc-ai-seg:hover {
+  background: color-mix(in srgb, var(--brand, #04caf6) 12%, transparent);
+}
+.vc-srt-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-srt-file-row input[type='file'] {
+  flex: 1;
+  min-width: 180px;
+  font: inherit;
+}
+.vc-srt-file-name,
+.vc-srt-help,
+.vc-srt-block {
+  margin: 0;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-srt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  padding-top: var(--space-2, 8px);
+  border-top: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.vc-srt-warning {
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-label, 13px);
+}
+.vc-srt-list,
+.vc-srt-cues,
+.vc-srt-removed ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vc-srt-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+}
+.vc-srt-item-head,
+.vc-srt-item-actions,
+.vc-srt-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+.vc-srt-item-head {
+  justify-content: space-between;
+}
+.vc-srt-item-actions .vc-btn {
+  min-height: var(--space-6, 24px);
+  padding: 0 var(--space-2, 8px);
+}
+.vc-srt-reason,
+.vc-srt-save {
+  margin: 0;
+  font-size: var(--fs-body, 14px);
+}
+.vc-srt-cues {
+  gap: var(--space-1, 4px);
+  padding-left: var(--space-3, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-label, 13px);
+}
+.vc-srt-save {
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-srt-save--saved {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.vc-srt-save--rejected,
+.vc-srt-save--not-inserted,
+.vc-srt-save--aborted {
+  color: var(--danger, #ef4444);
+}
+/* 结果未知不是失败：是"需要你来对账"，用警示色而不是错误色 */
+.vc-srt-save--unknown {
+  color: var(--warning, #f59e0b);
+}
+.vc-srt-reconcile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px dashed var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+}
+.vc-srt-reconcile p {
+  margin: 0;
+}
+.vc-srt-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 素材名可能很长：文字可收缩可换行，按钮不被挤出容器 */
+.vc-srt-candidates li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+.vc-srt-candidates li > span {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.vc-srt-removed h3 {
+  margin: 0 0 var(--space-2, 8px);
+  font-size: var(--fs-body, 14px);
+}
+.vc-srt-removed li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+.vc-visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

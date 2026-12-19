@@ -1,0 +1,111 @@
+diff -ruN --label a/filmcraft --label b/filmcraft a/filmcraft b/filmcraft
+--- a/filmcraft
++++ b/filmcraft
+@@ -77,5 +77,6 @@
+     "Url",
+     "UrlSearchParams",
+     "Window",
++    "Storage",
+     "WritableStream",
+ ] }
+diff -ruN --label a/filmcraft --label b/filmcraft a/filmcraft b/filmcraft
+--- a/filmcraft
++++ b/filmcraft
+@@ -124,6 +124,28 @@
+ 
+ /// Entry point (called by the page's bootstrap script once the wasm module is instantiated).
+ #[wasm_bindgen]
++/// Key the page keeps the preferences JSON under (the same document the desktop build writes to
++/// `preferences.json`).
++const PREFS_KEY: &str = "filmcraft.preferences";
++
++fn local_storage() -> Option<web_sys::Storage> {
++    web_sys::window()?.local_storage().ok().flatten()
++}
++
++fn prefs_from_storage() -> Option<filmcraft_engine::autosave::Preferences> {
++    let text = local_storage()?.get_item(PREFS_KEY).ok().flatten()?;
++    // A corrupt value must not brick the page: an unreadable store means the defaults.
++    serde_json::from_str(&text).ok()
++}
++
++fn store_prefs(text: &str) {
++    if let Some(store) = local_storage() {
++        if let Err(e) = store.set_item(PREFS_KEY, text) {
++            log::warn!("couldn't save the preferences: {e:?}");
++        }
++    }
++}
++
+ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+     let t0 = web_time::Instant::now();
+@@ -172,6 +194,13 @@
+                 });
+                 webcodecs::install();
+                 let mut session = Session::new(Arc::new(fs::WebServices));
++                // Work5: preferences live in the page's localStorage (this build has no file
++                // system), so the interface language and every other setting survive a reload and
++                // a change made in Settings ▸ General is remembered.
++                if let Some(prefs) = prefs_from_storage() {
++                    session.prefs = prefs;
++                }
++                session.prefs_store = Some(std::sync::Arc::new(store_prefs));
+                 let mut toast = None;
+                 if let Some((name, bytes)) = recovered {
+                     let path = format!("/recovered/{name}");
+diff -ruN --label a/filmcraft --label b/filmcraft a/filmcraft b/filmcraft
+--- a/filmcraft
++++ b/filmcraft
+@@ -451,6 +451,9 @@
+     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
+     pub prefs: autosave::Preferences,
+     pub prefs_path: Option<std::path::PathBuf>,
++    /// Where a frontend with no file system keeps the preferences (the web page: `localStorage`).
++    /// Consulted only when `prefs_path` is `None`, so a desktop build is unaffected.
++    pub prefs_store: Option<Arc<dyn Fn(&str) + Send + Sync>>,
+     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
+     pub persistence: Option<autosave::Persistence>,
+     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
+@@ -571,6 +574,7 @@
+             export_offline: Default::default(),
+             prefs: Default::default(),
+             prefs_path: None,
++            prefs_store: None,
+             persistence: None,
+             loaded_schema: filmcraft_format::SCHEMA_VERSION,
+             previews: Arc::new(previews::PreviewStore::temp()),
+@@ -717,7 +721,14 @@
+         }
+         match &self.prefs_path {
+             Some(path) => self.prefs.save(path),
+-            None => Ok(()),
++            None => {
++                if let Some(store) = &self.prefs_store
++                    && let Ok(text) = serde_json::to_string(&self.prefs)
++                {
++                    store(&text);
++                }
++                Ok(())
++            }
+         }
+     }
+ 
+diff -ruN --label a/filmcraft --label b/filmcraft a/filmcraft b/filmcraft
+--- a/filmcraft
++++ b/filmcraft
+@@ -51,9 +51,11 @@
+         let [family, style, file, scripts, ..] = f.as_slice() else {
+             return Err(format!("malformed manifest line: {line}"));
+         };
+-        if wasm && !(*family == "BIZ UDPGothic" && *style == "Regular") {
+-            continue;
+-        }
++        // Work5 derived build: the web page is Chinese, has no system fonts and needs the Chinese
++        // fallback face embedded. `CRAFT_FONTS_DIR` points at a folder holding exactly the faces
++        // this build may embed (see integrations/studios/language/), so `family` is not filtered
++        // here; `wasm` stays bound for the size report above.
++        let _ = wasm;
+         let path = dir.join(file).canonicalize().map_err(|e| format!("{file}: {e}"))?;
+         println!("cargo::rerun-if-changed={}", path.display());
+         let scripts: Vec<String> = scripts.split(',').map(|s| format!("{:?}", s.trim())).collect();

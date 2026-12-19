@@ -1,0 +1,657 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--body-bg, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+  font-size: var(--fs-body, 14px);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 运营每天看的表格：正文 14，行距留够，窄屏可横向滚动而不是挤压竖排 */
+.ant-table-wrapper .ant-table {
+  font-size: var(--fs-body, 14px);
+}
+
+/* 表头只做“这是表头”的层级，不抢数据 */
+.ant-table-wrapper .ant-table-thead > tr > th {
+  font-size: var(--fs-meta, 12px);
+  font-weight: var(--font-weight-medium, 500);
+  letter-spacing: 0.01em;
+}
+
+.ant-table-wrapper .ant-table-cell {
+  vertical-align: middle;
+}
+
+/* 信息提示条改用石墨抬升表面 + 单一品牌青图标，替代 AntD 默认暗皇家蓝底 */
+.ant-alert.ant-alert-info {
+  background: var(--surface-raised, #20262b);
+  border-color: var(--border-l2, #ffffff1c);
+}
+
+.ant-alert.ant-alert-info .ant-alert-icon {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+/* 筛选下拉：用原生 select 换取键盘可用与确定性（antd Select 在窄屏上反而更难操作） */
+.filter-select {
+  background: var(--surface-panel, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  padding: 4px 8px;
+  font-size: var(--fs-label, 13px);
+  min-width: 120px;
+  height: var(--control-h-compact, 32px);
+}
+
+.filter-select:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 1px;
+}
+
+/* 账本金额：正负除了文字符号，再用颜色区分，扫一眼就能看出是进还是出 */
+.ledger-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-amount--in {
+  color: var(--success, #22c55e);
+}
+
+.ledger-amount--out {
+  color: color-mix(in srgb, var(--danger, #ef4444) 74%, var(--text-primary, #f5f7fa));
+}
+
+.amount--warn {
+  color: var(--warning, #f59e0b);
+}
+
+/* 改价 diff：旧值压暗、新值提亮，避免看反 */
+.diff-before {
+  color: var(--text-secondary, #b2bbc5);
+  text-decoration: line-through;
+}
+
+.diff-after {
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font-weight: 600;
+}
+
+/*
+ * 横向滚动只允许发生在表格容器里。
+ * flex 子项默认 min-width:auto，宽表格会把整个应用顶出视口，
+ * 于是 body 出现横向滚动条、右侧「操作」列被推出屏幕；这里逐个收口。
+ */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.ant-layout,
+.ant-layout-header,
+.ant-layout-content,
+.ant-layout-sider {
+  min-width: 0;
+}
+
+.ant-table-wrapper {
+  max-width: 100%;
+}
+
+/* 侧栏自己滚：矮视口 / 高 DPI 下菜单很长时，不能把最后一项裁掉 */
+.ant-layout-sider-children {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/*
+ * 外壳与工作台（第一批设计改造）。
+ *
+ * 只做层次、字号与间距：路由、导航分组、角色判断、折叠阈值都不在这里面。
+ */
+
+.admin-sider-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-3, 12px) var(--space-4, 16px) var(--space-2, 8px);
+}
+
+.admin-sider-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm, 10px);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 16%, transparent);
+}
+
+.admin-sider-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-sider-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.admin-sider-name {
+  font-size: var(--fs-body, 14px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #f5f7fa);
+  letter-spacing: var(--tracking-cjk, normal);
+}
+
+.admin-sider-role {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.admin-sider-search {
+  padding: 0 var(--space-3, 12px) var(--space-2, 8px);
+}
+
+.admin-sider-search-input.ant-input-affix-wrapper {
+  height: var(--control-h-compact, 32px);
+  font-size: var(--fs-meta, 12px);
+  background: var(--surface-panel, #191e22);
+  border-color: var(--border-l2, #ffffff1c);
+}
+
+.admin-sider-empty {
+  padding: var(--space-4, 16px);
+  text-align: center;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 紧凑侧栏菜单：清晰分组节奏 + 左侧 3px 品牌青选中条 */
+#admin-nav.ant-menu .ant-menu-item-group-title {
+  padding: var(--space-2, 8px) var(--space-4, 16px) var(--space-1, 4px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+#admin-nav.ant-menu .ant-menu-item-group:first-child .ant-menu-item-group-title {
+  padding-top: var(--space-1, 4px);
+}
+
+#admin-nav.ant-menu .ant-menu-item {
+  position: relative;
+  font-size: var(--fs-label, 13px);
+}
+
+#admin-nav.ant-menu .ant-menu-item-selected {
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+#admin-nav.ant-menu .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--brand, #04caf6);
+}
+
+.admin-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  min-width: 0;
+}
+
+.admin-nav-toggle.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  min-width: 0;
+  font-size: var(--fs-label, 13px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.admin-breadcrumb-group {
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+}
+
+.admin-breadcrumb-sep {
+  color: var(--text-tertiary, #89949f);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.admin-breadcrumb-current {
+  color: var(--text-primary, #f5f7fa);
+  font-weight: var(--font-weight-medium, 500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 账号标识：中性表面胶囊，不占用每屏 ≤2 处的品牌青预算 */
+.admin-account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.admin-account-pill-name {
+  color: var(--text-primary, #f5f7fa);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+/* 页面统一标题区（PageHeader） */
+.admin-section-header {
+  margin-bottom: var(--space-5, 20px);
+}
+
+.admin-section-header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  flex-wrap: wrap;
+}
+
+.admin-section-header-title.ant-typography {
+  margin: 0;
+  font-size: var(--fs-page-title, 22px);
+  line-height: var(--leading-title, 1.35);
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: var(--tracking-cjk, normal);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.admin-section-header-extra {
+  margin-left: auto;
+}
+
+.admin-section-header-hint.ant-typography {
+  margin: 6px 0 0;
+  max-width: 760px;
+  font-size: var(--fs-label, 13px);
+  line-height: 1.55;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+/* 登录页：石墨中性面板 + 品牌标识头，无渐变/发光 */
+.admin-login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--space-6, 24px);
+  background: var(--surface-page, #0d1114);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-panel, #191e22);
+  box-shadow: 0 8px 24px light-dark(rgb(15 23 42 / 10%), rgb(0 0 0 / 32%));
+}
+
+.admin-login-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-5, 20px);
+}
+
+.admin-login-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm, 10px);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand, #04caf6) 28%, transparent);
+}
+
+.admin-login-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm, 10px);
+}
+
+.admin-login-heading {
+  min-width: 0;
+}
+
+.admin-login-title.ant-typography {
+  margin: 0;
+  font-size: var(--fs-heading, 18px);
+  line-height: var(--leading-title, 1.35);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.admin-login-subtitle {
+  margin: 2px 0 0;
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+  color: var(--text-tertiary, #89949f);
+}
+
+.admin-login-notice {
+  margin: 0 0 var(--space-4, 16px);
+  font-size: var(--fs-label, 13px);
+  line-height: 1.55;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+.admin-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-label, 13px);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.admin-login-input.ant-input,
+.admin-login-input.ant-input-affix-wrapper {
+  height: var(--control-h-form, 36px);
+}
+
+.admin-login-submit.ant-btn {
+  height: var(--control-h-form, 36px);
+  margin-top: var(--space-1, 4px);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+/* 工作台：没有待办时用一条紧凑状态带，而不是一张空卡 */
+.ws-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: var(--space-4, 16px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.ws-strip-label {
+  font-size: var(--fs-label, 13px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.ws-strip-note {
+  margin-left: auto;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 待办行：一整行可点，悬停给底，操作固定在右端 */
+.ws-todo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2, 8px) 10px;
+  border-radius: var(--radius-sm, 10px);
+  font-size: var(--fs-label, 13px);
+}
+
+.ws-todo-row:hover {
+  background: var(--surface-hover, #ffffff0f);
+}
+
+.ws-todo-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary, #f5f7fa);
+  overflow-wrap: anywhere;
+}
+
+/* 指标：标签 12、数字 28（--fs-display），数字等宽对齐，扫一眼能比 */
+.ws-metric-label {
+  margin-bottom: var(--space-1, 4px);
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.ws-metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--fs-display, 28px);
+  line-height: 1.15;
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #f5f7fa);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-metric-sub {
+  font-size: var(--fs-meta, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-tertiary, #89949f);
+}
+
+.ws-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4, 16px);
+  margin-bottom: var(--space-4, 16px);
+}
+
+.ws-loading {
+  padding: var(--space-6, 24px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  text-align: center;
+}
+
+/* 工作台 KPI 指标带：一行醒目关键数字，左侧色条按健康度/优先级着色 */
+.ws-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-4, 16px);
+}
+
+.ws-kpi {
+  position: relative;
+  padding: 14px var(--space-4, 16px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+  overflow: hidden;
+}
+
+.ws-kpi::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-3, 12px);
+  bottom: var(--space-3, 12px);
+  width: 3px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--brand, #04caf6);
+}
+
+.ws-kpi[data-tone='success']::before { background: var(--success, #22c55e); }
+.ws-kpi[data-tone='warning']::before { background: var(--warning, #f59e0b); }
+.ws-kpi[data-tone='danger']::before { background: var(--danger, #ef4444); }
+
+.ws-kpi-label {
+  margin-bottom: var(--space-1, 4px);
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.ws-kpi-value {
+  font-size: var(--fs-display, 28px);
+  line-height: 1.15;
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #f5f7fa);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-cjk, normal);
+}
+
+.ws-kpi-sub {
+  margin-top: var(--space-1, 4px);
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 管理 Agent 流式输出的光标：跟着最后一个字走，只做闪烁，不占位、不引起重排 */
+.agent-caret {
+  /* inline（不是 inline-block）：只占一个字的行内位置，跟在最后一个字后面，
+     不会自己撑出一个行盒；再配合文本裁掉尾随换行，就不可能单独跑到下一行。
+     white-space: pre 让块状字符按原样占位，不被折叠。 */
+  display: inline;
+  white-space: pre;
+  margin-left: 1px;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  animation: agent-caret-blink 1.05s steps(1, end) infinite;
+}
+
+@keyframes agent-caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-caret {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* 滚动条：深色主题下系统默认的白条太抢眼（运营页面右侧那根白杠）。
+   统一成低对比细条；颜色只取令牌，不新造色值。Firefox 走 scrollbar-color，
+   Chromium/Safari 走 ::-webkit-scrollbar。 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-l3, #ffffff2b) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  /* 2px 透明边框 + content-box 让滑块比轨道窄，贴边不糊 */
+  background: var(--border-l3, #ffffff2b);
+  background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-tertiary, #89949f) 55%, transparent);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   原生控件（<select> 的下拉弹层、日期选择器、滚动条）由浏览器/系统渲染，
+   CSS 只能通过 color-scheme 与 option 自身的背景/文字色影响它们。
+   没有 color-scheme: dark 时，Linux 下的下拉弹层是白底，而 .filter-select
+   把文字设成了浅色 —— 结果就是「白底浅字看不清」。
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: var(--color-scheme, dark);
+}
+
+/* 账本筛选用的原生 select：保留键盘可用性，只把弹层配色拉回主题 */
+.filter-select {
+  color-scheme: var(--color-scheme, dark);
+}
+
+/* 分页选中态在浅色白标下走 --brand-ink，避免原始品牌青白底低对比 */
+.ant-pagination .ant-pagination-item-active {
+  border-color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+/* AntD 浅色预设绿标签文字在极浅底上对比度仅 3.37:1，向正文色混色拉齐到 ≥ 4.5:1 */
+.ant-tag.ant-tag-green {
+  color: color-mix(in srgb, var(--success, #22c55e) 58%, var(--text-primary, #f5f7fa));
+}
+
+.filter-select option,
+.filter-select optgroup {
+  background-color: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.filter-select option:checked,
+.filter-select option:hover {
+  /* 与侧栏选中态同一条公式（theme.ts 的 navSelectedBg = brand 16% 透明），
+     这里直接写 color-mix，避免引入 tokens.css 里没有注册的变量 */
+  background-color: color-mix(in srgb, var(--brand, #04caf6) 16%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}

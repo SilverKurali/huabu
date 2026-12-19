@@ -1,0 +1,5 @@
+# 派生构建的工作区（源码解包、craft-fonts、编译缓存）：都是可重建的输入/中间物，不进版本库。
+.language-build/
+.cache/
+# 编译产物交给 cargo 的 target 目录（默认也在 .language-build 里）
+target/

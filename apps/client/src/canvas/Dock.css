@@ -1,0 +1,201 @@
+/* 底部悬浮工具条：编辑、视图、创作、添加共用一套控件语言。 */
+
+.dock-menu {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 272px;
+  max-height: min(62vh, 460px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+  box-shadow: 0 16px 36px light-dark(rgb(15 23 42 / 14%), rgb(0 0 0 / 42%));
+}
+.dock-menu-label {
+  padding: 7px 10px 5px;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.dock-menu-divider {
+  height: 1px;
+  margin: 6px 8px;
+  background: var(--stroke-subtle, #ffffff12);
+}
+.dock-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.dock-menu-row:hover {
+  background: var(--surface-hover, #ffffff0f);
+}
+.dock-menu-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-tertiary, #89949f);
+}
+.dock-menu-icon--accent {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.dock-menu-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dock-menu-title {
+  color: var(--text-primary, #f5f7fa);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.dock-menu-hint {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.4;
+}
+.dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+  box-shadow: 0 12px var(--space-8, 32px) light-dark(rgb(15 23 42 / 12%), rgb(0 0 0 / 36%));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dock-bar::-webkit-scrollbar {
+  display: none;
+}
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.dock-create-group {
+  gap: 3px;
+}
+.dock-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: var(--stroke-subtle, #ffffff12);
+}
+.dock-icon-btn,
+.dock-action,
+.dock-add {
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.dock-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+}
+.dock-icon-btn:hover:not(:disabled),
+.dock-action:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.dock-icon-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.dock-icon-btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--brand, #04caf6) 13%, var(--controls-bg, #20262b));
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.dock-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dock-action svg {
+  color: var(--text-tertiary, #89949f);
+  transition: color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.dock-action:hover svg {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.dock-add {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dock-add:hover {
+  background: var(--brand-hover, #3fdafd);
+}
+.dock-add[data-open='true'] {
+  background: var(--controls-bg, #20262b);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.dock-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 46px;
+  padding: 0 7px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: var(--fs-micro, 11px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.dock-zoom:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.dock-bar :where(button):focus-visible,
+.dock-menu :where(button):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}

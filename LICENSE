@@ -1,0 +1,105 @@
+# 画布（huabu）源代码可用商业与双向贡献许可协议
+# Huabu Source-Available Commercial & Reciprocal Contribution License
+
+Copyright (c) 2026 SilverKurali
+
+> 本协议提供简体中文与英文两个版本；两版本具有同等约束意图，如条款表述存在歧义，以简体中文版本为准。
+> This License is provided in both Simplified Chinese and English. In the event of any ambiguity or conflict in interpretation, the Simplified Chinese text shall prevail.
+
+---
+
+## 第一部分：简体中文正文
+
+在遵守以下全部条款和条件的前提下，著作权人 **SilverKurali**（以下简称“著作权人”）就画布（`huabu`）仓库中的原创源代码及相关原创文件（以下简称“本软件”）授予如下许可：
+
+### 1. 个人非商业免费使用（Personal Non-Commercial Use）
+
+任何自然人均可**免费**获取、复制、学习、运行及修改本软件，但**仅限于严格的个人、非商业、非营利目的**（例如个人学习、技术研究、个人兴趣测试或未产生直接/间接商业收益的个人创作）。
+
+以下情形均**不属于**个人非商业使用，须遵守第 2 条商业使用授权规定：
+- 以任何形式向第三方提供付费或商业化的 SaaS、托管、API、云端或私有化部署服务；
+- 将本软件或其修改版/白标版用于商业交付、转售、外包集成、代理运营或向客户收费；
+- 商业公司、工作室、MCN、影视/动漫制作机构、广告/设计公司或其他商业组织将本软件用于商业项目生产、商业变现内容制作或企业内部业务运营。
+
+### 2. 商业使用与总营收 10% 分成授权（Commercial Use & 10% Gross Revenue Royalty）
+
+任何组织或个人将本软件（含其任何修改版、白标版或衍生作品）用于**任何商业用途**（包括但不限于 SaaS/托管服务、付费客户端或白标私有化部署、商业机构/工作室内容生产、企业内部商业生产或任何直接/间接产生商业收入的经营活动），**必须同时满足以下两项前提条件**：
+
+1. **事先取得书面商业授权**：在开展商业使用前，须获得著作权人 `SilverKurali` 的明确书面商业授权许可；
+2. **支付总营收 10% 的授权分成**：向著作权人支付因使用、部署、集成或依托本软件所产生或归因于本软件的 **总营收（Gross Revenue，即扣除成本、税费、平台抽成或运营费用前的全部营业总收入）的 10%** 作为商业授权许可费，除非您与著作权人另行签署了明确约定替代计费方式的书面商业许可协议。
+
+商业授权洽谈与书面许可申请，请发送邮件至官方联系邮箱 **`silverkurali@outlook.com`**，或通过官方仓库主页（`https://github.com/SilverKurali/huabu`）与著作权人联系。未取得书面商业授权或未按约定履行分成义务的任何商业使用，均构成对著作权的侵权。
+
+### 3. 衍生作品强制开源与上游反哺维护义务（Open-Source Derivative & Upstream Contribution）
+
+任何基于本软件（全部或部分）开发的衍生作品、Fork、二次开发版本、白标发行版或新项目，如对外分发、部署、提供网络服务或公开维护，**必须同时履行以下双向开源义务**：
+
+1. **同等条款开源（Copyleft / Reciprocal Open Source）**：衍生作品的完整源代码必须同样公开发布为开源项目，并采用与本协议具有**同等效力和约束条件**的许可条款（完整保留个人非商业免费、商业使用需书面授权与 10% 总营收分成、衍生作品同等开源与上游反哺义务），且不得删除、隐藏或削弱原始版权声明、本 `LICENSE` 文件及 `THIRD_PARTY_NOTICES.md` 中的归属声明；
+2. **持续向上游贡献并参与维护（Mandatory Upstream Contribution & Maintenance）**：衍生作品的作者与维护者必须将其对本软件所做的改进、缺陷修复、安全补丁、兼容性适配与功能增强，在合理时间内通过 Pull Request 等标准协作方式提交回上游官方仓库（`https://github.com/SilverKurali/huabu`），并积极参与上游项目的持续维护。
+
+凡向上游仓库提交的贡献（包括但不限于代码、文档、补丁与测试），即视为贡献者同意将其贡献内容按本协议授权给著作权人及上游项目，以便纳入并维护于上游代码库。
+
+### 4. 适用范围与独立许可例外（Scope Carving）
+
+本协议仅适用于由著作权人 `SilverKurali` 创作并纳入本仓库的原创源代码与原创项目文件，**不覆盖、不改变也不削弱**以下独立授权资产与第三方组件的原有许可：
+
+1. **第三方开源组件与字体/模板**：本仓库引用、集成或随附的第三方开源软件、WASM 工作台构建、字体与技能模板（完整清单、版本、许可证与上游商标限制见根目录 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)），均继续受其各自原始许可证（如 MIT、Apache-2.0、OFL-1.1、BSD 等）约束；
+2. **默认 3D 人物模型（`silver-haired-girl.glb`）**：位于 `apps/client/public/studios/director3d/assets/silver-haired-girl.glb` 的默认 3D 人物模型由原作者 `SilverKurali` 创作，并**单独以 MIT 许可证授权**（不受本协议第 2 条商业分成与第 3 条双向贡献条款约束），完整许可文本见 [`apps/client/public/studios/director3d/assets/NOTICE.txt`](apps/client/public/studios/director3d/assets/NOTICE.txt)。
+
+### 5. 商标保留与违约终止（Trademarks & Termination）
+
+- 本协议不授予任何使用著作权人或第三方商标、商号、产品标识的权利（除为履行本协议规定的版权与来源归属义务所必需的合理说明外）。
+- 若您违反本协议的任何条款（包括未经授权开展商业使用、未履行 10% 总营收分成义务、闭源发布衍生作品或拒绝向上游回馈维护），本协议项下授予您的全部许可权利将自动终止；权利恢复须经著作权人书面确认并补正违约行为。
+
+### 6. 免责声明与责任限制（Disclaimer of Warranty & Limitation of Liability）
+
+本软件按“现状”（"AS IS"）提供，不附带任何明示或默示的担保，包括但不限于对适销性、特定用途适用性及不侵权的默示担保。在任何情况下，无论基于合同、侵权或其他法律理论，著作权人或任何贡献者均不对因使用、无法使用本软件或与本软件相关的任何直接、间接、偶然、特殊、惩戒性或后果性损害（包括但不限于利润损失、数据丢失、业务中断或替代服务采购费用）承担任何责任。
+
+---
+
+## Part II: English Text
+
+Subject to strict compliance with all terms and conditions below, the copyright holder **SilverKurali** (the "Copyright Holder") grants the following license to the original source code and original project files in the Huabu (`huabu`) repository (the "Software"):
+
+### 1. Personal Non-Commercial Use (Free)
+
+Any individual (natural person) may freely use, copy, study, run, and modify the Software **solely for personal, non-commercial, non-profit purposes** (such as personal education, research, experimentation, or non-monetized hobbyist creation).
+
+For clarity, personal non-commercial use does **not** include:
+- Providing SaaS, hosted, cloud, API, or managed/white-label deployments to third parties;
+- Selling, reselling, sublicensing, or delivering the Software (or modified/white-label builds) to paying clients;
+- Commercial agency, studio, MCN, media/animation production, or internal business/organizational production use by any commercial entity.
+
+### 2. Commercial Use (Prior Written Authorization & 10% Gross Revenue Royalty)
+
+Any **commercial use** of the Software — including but not limited to SaaS or hosted services, paid client or white-label deployment, commercial studio/agency production, paid distribution/integration, or internal business/organizational production — requires **both** of the following:
+
+1. **Prior Written Commercial Authorization** from the Copyright Holder (`SilverKurali`); and
+2. **Payment of a Commercial Royalty equal to ten percent (10%) of Gross Revenue** (total revenue before deduction of costs, expenses, taxes, or platform fees) generated from, enabled by, or attributable to the use of the Software, unless otherwise agreed in a separate written commercial license agreement signed by the Copyright Holder.
+
+To request a commercial license or discuss the 10% gross revenue authorization terms, please contact the Copyright Holder by email at **`silverkurali@outlook.com`** or via the official repository at `https://github.com/SilverKurali/huabu`. Any commercial use without prior written authorization or without fulfilling the applicable royalty obligations constitutes copyright infringement.
+
+### 3. Open-Source Derivative & Upstream Contribution Requirement
+
+Any derivative work, fork, modification, white-label distribution, or new project incorporating or built upon the Software (in whole or in part) that is distributed, deployed, made available over a network, or maintained externally MUST satisfy **both** obligations below:
+
+1. **Reciprocal Open-Source Release**: The complete source code of the derivative work or new project must also be released as open source under **equivalent license terms** (preserving the personal non-commercial scope, the prior written commercial authorization and 10% gross revenue royalty requirement, and this reciprocal open-source and upstream contribution obligation), with all copyright notices, this `LICENSE` file, and `THIRD_PARTY_NOTICES.md` intact; and
+2. **Upstream Contribution & Maintenance**: The maintainers of any derivative work, fork, or built-upon project must contribute their improvements, bug fixes, security patches, and feature enhancements back upstream (for example, via Pull Request to `https://github.com/SilverKurali/huabu`) within a reasonable timeframe and participate in maintaining the upstream project.
+
+Any contribution submitted to the upstream repository is licensed to the Copyright Holder and the upstream project under the terms of this License so that it may be integrated and maintained upstream.
+
+### 4. Scope Carving (Third-Party Components & Separately Licensed 3D Asset)
+
+This License applies solely to the original Software authored by `SilverKurali` in this repository and does **not** supersede or modify the licenses of:
+
+1. **Third-Party Components**: Third-party open-source software, WASM studio distributions, fonts, and skill templates listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) remain governed exclusively by their respective original licenses and trademark notices; and
+2. **Default 3D Avatar Model (`silver-haired-girl.glb`)**: The 3D model at `apps/client/public/studios/director3d/assets/silver-haired-girl.glb` was created by `SilverKurali` and is **separately licensed under the MIT License** (independent of the commercial royalty and reciprocal contribution provisions above). See [`apps/client/public/studios/director3d/assets/NOTICE.txt`](apps/client/public/studios/director3d/assets/NOTICE.txt) for the full MIT License text.
+
+### 5. Trademarks & Termination
+
+- Nothing in this License grants any right to use the trademarks, trade names, or logos of the Copyright Holder or any third party, except as reasonably required to reproduce copyright and attribution notices.
+- All rights granted under this License terminate automatically upon any breach of its terms (including unauthorized commercial use, non-payment of the 10% gross revenue royalty, closed-source distribution of derivatives, or failure to comply with upstream contribution obligations), and may only be reinstated upon written confirmation from the Copyright Holder.
+
+### 6. Disclaimer of Warranty & Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

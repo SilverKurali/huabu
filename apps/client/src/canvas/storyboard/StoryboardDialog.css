@@ -1,0 +1,701 @@
+/*
+ * 分镜创作向导的局部样式。
+ *
+ * 只做布局与可读性，颜色/字号/圆角全部走既有主题 token，
+ * 不新增颜色体系；矮屏幕时正文滚动、底部动作固定。
+ */
+
+.storyboard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6, 24px);
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+.storyboard-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: 86vh;
+  border-radius: var(--radius-panel, 14px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--float-bg, #191e22);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+}
+.storyboard-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-2, 8px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.storyboard-title {
+  font-size: var(--fs-dialog-title, 18px);
+  letter-spacing: 0.2px;
+}
+.storyboard-sub {
+  margin-top: 4px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.storyboard-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+}
+.storyboard-field {
+  display: block;
+  margin-bottom: 10px;
+}
+.storyboard-label {
+  display: block;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  margin-bottom: 4px;
+}
+.storyboard-dim {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  font-weight: 400;
+}
+.storyboard-input {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-body, 14px);
+  line-height: 1.5;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+}
+.storyboard-input:focus-visible {
+  border-color: var(--brand, #04caf6);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand, #04caf6) 35%, transparent);
+}
+.storyboard-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.storyboard-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-chip, 6px);;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+.storyboard-chip:hover:not(:disabled) {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.storyboard-chip.is-brand {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.storyboard-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.storyboard-icon {
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: var(--radius-chip, 6px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-micro, 11px);
+  font-family: inherit;
+  cursor: pointer;
+}
+.storyboard-icon:hover:not(:disabled) {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.storyboard-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.storyboard-confirm {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 10%, transparent);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+}
+.storyboard-shots-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+.storyboard-shots {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.storyboard-shot {
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  padding: 10px;
+  background: var(--surface-raised, #20262b);
+}
+.storyboard-shot-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.storyboard-shot-no {
+  font-size: var(--fs-meta, 12px);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  margin-right: auto;
+}
+.storyboard-models {
+  display: grid;
+  gap: 0 12px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.storyboard-warn {
+  display: block;
+  margin-top: 5px;
+  font-size: var(--fs-micro, 11px);
+  color: #ff9f43;
+}
+.storyboard-price {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+}
+.storyboard-brand {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.storyboard-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--danger, #ef4444);
+}
+.storyboard-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-top: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.storyboard-summary {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.storyboard-note {
+  flex: 1 1 auto;
+  line-height: 1.5;
+}
+.storyboard-primary {
+  flex: 0 0 auto;
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-control, 10px);;
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+.storyboard-primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+.storyboard-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.storyboard-link {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+.storyboard-link:hover {
+  color: var(--text-primary, #f5f7fa);
+}
+/* ---------------- AI 自动拆镜区域（唯一会调用模型/扣费的地方） ---------------- */
+
+/*
+ * 与"按空行整理"视觉上分开：一块独立卡片，风格仍是既有 token，
+ * 不新增颜色体系。区域内的收费/不可取消说明与本地按钮文案不混用。
+ */
+.storyboard-ai {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px dashed var(--border-l2, #ffffff1c);
+  background: color-mix(in srgb, var(--brand, #04caf6) 5%, transparent);
+}
+.storyboard-ai-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.storyboard-ai-head .storyboard-label {
+  margin-bottom: 0;
+  color: var(--text-primary, #f5f7fa);
+}
+.storyboard-ai-note {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.storyboard-ai-notice {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 10%, transparent);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+/* ---------- 角色参考图（可选，一张共用图） ---------- */
+
+.storyboard-reference {
+  padding: 10px 0 2px;
+}
+.storyboard-ref-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.storyboard-ref-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 54px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--surface-page, #0d1114);
+}
+.storyboard-ref-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.storyboard-ref-missing {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  padding: 0 6px;
+  text-align: center;
+  line-height: 1.4;
+}
+.storyboard-ref-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.storyboard-ref-name {
+  font-size: var(--fs-body, 14px);
+  color: var(--text-primary, #f5f7fa);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.storyboard-ref-hint {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* =====================================================================
+ * 外观重排：一句话 → 镜头卡 → 链路预览，不再像填表格。
+ *
+ * 只做布局与层次：问句在上、字段跟着问句走、字数上限挪到行尾淡字、
+ * 可留空的项收进 <details>（默认折叠但仍在 DOM 里）。
+ * 强调色仍然只有品牌青一处用来指"这是结果"，其余靠间距与浅描边分层。
+ * ===================================================================== */
+
+.sb-head {
+  gap: 10px;
+}
+
+.sb-head-text {
+  min-width: 0;
+}
+
+.sb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- 一句人话问句 + 输入 ---------- */
+
+.sb-ask {
+  display: block;
+}
+
+.sb-ask--tight {
+  margin-bottom: 0;
+}
+
+.sb-ask-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.sb-ask-q {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.sb-ask-q--quiet {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+/* 字数上限/口径说明：跟着问句行尾，淡字，不再写成"字段名 * ≤ N 字" */
+.sb-ask-limit {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-input {
+  padding: 8px 10px;
+}
+
+.sb-input--tall {
+  min-height: 108px;
+  line-height: 1.7;
+}
+
+.sb-hint {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+
+.sb-hint--block {
+  display: block;
+  margin-top: 5px;
+}
+
+/* ---------- 安静的次级动作 ---------- */
+
+.sb-quiet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sb-quiet {
+  padding: 3px 9px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sb-quiet:hover:not(:disabled) {
+  border-color: var(--border-l2, #ffffff1c);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.sb-quiet:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sb-quiet--push {
+  margin-left: auto;
+}
+
+.sb-error {
+  margin-top: 2px;
+}
+
+.sb-confirm {
+  margin-top: 0;
+  /* 覆盖确认是「打断一下」，不需要整块青边抢眼：中性描边 + 只有按钮留强调色 */
+  border-color: var(--border-l2, #ffffff1c);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 70%, transparent);
+}
+
+.sb-confirm .storyboard-chip {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+/* ---------- 镜头卡：一张卡一个镜头 ---------- */
+
+.sb-section-head {
+  margin: 2px 0 2px;
+}
+
+.sb-section-q {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.sb-count {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-empty {
+  padding: 4px 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+
+.sb-shot-grid {
+  gap: 10px;
+  /* 展开细节的那张卡自己长高，不把同一行的邻居拉平 */
+  align-items: start;
+}
+
+.sb-shot {
+  padding: 10px 11px;
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.sb-shot-head {
+  margin-bottom: 8px;
+}
+
+/* 编号只做定位，不再抢强调色 */
+.sb-shot .storyboard-shot-no {
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 可以留空的细节：默认折叠，summary 本身就是一句"可以不管" ---------- */
+
+.sb-more {
+  padding: 7px 9px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 55%, transparent);
+}
+
+.sb-more > summary {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  list-style: none;
+}
+
+.sb-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sb-more[open] > summary {
+  margin-bottom: 8px;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.sb-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sb-more--block {
+  padding: 9px 11px;
+}
+
+/* ---------- 做什么 / 用什么做 ---------- */
+
+.sb-models {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 45%, transparent);
+}
+
+.sb-model-grid {
+  gap: 0 12px;
+}
+
+/* ---------- 结果预览：一条链路 + 逐类价格 ---------- */
+
+.sb-preview {
+  padding: 10px 12px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.sb-preview-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sb-preview-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.sb-preview-count {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sb-chain-node {
+  padding: 2px 8px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.sb-chain-node--brand {
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 10%, transparent);
+}
+
+.sb-chain-arrow {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 预览里的价格不再单独占一块卡片，跟着链路走 */
+.sb-price {
+  margin-top: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.sb-price-line {
+  margin-top: 6px;
+}
+
+.sb-price-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.sb-price-value {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-primary, #f5f7fa);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-preview-note {
+  margin-top: 8px;
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+  color: var(--text-tertiary, #89949f);
+}
+
+/* ---------- 底部动作 ---------- */
+
+.sb-foot {
+  gap: 10px;
+}
+
+/*
+ * AI 拆镜改成右上角的次级入口：原来是横跨整行的一条虚线块，长得像"提示条"，
+ * 和下面的镜头卡不是一套视觉语言。收起态只留一行右对齐的淡字，展开时才出面板。
+ */
+.sb-ai-more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 4px;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.sb-ai-more > summary {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+}
+
+.sb-ai-more > summary:hover {
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.sb-ai-more[open] {
+  align-items: stretch;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 60%, transparent);
+}
+
+.sb-ai-more[open] > summary {
+  margin-bottom: 8px;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+/* 字数上限并进卡片头行，卡内不再单起一行 */
+.sb-shot-limit {
+  margin-left: 4px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}

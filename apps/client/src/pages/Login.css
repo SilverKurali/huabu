@@ -1,0 +1,288 @@
+/*
+ * 登录 / 注册页样式：只引用主题令牌，不写死色值。
+ * 品牌青只留给主操作（登录 / 注册并登录），其余状态用中性描边与状态色。
+ */
+
+.login-screen {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  box-sizing: border-box;
+  overflow: auto;
+  background: var(--body-bg, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.login-card {
+  width: 400px;
+  max-width: 100%;
+  padding: var(--space-6, 24px);
+  box-sizing: border-box;
+  background: var(--float-bg, #191e22);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-lg, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-heading, 18px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--leading-title, 1.35);
+}
+
+.login-subtitle {
+  margin: calc(var(--space-1, 4px) * -1) 0 0;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+
+.login-brand-logo {
+  display: block;
+  height: 28px;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.login-tabs {
+  display: flex;
+  gap: var(--space-4, 16px);
+  margin-top: var(--space-1, 4px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+
+/* 轻量选中态：文字加重 + 2px 下划线，不做实心品牌底。 */
+.login-tab {
+  flex: 1;
+  height: var(--control-h, 34px);
+  margin-bottom: -1px;
+  padding: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font-family: inherit;
+  font-size: var(--fs-body, 14px);
+  cursor: pointer;
+  transition:
+    color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.login-tab:hover:not([aria-selected='true']) {
+  color: var(--text-primary, #f5f7fa);
+}
+
+.login-tab[aria-selected='true'] {
+  color: var(--text-primary, #f5f7fa);
+  border-bottom-color: var(--text-primary, #f5f7fa);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.login-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.login-lead {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.login-label {
+  font-size: var(--fs-label, 13px);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.login-field-hint {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.login-field-error {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--danger, #ef4444);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.login-input {
+  width: 100%;
+  height: var(--control-h-form, 36px);
+  padding: 0 var(--space-3, 12px);
+  box-sizing: border-box;
+  background: var(--canvas-node-bg, #171b1f);
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  color: var(--text-primary, #f5f7fa);
+  font-family: inherit;
+  font-size: var(--fs-body, 14px);
+}
+
+.login-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 聚焦用中性描边：品牌青整屏只留给品牌位与主按钮两处强调。 */
+.login-input:focus-visible {
+  outline: 2px solid var(--text-secondary, #b2bbc5);
+  outline-offset: 1px;
+  border-color: var(--text-secondary, #b2bbc5);
+}
+
+.login-input[aria-invalid='true'] {
+  border-color: var(--danger, #ef4444);
+}
+
+.login-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.login-control > .login-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.login-input--trailing {
+  padding-right: var(--space-8, 32px);
+}
+
+.login-eye {
+  position: absolute;
+  right: var(--space-1, 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--space-8, 32px);
+  height: var(--space-8, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  cursor: pointer;
+}
+
+.login-eye:hover {
+  color: var(--text-primary, #f5f7fa);
+}
+
+.login-eye:focus-visible {
+  outline: 2px solid var(--text-secondary, #b2bbc5);
+  outline-offset: 1px;
+}
+
+.login-btn-primary {
+  height: var(--control-h-form, 36px);
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font-family: inherit;
+  font-size: var(--fs-body, 14px);
+  font-weight: var(--font-weight-semibold, 600);
+  cursor: pointer;
+}
+
+.login-btn-primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+
+.login-btn-primary:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.login-btn-ghost {
+  height: var(--control-h-form, 36px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-family: inherit;
+  font-size: var(--fs-meta, 12px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.login-btn-ghost:hover:not(:disabled) {
+  color: var(--text-primary, #f5f7fa);
+  border-color: var(--stroke-control, #89949f);
+}
+
+.login-btn-ghost:disabled {
+  color: var(--text-tertiary, #89949f);
+  cursor: default;
+}
+
+/* 发送验证码是次要动作，不用品牌青，避免整屏强调超过两处。 */
+.login-btn-ghost--brand {
+  color: var(--text-primary, #f5f7fa);
+  border-color: var(--stroke-emphasis, #ffffff2b);
+}
+
+.login-captcha {
+  width: 120px;
+  height: 40px;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  cursor: pointer;
+}
+
+.login-captcha img {
+  width: 100%;
+  height: 100%;
+}
+
+.login-captcha-hint {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.login-error {
+  margin: 0;
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.login-success {
+  color: var(--success, #22c55e);
+  font-size: var(--fs-micro, 11px);
+}
+

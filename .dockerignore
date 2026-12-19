@@ -1,0 +1,71 @@
+# 构建上下文是仓库根目录（compose: context: .），所以这里要同时挡住
+# 不该进镜像的密钥/数据库/用户素材，又不能挡住构建必需的源码。
+
+# ---------- 版本控制与本地工具状态 ----------
+.git
+.gitignore
+.codex
+.agents
+.aws
+.vscode
+.idea
+
+# ---------- 依赖与构建产物：镜像里自己装、自己构建 ----------
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+apps/admin/dist
+apps/client/dist
+apps/client/release
+apps/client/build
+# 本机的旧构建产物不能混进构建上下文，镜像里的 admin 由 builder 阶段产出
+apps/server/admin_dist
+*.log
+
+# ---------- 运行期不需要的东西 ----------
+docs
+deploy
+# scripts 整体不进镜像，但构建身份 helper 必须进（Dockerfile 的 admin-builder 要用它）
+scripts/*
+!scripts/build-info.mjs
+apps/server/tests
+apps/server/scripts
+apps/server/scripts_init.py
+apps/server/alembic
+apps/server/pyproject.toml
+apps/server/requirements-dev.txt
+
+# ---------- 客户端只保留 workspace 清单 ----------
+# pnpm 需要看到 apps/client/package.json 才能和 pnpm-lock.yaml 对上，
+# 否则 --frozen-lockfile 会判定锁文件过期。源码不进镜像。
+apps/client/*
+!apps/client/package.json
+# 编辑台的源码、字体及派生WASM只用于客户端构建，不进入Python服务端上下文。
+integrations/studios
+
+# ---------- 密钥 / 数据库 / 用户素材：绝不进构建上下文 ----------
+# 允许根目录模板（不含真实密钥），其余 .env 一律排除，包括嵌套的
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/secrets
+**/secrets/**
+**/*.pem
+**/*.key
+**/id_rsa*
+**/*.p12
+**/*.pfx
+# 业务数据库、生成产物与上传素材
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+apps/server/data
+**/uploads

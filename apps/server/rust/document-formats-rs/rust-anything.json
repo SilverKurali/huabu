@@ -1,0 +1,138 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "app/document_formats.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "document-formats-rs",
+  "exports": [
+    {
+      "name": "normalize_mime",
+      "file": "app/document_formats.py",
+      "line": 173,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extension_of",
+      "file": "app/document_formats.py",
+      "line": 180,
+      "params": [
+        {
+          "name": "filename",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "text_extension",
+      "file": "app/document_formats.py",
+      "line": 191,
+      "params": [
+        {
+          "name": "filename",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "mime",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "binary_document_extension",
+      "file": "app/document_formats.py",
+      "line": 211,
+      "params": [
+        {
+          "name": "filename",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "mime",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "supported_text_extensions",
+      "file": "app/document_formats.py",
+      "line": 226,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decode_text",
+      "file": "app/document_formats.py",
+      "line": 258,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "pybytes",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "DecodedText",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "DocumentDecodeError",
+      "file": "app/document_formats.py",
+      "line": 156,
+      "reason": "class: inherits from ValueError, public attribute `code`, public attribute `message`"
+    },
+    {
+      "name": "DecodedText",
+      "file": "app/document_formats.py",
+      "line": 166,
+      "reason": "class: decorated with `@dataclass`, public class attribute `encoding`, public class attribute `text`"
+    }
+  ]
+}

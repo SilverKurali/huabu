@@ -1,0 +1,180 @@
+/* R16 提取音频窗口：沿用画布主题变量，不改全局布局 */
+.vae-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6, 24px);
+  background: rgba(0, 0, 0, 0.55);
+  overflow: auto;
+}
+.vae-panel {
+  width: min(680px, 100%);
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 14px;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+.vae-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.vae-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.vae-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.vae-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary, #b2bbc5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vae-close {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.vae-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+}
+.vae-video {
+  width: 100%;
+  max-height: 42vh;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: #000;
+  display: block;
+}
+.vae-audio {
+  width: 100%;
+  display: block;
+}
+.vae-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+}
+.vae-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.vae-state--error {
+  color: var(--danger, #ef4444);
+}
+.vae-notice {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: rgba(255, 255, 255, 0.03);
+}
+.vae-notice--error {
+  border-color: rgba(255, 107, 107, 0.5);
+  color: var(--danger, #ef4444);
+}
+.vae-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: rgba(255, 255, 255, 0.02);
+}
+.vae-draft-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.vae-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.vae-foot-hint {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}
+.vae-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  /* 底部不再重复技术限制：动作区自己靠右 */
+  margin-left: auto;
+}
+.vae-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-button, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  cursor: pointer;
+}
+.vae-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.vae-btn--primary {
+  border-color: var(--accent, #04caf6);
+  background: var(--accent, #04caf6);
+  color: #fff;
+}
+.vae-btn--primary:disabled {
+  border-color: var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+}
+
+@media (max-width: 1024px) {
+.vae-panel {
+    width: 100%;
+  }
+.vae-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+.vae-actions {
+    justify-content: flex-end;
+  }
+}

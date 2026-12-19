@@ -1,0 +1,56 @@
+{
+  "$comment": "由 install-derived.mjs 写出的派生构建账本：上游 pin + 我们的源码补丁 + 字体 + 本次产物哈希。进版本库，用于校验与追溯。",
+  "schema": 1,
+  "app": "film",
+  "product": "FilmCraft",
+  "upstream": {
+    "repo": "storytold/filmcraft",
+    "tag": "v0.14.0",
+    "commit": "a2d8e9ce269aba9c399e36262522e11456df6fbf",
+    "releaseSha256": "58140e222600c3fbb8ab5fdb94b95abf31cf13d2ad057182b7a6b64843a7a330",
+    "vendorInstalledAtBuild": true
+  },
+  "patch": {
+    "file": "integrations/studios/language/patches/filmcraft-0.14.0-cjk-language.patch",
+    "sha256": "3d713c7fde91d8aea2b42129a0dff8c406dc3d3b50ae13af09f180eba2cbc402"
+  },
+  "font": {
+    "pin": "integrations/studios/language/font-pin.json",
+    "sha256": "ad31f94eb9ff1f9b0bd2e040cac6cb00288a2c8abf40e6fb0ecef306e6e6a5f4"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "wasmBindgen": "wasm-bindgen 0.2.129"
+  },
+  "whatChanged": [
+    "内嵌简体中文字面（Web 版没有可分离加载字体的通道），并为 wasm 构建放行 craft-fonts 的 Hans 字面",
+    "偏好持久化：localStorage 读写 filmcraft.preferences（原本 Web 版没有落盘）"
+  ],
+  "files": {
+    "audio-worklet.js": {
+      "bytes": 1820,
+      "sha256": "e3d3272a30eafe34505e5676eb3543d7248870835a5569f314f388c89b807524"
+    },
+    "favicon.png": {
+      "bytes": 17152,
+      "sha256": "7ca8adb57a34d1f4bff8c7e976ac5fe73e69a89b4268d15b3b861c7e51c45a74"
+    },
+    "filmcraft_web.js": {
+      "bytes": 185576,
+      "sha256": "c4a24d46184bf31b277cf5da7a2f99741a6d07bc60510f182c5d476d5610942c"
+    },
+    "filmcraft_web_bg.wasm": {
+      "bytes": 47827516,
+      "sha256": "c760420c8f8872ff59541ac5311f33b82de215bb23c1c88de0c3408f5ab5ce04"
+    },
+    "index.html": {
+      "bytes": 5077,
+      "sha256": "7865aac29211779a92761185868ed3b6d6bd1856ec9edc5ec4e0ab9b3cada1aa"
+    },
+    "snippets/eframe-d31a8450ea12dfc1/inline0.js": {
+      "bytes": 280,
+      "sha256": "22a98f9d0c5a0532d291bdc9a3050439420b3d11143b4568fcfd3c66fff36995"
+    }
+  }
+}

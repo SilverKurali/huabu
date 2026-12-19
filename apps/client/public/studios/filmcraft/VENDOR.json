@@ -1,0 +1,80 @@
+{
+  "$comment": "由 integrations/studios/fetch-vendor.mjs 生成；不要手改，改 manifest.json 后重跑 --install。",
+  "product": "FilmCraft",
+  "key": "filmcraft",
+  "repo": "storytold/filmcraft",
+  "tag": "v0.14.0",
+  "commit": "a2d8e9ce269aba9c399e36262522e11456df6fbf",
+  "releaseAsset": "filmcraft-web-0.14.0.zip",
+  "releaseAssetBytes": 14300479,
+  "releaseAssetSha256": "58140e222600c3fbb8ab5fdb94b95abf31cf13d2ad057182b7a6b64843a7a330",
+  "sourceUrl": "https://github.com/storytold/filmcraft/releases/download/v0.14.0/filmcraft-web-0.14.0.zip",
+  "installedAt": "pinned",
+  "installPath": "apps/client/public/studios/filmcraft",
+  "license": "MIT OR Apache-2.0",
+  "licenseFiles": [
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE"
+  ],
+  "preserve": [
+    "studio.html",
+    "studio-bridge.js"
+  ],
+  "unpackedBytes": 45386758,
+  "fileCount": 13,
+  "files": {
+    ".htaccess": {
+      "bytes": 495,
+      "sha256": "c92d61b428bff284fce08dc57f0255261476397f2cba5836c833974eded5c725"
+    },
+    "HOSTING.md": {
+      "bytes": 4421,
+      "sha256": "577dfc477effb37b6eb56f15e9cd8d955e1fdefb58252009377eb4730205b486"
+    },
+    "LICENSE-APACHE": {
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "LICENSE-MIT": {
+      "bytes": 1101,
+      "sha256": "d2d8416f0883694c23b473e26372506e9e11f5f41b55a92b7388dab921d9a207"
+    },
+    "NOTICE": {
+      "bytes": 16746,
+      "sha256": "717a46e0fed6b8381cde394291c51d257db53ab9a0de333fcaa515a7a1ca5eec"
+    },
+    "README.md": {
+      "bytes": 36851,
+      "sha256": "d9e4db1d5c0424e96aecd7a62af008b407791eb2f93367213353c55b91f5e61b"
+    },
+    "_headers": {
+      "bytes": 326,
+      "sha256": "e3e253de74fb99a761fc91d4dec4b81ad6a1022b29c98761b5ac1e8ba5aff05a"
+    },
+    "audio-worklet.js": {
+      "bytes": 1820,
+      "sha256": "e3d3272a30eafe34505e5676eb3543d7248870835a5569f314f388c89b807524"
+    },
+    "favicon.png": {
+      "bytes": 17152,
+      "sha256": "7ca8adb57a34d1f4bff8c7e976ac5fe73e69a89b4268d15b3b861c7e51c45a74"
+    },
+    "filmcraft_web.js": {
+      "bytes": 185576,
+      "sha256": "a3e156f8f771bf8a88a57081acdb33f9e1b30e22fe0328451de00097fd62e74e"
+    },
+    "filmcraft_web_bg.wasm": {
+      "bytes": 45106739,
+      "sha256": "0bb45ad558789ad92462204f6ca7e7981367cf86adeffc8a8314ce99365e0af3"
+    },
+    "index.html": {
+      "bytes": 5077,
+      "sha256": "b1a25640373d8d7fa5906680e70ffe13453800c5fab87b12674d3bd33473807c"
+    },
+    "snippets/eframe-d31a8450ea12dfc1/inline0.js": {
+      "bytes": 280,
+      "sha256": "22a98f9d0c5a0532d291bdc9a3050439420b3d11143b4568fcfd3c66fff36995"
+    }
+  }
+}

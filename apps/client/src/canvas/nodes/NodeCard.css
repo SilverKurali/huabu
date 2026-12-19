@@ -1,0 +1,405 @@
+/* 创作节点：作品优先，标题、状态、操作和参数各有明确层级。 */
+
+.nc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  border: 1px solid transparent;
+  border-radius: var(--radius-node, 12px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: 0 8px 28px light-dark(rgb(15 23 42 / 8%), rgb(0 0 0 / 22%));
+  transition: border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.nc-card:hover {
+  border-color: var(--border-l2, #ffffff1c) !important;
+}
+.nc-card--selected,
+.nc-card--selected:hover {
+  border-color: var(--canvas-node-border-selected, #04caf6) !important;
+}
+.nc-card--creative {
+  outline: none;
+}
+.nc-card--creative:focus-visible {
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+.nc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px 8px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.nc-kind-mark {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-tertiary, #89949f);
+}
+.nc-kind-mark::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 6px;
+  height: 6px;
+  border: 2px solid var(--canvas-node-bg, #171b1f);
+  border-radius: 50%;
+  background: var(--text-tertiary, #89949f);
+  box-sizing: content-box;
+}
+.nc-card[data-status='succeeded'] .nc-kind-mark::after { background: var(--success, #22c55e); }
+.nc-card[data-status='failed'] .nc-kind-mark::after { background: var(--danger, #ef4444); }
+.nc-card[data-status='queued'] .nc-kind-mark::after { background: var(--warning, #f59e0b); }
+.nc-card[data-status='running'] .nc-kind-mark::after { background: var(--brand, #04caf6); }
+.nc-card--selected .nc-kind-mark { color: var(--brand-ink, var(--brand, #04caf6)); }
+.nc-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary, #f5f7fa);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nc-rename-input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--brand, #04caf6);
+  border-radius: var(--radius-control, 10px);
+  outline: none;
+  background: var(--field-bg, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 12px;
+}
+/* 第二层：状态徽标（标题之下、作品之上），常驻一行 */
+.nc-status-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  padding: 0 12px 8px;
+  min-height: 20px;
+}
+.nc-status-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-tertiary, #89949f);
+}
+.nc-status-bar[data-status='queued'] .nc-status-dot {
+  background: var(--warning, #f59e0b);
+}
+.nc-status-bar[data-status='running'] .nc-status-dot {
+  background: var(--brand, #04caf6);
+}
+.nc-status-bar[data-status='succeeded'] .nc-status-dot {
+  background: var(--success, #22c55e);
+}
+.nc-status-bar[data-status='failed'] .nc-status-dot {
+  background: var(--danger, #ef4444);
+}
+.nc-status-text {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-tertiary, #89949f);
+}
+.nc-status-bar[data-status='running'] .nc-status-text,
+.nc-status-bar[data-status='failed'] .nc-status-text {
+  color: var(--text-secondary, #b2bbc5);
+}
+.nc-stop {
+  flex: none;
+  margin-left: auto;
+  min-height: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.nc-stop:hover {
+  color: var(--text-primary, #f5f7fa);
+  border-color: var(--border-l3, #ffffff2b);
+}
+/*
+ * 取消结果的一次性提示：挤在「状态文字」与「取消钮」之间。
+ * 允许省略号截断——徽标层是常驻层，宁可截断也不能把卡片顶宽。
+ */
+.nc-stop-note {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary, #b2bbc5);
+}
+.nc-stop-note[data-tone='ok'] {
+  color: var(--success, #22c55e);
+}
+.nc-stop-note[data-tone='warn'] {
+  color: var(--warning, #f59e0b);
+}
+.nc-stop-note[data-tone='error'] {
+  color: color-mix(in srgb, var(--danger, #ef4444) 74%, var(--text-primary, #f5f7fa));
+}
+.nc-toggle {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.nc-toggle:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.nc-toggle[aria-expanded='true'] {
+  color: var(--text-primary, #f5f7fa);
+}
+/* 展开参数时，最底部那一层实色面板（PromptPanel 的 .np-deck）现在直接压在卡片底边上。
+   卡片自己是 12px 圆角，面板却是直角 —— 视觉上就是"底部两个角被切了"。
+   让它继承卡片的底角半径；收起态它高度为 0，不影响任何东西。 */
+.nc-card .np-deck {
+  border-bottom-left-radius: var(--radius-node, 12px);
+  border-bottom-right-radius: var(--radius-node, 12px);
+}
+
+/* 展开创意节点时，底部提示词输入区已经打开，不再重复显示只读正文预览 */
+.nc-card[data-expanded='true'] .nc-authored-wrap {
+  display: none;
+}
+
+.nc-body {
+  flex: 1;
+  padding: 2px 10px 10px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.nc-body img,
+.nc-body video {
+  border: none !important;
+  border-radius: var(--radius-control, 10px);
+  box-shadow: none;
+}
+.nc-empty {
+  border: 1px dashed var(--border-l2, #ffffff1c) !important;
+  background: color-mix(in srgb, var(--canvas-bg, #101315) 58%, var(--canvas-node-bg, #171b1f)) !important;
+  color: var(--text-tertiary, #89949f);
+}
+.nc-empty > svg {
+  opacity: 0.7;
+}
+.nc-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+.nc-action-grid:empty {
+  display: none;
+}
+.nc-action-grid > button {
+  min-width: 0;
+  min-height: 29px;
+  margin-top: 0 !important;
+  padding: 4px 3px !important;
+  border: 1px solid var(--border-l1, #ffffff12) !important;
+  border-radius: var(--radius-control, 10px) !important;
+  background: transparent !important;
+  color: var(--text-tertiary, #89949f) !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+  transition: border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.nc-action-grid > button:hover {
+  border-color: var(--border-l3, #ffffff2b) !important;
+  background: var(--surface-hover, #ffffff0f) !important;
+  color: var(--text-primary, #f5f7fa) !important;
+}
+.nc-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px 10px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  background: color-mix(in srgb, var(--surface-page, #0d1114) 30%, var(--canvas-node-bg, #171b1f));
+  border-radius: 0 0 var(--radius-node, 12px) var(--radius-node, 12px);
+}
+.nc-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}
+.nc-chip {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-micro, 11px);
+}
+/* 第四层：模型与价格（常显，不随参数区收起） */
+.nc-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.5;
+}
+.nc-meta-model {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary, #b2bbc5);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nc-meta-price {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+}
+.nc-summary-refs {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+}
+.nc-summary-hint {
+  margin: 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.nc-link {
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* 收起态仍要可见的提示条（来源 / 失败原因 / 欠款 / 结算提醒）。 */
+.np-notices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  background: color-mix(in srgb, var(--surface-page, #0d1114) 30%, var(--canvas-node-bg, #171b1f));
+  font-size: 11px;
+  line-height: 1.55;
+}
+/* 核心生成动作：带文字的「生成 · N 积分」钮（取代原来的圆形「↑」） */
+.np-generate {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: var(--control-h-compact, 32px);
+  height: var(--control-h-compact, 32px);
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-button, 10px);
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font: inherit;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold, 600);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.np-generate:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+.np-generate:disabled {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-tertiary, #89949f);
+  cursor: default;
+}
+.np-generate:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+.np-form textarea {
+  transition: border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.np-form textarea:focus {
+  border-color: color-mix(in srgb, var(--brand, #04caf6) 48%, var(--border-l2, #ffffff1c)) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand, #04caf6) 8%, transparent);
+}
+.np-control-deck > .hb-select[aria-label='生成模型'] {
+  flex: 1 1 100% !important;
+  max-width: none !important;
+}
+.nc-card .np-control-deck .hb-select {
+  min-height: 28px;
+}
+.nc-card .np-form button {
+  min-height: 24px;
+}
+.np-control-deck > span {
+  min-height: 30px;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-loading-spinner {
+    animation: huabu-spin calc(var(--motion-enter, 250ms) * 4) linear infinite;
+  }
+
+  .nc-card:hover {
+    box-shadow: 0 12px var(--space-8, 32px) light-dark(rgb(15 23 42 / 12%), rgb(0 0 0 / 28%));
+  }
+
+  .nc-card--selected,
+  .nc-card--selected:hover {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand, #04caf6) 14%, transparent), 0 14px 36px light-dark(rgb(15 23 42 / 12%), rgb(0 0 0 / 32%));
+  }
+}

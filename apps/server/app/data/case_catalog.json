@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "source": "huabu/official-showcase",
+  "total": 12,
+  "tags": [
+    {
+      "key": "短片剧集",
+      "label": "短片剧集",
+      "total": 4
+    },
+    {
+      "key": "风格美学",
+      "label": "风格美学",
+      "total": 4
+    },
+    {
+      "key": "分镜导演",
+      "label": "分镜导演",
+      "total": 3
+    },
+    {
+      "key": "概念设计",
+      "label": "概念设计",
+      "total": 3
+    },
+    {
+      "key": "产品展示",
+      "label": "产品展示",
+      "total": 2
+    },
+    {
+      "key": "动画短片",
+      "label": "动画短片",
+      "total": 2
+    },
+    {
+      "key": "声音设计",
+      "label": "声音设计",
+      "total": 2
+    },
+    {
+      "key": "角色设计",
+      "label": "角色设计",
+      "total": 2
+    }
+  ],
+  "list": [
+    {
+      "id": "huabu-case-01-suspense-short",
+      "name": "雨夜站台｜三幕悬疑 AI 短剧",
+      "description": "从剧本节拍拆解到三镜头连续生成：演示角色服装锁定、冷蓝霓虹反打构图与环境音氛围铺垫，适合 30 秒悬疑短剧起稿。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 36,
+      "tags": [
+        "短片剧集",
+        "分镜导演"
+      ],
+      "published_at": "2026年12月01日 18:00"
+    },
+    {
+      "id": "huabu-case-02-ink-fantasy",
+      "name": "山海墨韵｜新中式水墨概念片头",
+      "description": "以宣纸肌理与青绿矿物色为核心的风格美学参考：先用文本节点定调美术规范，再批量出图统一云雾与留白节奏。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 28,
+      "tags": [
+        "风格美学",
+        "概念设计"
+      ],
+      "published_at": "2026年12月01日 16:30"
+    },
+    {
+      "id": "huabu-case-03-character-sheet",
+      "name": "主角定妆三视图｜角色卡一致性工作流",
+      "description": "使用角色卡节点固定正面、侧面、背面与四种核心情绪表情，为后续 AI 漫剧和连续分镜提供稳定的人物锚点。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 28,
+      "tags": [
+        "角色设计",
+        "短片剧集"
+      ],
+      "published_at": "2026年12月01日 12:00"
+    },
+    {
+      "id": "huabu-case-04-director3d-blocking",
+      "name": "3D 导演台走位预演｜双人对话机位调度",
+      "description": "在 3D 导演台里先摆好人物站位与 180 度轴线机位，导出参考底图连入图片节点，避免对话反打镜头穿帮或越轴。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 24,
+      "tags": [
+        "分镜导演",
+        "短片剧集"
+      ],
+      "published_at": "2026年11月30日 20:00"
+    },
+    {
+      "id": "huabu-case-05-scifi-worldbuilding",
+      "name": "轨道电梯｜硬科幻场景概念设定集",
+      "description": "围绕近未来轨道城市搭建视觉世界观：从宏大远景、中景建筑结构到微观材质细节，快速产出统一光影的 AI 概念图组。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 20,
+      "tags": [
+        "概念设计",
+        "风格美学"
+      ],
+      "published_at": "2026年11月30日 15:00"
+    },
+    {
+      "id": "huabu-case-06-healing-anime",
+      "name": "夏末电车｜日式治愈风动画短片",
+      "description": "手绘赛璐珞质感与暖阳逆光色调的动画短片流程：结合剧本节点拆分五组空镜与人物特写，逐段生成流畅镜头。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 20,
+      "tags": [
+        "动画短片",
+        "风格美学"
+      ],
+      "published_at": "2026年11月30日 15:00"
+    },
+    {
+      "id": "huabu-case-07-product-macro",
+      "name": "极简工业风｜智能硬件微距产品展示",
+      "description": "棚拍金属拉丝与轮廓布光方案：通过多角度控制提示词与缓推运镜，生成高质感产品主视觉与 10 秒展示短片。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 16,
+      "tags": [
+        "产品展示",
+        "概念设计"
+      ],
+      "published_at": "2026年11月29日 14:20"
+    },
+    {
+      "id": "huabu-case-08-voiceover-drama",
+      "name": "有声漫剧配音｜台词情绪与环境音效联动",
+      "description": "将剧本对白按角色拆分至音频节点，搭配低沉环境底噪与节奏停顿，实现画面分镜与角色配音的协同预演。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 15,
+      "tags": [
+        "声音设计",
+        "短片剧集"
+      ],
+      "published_at": "2026年11月29日 11:00"
+    },
+    {
+      "id": "huabu-case-09-action-storyboard",
+      "name": "屋顶追逐｜高速运镜与动作衔接分镜",
+      "description": "聚焦动作戏的镜头语言设计：利用低机位广角、跟拍推拉与匹配剪辑提示词，让相邻两段视频保持运动方向一致。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 12,
+      "tags": [
+        "分镜导演",
+        "动画短片"
+      ],
+      "published_at": "2026年11月28日 19:45"
+    },
+    {
+      "id": "huabu-case-10-beverage-tvc",
+      "name": "气泡果茶｜清爽液态高速广告创意",
+      "description": "面向消费品短视频的广告分镜范本：冰块入杯慢动作、逆光水珠飞溅与简洁产品定版，兼顾视觉冲击与信息传达。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 10,
+      "tags": [
+        "产品展示",
+        "风格美学"
+      ],
+      "published_at": "2026年11月28日 10:15"
+    },
+    {
+      "id": "huabu-case-11-costume-variants",
+      "name": "古风群像换装｜同一角色多朝代造型派生",
+      "description": "基于单张角色主设定图派生常服、礼服与战损三种造型变体，保持面部五官特征稳定，适配多集古风短剧连载。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 8,
+      "tags": [
+        "角色设计"
+      ],
+      "published_at": "2026年11月27日 17:30"
+    },
+    {
+      "id": "huabu-case-12-podcast-trailer",
+      "name": "预告片声音设计｜旁白节奏与情绪起承转合",
+      "description": "围绕 20 秒片花拆解旁白文本、转写校对与氛围配乐层次，帮助 AI 创作者先立住听觉节奏再对齐视觉镜头。",
+      "cover_url": "",
+      "final_output": "",
+      "author": "huabu 官方",
+      "like_count": 6,
+      "tags": [
+        "声音设计"
+      ],
+      "published_at": "2026年11月27日 09:00"
+    }
+  ]
+}

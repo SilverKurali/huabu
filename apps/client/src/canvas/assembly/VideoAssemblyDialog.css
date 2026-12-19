@@ -1,0 +1,537 @@
+/*
+ * 分镜成片弹窗的局部样式。
+ *
+ * 观感目标：像「选几张卡片 → 答一句 → 看结果预览」，而不是一张表单。
+ *  - 镜头 = 卡片（勾选 / 标题 / 状态 / 已排第几位），选中态品牌青描边 + 7% 品牌底；
+ *  - 顺序 = 一条可读的胶片链（编号 + 标题 + 上移/下移/移除），不是"标签 + 控件"的行；
+ *  - 配音/字幕 = 两张可开关的选项卡，细节说明收在下方，不占版面；
+ *  - 底部 = 链路预览（N 段镜头 → 剪辑台成片）+ 一句"不生成、不扣积分"；
+ *  - 视觉：石墨中性表面，唯一强调色 var(--brand)；不用渐变/发光/阴影堆叠。
+ *
+ * 颜色/字号/圆角全部走既有主题 token，不新增颜色体系；
+ * 矮屏幕上正文滚动、底部动作固定，保证"送入剪辑台"永远可达。
+ */
+
+.assembly-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6, 24px);
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+.assembly-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: 86vh;
+  border-radius: var(--radius-panel, 14px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--float-bg, #191e22);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+  outline: none;
+}
+.assembly-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-2, 8px);
+}
+.assembly-title {
+  font-size: var(--fs-dialog-title, 18px);
+  letter-spacing: 0.2px;
+}
+.assembly-sub {
+  margin-top: 4px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.assembly-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+.assembly-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+/* 一句人话问句 + 行尾淡字：替代「区块标题 + 计数」的表头 */
+.assembly-ask {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.assembly-ask-q {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+.assembly-ask .assembly-dim {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: var(--fs-micro, 11px);
+  font-variant-numeric: tabular-nums;
+}
+.assembly-dim {
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 镜头卡片：横排自动填充，选中态只换描边与一层极淡品牌底 */
+.assembly-candidates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-2, 8px);
+}
+.assembly-candidate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'box title index'
+    'box status status';
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  padding: 9px 11px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 55%, transparent);
+  cursor: pointer;
+  transition: border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.assembly-candidate:hover:not([data-usable='false']) {
+  border-color: var(--stroke-strong, #ffffff1c);
+}
+.assembly-candidate[data-checked='true'] {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 7%, var(--canvas-node-bg, #171b1f));
+}
+.assembly-candidate[data-usable='false'] {
+  cursor: default;
+  opacity: 0.6;
+}
+.assembly-candidate-box {
+  grid-area: box;
+  align-self: start;
+  margin: 2px 0 0;
+  accent-color: var(--brand, #04caf6);
+  cursor: inherit;
+}
+.assembly-candidate-title {
+  grid-area: title;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-body, 14px);
+  line-height: 1.45;
+}
+.assembly-status {
+  grid-area: status;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+.assembly-status[data-status='ready'] {
+  /* 全表都就绪时不再满屏品牌青：强调只留给"选中"和主 CTA */
+  color: var(--text-tertiary, #89949f);
+}
+.assembly-status[data-status='failed'] {
+  color: var(--danger, #ef4444);
+}
+/* 选中角标：既是"已勾"也是"排第几位" */
+.assembly-index {
+  grid-area: index;
+  align-self: start;
+  font-size: var(--fs-micro, 11px);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 顺序：一条横向胶片链，每段一个胶囊 */
+.assembly-order {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+.assembly-order-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 6px 5px 9px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--controls-bg, #20262b);
+}
+.assembly-order-index {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-micro, 11px);
+}
+.assembly-order-title {
+  min-width: 0;
+  max-width: 168px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-meta, 12px);
+}
+.assembly-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.assembly-audio {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 148px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: var(--radius-chip, 6px);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 70%, transparent);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+.assembly-audio[data-audio-state='ready'] {
+  color: var(--text-secondary, #b2bbc5);
+}
+.assembly-audio[data-audio-state='blocked'] {
+  color: var(--danger, #ef4444);
+}
+
+/* 图标按钮：上移 / 下移 / 移除，只做 18px 的小方块 */
+.assembly-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-chip, 6px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font-family: inherit;
+  font-size: var(--fs-micro, 11px);
+  line-height: 1;
+  cursor: pointer;
+}
+.assembly-icon-btn:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.assembly-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* 可留空的说明：默认折叠，标题本身就是"可以不管" */
+.assembly-more {
+  align-self: flex-start;
+  max-width: 100%;
+}
+.assembly-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  list-style: none;
+}
+.assembly-more > summary::-webkit-details-marker {
+  display: none;
+}
+.assembly-more > summary::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+.assembly-more[open] > summary {
+  margin-bottom: 6px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.assembly-more[open] > summary::before {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.assembly-more > .assembly-hint {
+  padding-left: 10px;
+  border-left: 1px solid var(--stroke-subtle, #ffffff12);
+}
+
+/* 配音/字幕：两张选项卡，关着也能直接送 */
+.assembly-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-2, 8px);
+}
+.assembly-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'box title'
+    'box desc';
+  align-items: start;
+  column-gap: 8px;
+  row-gap: 2px;
+  padding: 9px 11px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 55%, transparent);
+  cursor: pointer;
+  transition: border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.assembly-option:hover {
+  border-color: var(--stroke-strong, #ffffff1c);
+}
+.assembly-option[data-on='true'] {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 7%, var(--canvas-node-bg, #171b1f));
+}
+.assembly-option input {
+  grid-area: box;
+  margin: 2px 0 0;
+  accent-color: var(--brand, #04caf6);
+  cursor: inherit;
+}
+.assembly-option-title {
+  grid-area: title;
+  min-width: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-primary, #f5f7fa);
+  line-height: 1.45;
+}
+.assembly-option-desc {
+  grid-area: desc;
+  min-width: 0;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.55;
+}
+.assembly-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px dashed var(--stroke-subtle, #ffffff12);
+}
+
+.assembly-empty {
+  padding: 10px 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px dashed var(--stroke-subtle, #ffffff12);
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+}
+.assembly-hint {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.7;
+}
+.assembly-error {
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--danger, #ef4444);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+}
+
+/* 结果预览：一条链路 + 一句"不生成、不扣积分"，替代原来那行"已选 N 段" */
+.assembly-preview {
+  padding: 10px 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+}
+.assembly-preview-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.assembly-preview-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.assembly-preview-count {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+.assembly-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.assembly-chain-node {
+  padding: 2px 8px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assembly-chain-node--brand {
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 10%, transparent);
+}
+.assembly-chain-arrow {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+.assembly-preview .assembly-hint {
+  margin-top: 8px;
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.65;
+}
+
+.assembly-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-top: 1px solid var(--stroke-subtle, #ffffff12);
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.assembly-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-chip, 6px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font-family: inherit;
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+}
+.assembly-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+/* 主 CTA：唯一一块实心品牌面积 */
+.assembly-chip.is-brand {
+  padding: 7px 16px;
+  border-color: var(--brand, #04caf6);
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+/* ------------------------------------------------------------------------------------------
+ * R15：逐镜字幕草稿（纵向：标题 / 全宽文本框 / 字数与段数）
+ * 只用既有主题 token；长标题截断，宽面板（1000px 级）也不会把底部动作挤走。
+ * ---------------------------------------------------------------------------------------- */
+
+.assembly-captions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assembly-caption-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--controls-bg, #20262b);
+}
+.assembly-caption-item[data-caption-state='blocked'] {
+  border-color: var(--danger, #ef4444);
+}
+.assembly-caption-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.assembly-caption-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-body, 14px);
+}
+.assembly-caption-meta {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.assembly-caption-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  max-height: 220px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--float-bg, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+  font-size: var(--fs-body, 14px);
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+}
+.assembly-caption-input:focus {
+  border-color: var(--brand, #04caf6);
+}
+.assembly-caption-input:disabled {
+  opacity: 0.6;
+}
+.assembly-caption-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+.assembly-caption-note {
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+/* 底部动作永远可达：面板变宽时提示换行，而不是把按钮挤出去 */
+.assembly-foot .assembly-hint {
+  flex: 1 1 260px;
+  min-width: 0;
+}

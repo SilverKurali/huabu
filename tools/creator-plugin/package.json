@@ -1,0 +1,23 @@
+{
+  "name": "@huabu/creator-plugin",
+  "version": "0.2.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "画布（huabu）创作者插件：一条命令搞定 CLI + MCP，能力只留创作者需要的",
+  "type": "module",
+  "bin": {
+    "huabu-plugin": "./dist/huabu-plugin.mjs"
+  },
+  "files": [
+    "dist/huabu-plugin.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ./build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "selfcheck": "node ./dist/huabu-plugin.mjs --help >/dev/null"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

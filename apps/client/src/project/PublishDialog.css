@@ -1,0 +1,95 @@
+/*
+ * 发布对话框样式：只引用主题变量，风格与项目工作台一致。
+ */
+
+.pd-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.45);
+}
+.pd-card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-4, 16px);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.pd-title {
+  margin: 0 0 var(--space-3, 12px);
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.pd-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  margin-bottom: var(--space-3, 12px);
+}
+.pd-label {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.pd-field input,
+.pd-field textarea {
+  min-height: var(--control-h, 34px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-body, 14px);
+  resize: vertical;
+}
+.pd-field input:focus,
+.pd-field textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--brand, #04caf6) 40%, transparent);
+  outline-offset: 1px;
+}
+.pd-error {
+  margin-bottom: var(--space-3, 12px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--danger, #ef4444) 12%, transparent);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-body, 14px);
+}
+.pd-actions {
+  display: flex;
+  gap: var(--space-2, 8px);
+  justify-content: flex-end;
+}
+.pd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.pd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pd-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+.pd-btn--quiet {
+  border-color: var(--stroke-subtle, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.pd-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}

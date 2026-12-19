@@ -1,0 +1,37 @@
+# 内嵌工作室资源的忽略规则（只作用于本目录，仓库根 .gitignore 不动）
+#
+# 策略：上游发行包解包出来的东西（WASM、wasm-bindgen 分包、音频 worklet、favicon、
+# 上游 README/NOTICE/许可、_headers/.htaccess/snippets）一律不进版本库——它们是
+# 「构建输入」而不是源码，两套加起来约 56 MiB。
+#
+# 进版本库的只有：
+#   README.md / .gitignore（本文件）/ 每套资源一份 VENDOR.json（哈希清单）
+#   language.js（语言模块，两套共用）
+#   photocraft/studio.html、photocraft/studio-bridge.js
+#   filmcraft/studio.html、filmcraft/studio-bridge.js
+#
+# 卸载 / 重装：删除两个目录后重跑
+#   node integrations/studios/fetch-vendor.mjs --install
+# 取包与校验逻辑见 integrations/studios/（fetch-vendor.mjs + manifest.json）。
+
+# 上游解包产物：整目录忽略内容
+/photocraft/**
+/filmcraft/**
+/director3d/**
+
+# 白名单：本项目自己的外壳与其桥接脚本（用 ! 反选，注意上面用的是 /** 而不是目录名本身，
+# 否则父目录被忽略后 ! 规则无法生效）
+!/language.js
+!/photocraft/VENDOR.json
+!/photocraft/studio.html
+!/photocraft/studio-bridge.js
+!/filmcraft/VENDOR.json
+!/filmcraft/studio.html
+!/filmcraft/studio-bridge.js
+# 3D 导演台：外壳 + 转译产物（入口与各 ES module）进版本库，vendor/（three）不进
+!/director3d/studio.html
+!/director3d/*.js
+# 默认静态人物只放行这两个本项目资源，assets/ 里的其它文件仍保持忽略。
+!/director3d/assets/
+!/director3d/assets/NOTICE.txt
+!/director3d/assets/silver-haired-girl.glb

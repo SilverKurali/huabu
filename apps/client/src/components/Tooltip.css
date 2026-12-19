@@ -1,0 +1,52 @@
+.ui-tooltip {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.ui-tooltip--block {
+  display: flex;
+}
+
+.ui-tooltip[data-disabled-trigger='true']:focus-visible {
+  outline: 2px solid var(--selection, #04caf6);
+  outline-offset: 2px;
+  border-radius: var(--radius-control, 10px);
+}
+
+.ui-tooltip__content {
+  position: fixed;
+  z-index: var(--z-overlay, 90);
+  display: block;
+  width: max-content;
+  max-width: min(280px, 80vw);
+  padding: 6px 9px;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--tooltip-bg, #20262b);
+  color: var(--tooltip-fg, #f5f7fa);
+  box-shadow: var(--elev-raised, 0 8px 24px rgb(0 0 0 / 32%));
+  font-size: var(--fs-meta, 12px);
+  font-weight: 400;
+  line-height: var(--leading-compact, 1.4);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-tooltip__content {
+    animation: ui-tooltip-in var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+}
+
+.ui-tooltip__content[hidden] {
+  display: none;
+}
+
+@keyframes ui-tooltip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

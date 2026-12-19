@@ -1,0 +1,28 @@
+{
+  "name": "huabu",
+  "private": true,
+  "version": "0.3.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "节点式 AI 创作画布 · 可私有化部署的白标产品",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "lint": "node scripts/lint-workspace.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test": "node scripts/run-tests.mjs",
+    "test:web": "pnpm -r test",
+    "test:server": "node scripts/run-tests.mjs --server-only",
+    "server": "cd apps/server && uvicorn app.main:app --reload --port 8000",
+    "client": "pnpm --filter client electron:dev",
+    "admin": "pnpm --filter @huabu/admin dev",
+    "verify:canvas": "bash scripts/verify-canvas.sh",
+    "verify:operations": "bash scripts/verify-operations.sh",
+    "test:build-info": "node --test scripts/build-info.test.mjs",
+    "build:info:server": "node scripts/build-info.mjs --component server --out apps/server/build_info.json",
+    "preview:admin": "python3 scripts/preview-admin.py"
+  }
+}

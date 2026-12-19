@@ -1,0 +1,118 @@
+/*
+ * 「我的内容 · 我发布的案例」样式。
+ *
+ * 列表型小分组：每行一条，状态徽标用状态色 + 文字（颜色只是加重，不是唯一信息）。
+ * 品牌青在这里不出现——这组没有主操作，撤回是次要动作用中性色 + hover 转危险色。
+ */
+
+.mc-section {
+  gap: var(--space-2, 8px);
+}
+
+.mc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+.mc-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+}
+
+.mc-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.mc-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-label, 13px);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+/* 20px 高的状态徽标：DESIGN 里 18–24px 的小徽标专用 --radius-chip */
+.mc-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-chip, 6px);
+  font-size: var(--fs-micro, 11px);
+  line-height: var(--leading-compact, 1.4);
+  white-space: nowrap;
+}
+
+.mc-badge--pending {
+  color: var(--warning, #f59e0b);
+}
+
+.mc-badge--approved {
+  color: var(--success, #22c55e);
+}
+
+.mc-badge--rejected {
+  color: var(--danger, #ef4444);
+}
+
+.mc-reason {
+  margin: 0;
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.mc-row-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.mc-meta,
+.mc-hint {
+  margin: 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.mc-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-meta, 12px);
+}
+
+.mc-link {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-meta, 12px);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mc-link:hover {
+  color: var(--danger, #ef4444);
+}

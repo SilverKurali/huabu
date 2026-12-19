@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "sha256": "abe50f9cd2b7a34aa37bbfc43e4b4d15f18b99fda050c98f48d83cb87bf28635",
+  "bytes": 126086,
+  "synced_at": "2026-12-19T06:28:59.461Z",
+  "source": "tools/creator-plugin/dist/huabu-plugin.mjs"
+}

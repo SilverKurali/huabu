@@ -1,0 +1,106 @@
+/* 自绘下拉：触发器、portal 菜单与交互状态共用主题组件槽。 */
+.hb-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h-compact, 32px);
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.hb-select:hover:not(:disabled) {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 12%, transparent);
+}
+
+:where(.hb-select:focus-visible) {
+  outline: 2px solid var(--selection, #04caf6);
+  outline-offset: 1px;
+}
+
+:where(.hb-select:disabled) {
+  cursor: default;
+  opacity: 0.55;
+}
+
+:where(.hb-select-label) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.hb-select-caret) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  opacity: 0.9;
+  line-height: 0;
+}
+
+.hb-select-menu {
+  position: fixed;
+  z-index: var(--z-overlay, 90);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--space-1, 4px);
+  border: 1px solid var(--menu-border, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--menu-bg, #191e22);
+  box-shadow: var(--elev-raised, 0 8px 24px rgb(0 0 0 / 32%));
+}
+
+.hb-select-group-label {
+  padding: 4px 8px;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+}
+
+.hb-select-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--control-h-compact, 32px);
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font-family: inherit;
+  font-size: var(--fs-label, 13px);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hb-select-option[aria-selected='true'] {
+  background: var(--controls-bg, #20262b);
+}
+
+.hb-select-option[data-active='true'] {
+  background: var(--surface-hover, #ffffff0f);
+}
+
+.hb-select-option:focus-visible {
+  outline: 2px solid var(--selection, #04caf6);
+  outline-offset: -2px;
+}
+
+.hb-select-option:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

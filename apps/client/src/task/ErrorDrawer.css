@@ -1,0 +1,32 @@
+.error-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8, 32px);
+  height: var(--space-8, 32px);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.error-drawer-close:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.error-drawer-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .error-drawer-panel {
+    transition: transform var(--motion-enter, 250ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+}

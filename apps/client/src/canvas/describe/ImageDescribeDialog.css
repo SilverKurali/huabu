@@ -1,0 +1,175 @@
+/*
+ * 图片 AI 描述弹窗样式：只引用主题变量。
+ */
+
+.id-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.id-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 560px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--dialog-border, #ffffff1c);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--dialog-bg, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: var(--dialog-shadow, 0 8px 24px rgb(0 0 0 / 32%));
+}
+
+.id-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.id-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.id-sub {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.id-state {
+  padding: var(--space-4, 16px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-body, 14px);
+  text-align: center;
+}
+
+.id-error {
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--danger, #ef4444);
+  border-radius: var(--radius-control, 10px);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-body, 14px);
+}
+
+.id-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-height: 260px;
+  overflow: hidden;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+}
+
+.id-img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.id-actions {
+  display: flex;
+  gap: var(--space-2, 8px);
+}
+
+.id-actions--end {
+  justify-content: flex-end;
+}
+
+.id-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 4px);
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.id-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.id-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.id-btn-icon {
+  flex: 0 0 auto;
+}
+
+.id-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+
+.id-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+
+.id-btn--quiet {
+  border-color: var(--stroke-control, #89949f);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.id-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.id-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.id-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.id-result-label {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.id-description {
+  margin: 0;
+  font-size: var(--fs-body, 14px);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.id-notice {
+  font-size: var(--fs-meta, 12px);
+  color: var(--danger, #ef4444);
+}

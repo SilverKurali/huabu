@@ -1,0 +1,79 @@
+{
+  "$comment": "Work5 内嵌第三方工作室内核的取包清单。所有 sha256 均为上游 GitHub Release 资产的原始哈希，改动即视为供应链风险。",
+  "schema": 1,
+  "pinnedAt": "pinned",
+  "publicRoot": "apps/client/public/studios",
+  "cacheDir": "integrations/studios/.cache",
+  "downloadUrlTemplate": "https://github.com/{repo}/releases/download/{tag}/{asset}",
+  "preserve": [
+    "studio.html",
+    "studio-bridge.js"
+  ],
+  "apps": [
+    {
+      "key": "photocraft",
+      "product": "PhotoCraft",
+      "repo": "storytold/photocraft",
+      "tag": "v0.17.0",
+      "commit": "b8c3f3aa8e2918032cadc0e042664414a03be333",
+      "asset": "photocraft-web-0.17.0.zip",
+      "assetBytes": 12955028,
+      "zipSha256": "9dbc979e138e83136d5958acd0cf7d1832aeae5095409eb4691dca577db5fc99",
+      "archiveRoot": "photocraft-web-0.17.0",
+      "target": "apps/client/public/studios/photocraft",
+      "packagedName": "photocraft-web",
+      "license": "MIT OR Apache-2.0",
+      "licenseFiles": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE",
+        "NOTICE",
+        "ATTRIBUTION.md"
+      ],
+      "trademarkNote": "修改版必须移除 PhotoCraft / ArtCraft 品牌名称与标识（见上游 LICENSE-MIT 与 NOTICE）",
+      "derivedBuild": {
+        "reason": "中文界面：官方 Web 产物缺简体中文字形；FilmCraft Web 版另缺偏好持久化",
+        "sourcePatch": "integrations/studios/language/patches/photocraft-0.17.0-cjk-language.patch",
+        "sourcePatchSha256": "41e390d7532a8b0e3c9c425ca312c63722cb4131d6126566156aa45e7b5a9e52",
+        "fontPin": "integrations/studios/language/font-pin.json",
+        "ledger": "integrations/studios/language/derived-photocraft.json",
+        "rebuild": "node integrations/studios/language/build-derived.mjs --app photo|film|both",
+        "docs": "integrations/studios/language/README.md",
+        "artifactsInGit": false,
+        "fontSha256": "ad31f94eb9ff1f9b0bd2e040cac6cb00288a2c8abf40e6fb0ecef306e6e6a5f4",
+        "toolchainPin": "integrations/studios/language/sources.json#toolchain"
+      }
+    },
+    {
+      "key": "filmcraft",
+      "product": "FilmCraft",
+      "repo": "storytold/filmcraft",
+      "tag": "v0.14.0",
+      "commit": "a2d8e9ce269aba9c399e36262522e11456df6fbf",
+      "asset": "filmcraft-web-0.14.0.zip",
+      "assetBytes": 14300479,
+      "zipSha256": "58140e222600c3fbb8ab5fdb94b95abf31cf13d2ad057182b7a6b64843a7a330",
+      "archiveRoot": "filmcraft-web-0.14.0",
+      "target": "apps/client/public/studios/filmcraft",
+      "packagedName": "filmcraft-web",
+      "license": "MIT OR Apache-2.0",
+      "licenseFiles": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE",
+        "NOTICE"
+      ],
+      "trademarkNote": "修改版必须移除 FilmCraft / ArtCraft 品牌名称与标识（见上游 LICENSE-MIT 与 NOTICE）",
+      "derivedBuild": {
+        "reason": "中文界面：官方 Web 产物缺简体中文字形；FilmCraft Web 版另缺偏好持久化",
+        "sourcePatch": "integrations/studios/language/patches/filmcraft-0.14.0-cjk-language.patch",
+        "sourcePatchSha256": "480134e967865976734e79c8bcdab870a87649ce8ded78afb553e940b9aa7462",
+        "fontPin": "integrations/studios/language/font-pin.json",
+        "ledger": "integrations/studios/language/derived-filmcraft.json",
+        "rebuild": "node integrations/studios/language/build-derived.mjs --app photo|film|both",
+        "docs": "integrations/studios/language/README.md",
+        "artifactsInGit": false,
+        "fontSha256": "ad31f94eb9ff1f9b0bd2e040cac6cb00288a2c8abf40e6fb0ecef306e6e6a5f4",
+        "toolchainPin": "integrations/studios/language/sources.json#toolchain"
+      }
+    }
+  ]
+}

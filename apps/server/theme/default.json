@@ -1,0 +1,44 @@
+{
+  "brand": {
+    "name": "huabu",
+    "logoUrl": "",
+    "faviconUrl": ""
+  },
+  "colors": {
+    "primary": "#04caf6",
+    "primaryHover": "#3fdafd",
+    "onPrimary": "#000000",
+    "success": "#22c55e",
+    "warning": "#f59e0b",
+    "danger": "#ef4444",
+    "canvasBg": "#101315",
+    "nodeBg": "#171b1f",
+    "nodeBorder": "#2a3035",
+    "nodeBorderSelected": "#04caf6",
+    "canvasDot": "#343b40",
+    "edge": "#86909c",
+    "controlsBg": "#20262b",
+    "floatBg": "#191e22",
+    "bodyBg": "#0d1114",
+    "text": {
+      "primary": "#f5f7fa",
+      "secondary": "#b2bbc5",
+      "tertiary": "#89949f"
+    },
+    "border": {
+      "l1": "#ffffff12",
+      "l2": "#ffffff1c",
+      "l3": "#ffffff2b",
+      "control": "#89949f"
+    }
+  },
+  "radius": {
+    "node": 12,
+    "toolbar": 14,
+    "button": 10
+  },
+  "typography": {
+    "fontFamily": "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Source Han Sans SC\", \"WenQuanYi Micro Hei\", sans-serif",
+    "baseSize": 13
+  }
+}

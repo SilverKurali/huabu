@@ -1,0 +1,228 @@
+/*
+ * 素材选择弹窗（第三批A）。
+ * 宽约 720px 并受视口约束；图片网格从 150px 起；正文 14、动作 13、辅助 12。
+ */
+
+.lp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.lp-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 94vw);
+  max-height: min(640px, 86vh);
+  min-height: 0;
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-primary, #f5f7fa);
+}
+.lp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.lp-head-main {
+  min-width: 0;
+}
+.lp-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.lp-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.lp-close {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lp-close:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.lp-upload {
+  display: block;
+  width: 100%;
+  font: inherit;
+  background: transparent;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px dashed var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  text-align: center;
+  font-size: 13px;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  cursor: pointer;
+}
+.lp-upload:hover {
+  background: var(--surface-hover, #ffffff0f);
+}
+.lp-upload--busy,
+.lp-upload:disabled {
+  color: var(--text-tertiary, #89949f);
+  border-color: var(--border-l1, #ffffff12);
+  cursor: default;
+}
+.lp-upload:disabled:hover {
+  background: transparent;
+}
+.lp-error {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--danger, #ef4444);
+}
+.lp-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.lp-state {
+  padding: var(--space-5, 20px) 0;
+  font-size: 14px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.lp-state--error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--danger, #ef4444);
+}
+/* 150px 起：窄屏自动降列，不把缩略图挤成一条 */
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  overflow: hidden;
+  background: var(--canvas-node-bg, #171b1f);
+}
+.lp-pick {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-pick:hover {
+  background: var(--surface-hover, #ffffff0f);
+}
+/* 预览优先完整展示主体，不裁切 */
+.lp-thumb {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  background: var(--surface-page, #0d1114);
+}
+.lp-thumb--missing {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+  border-bottom: 1px dashed var(--border-l2, #ffffff1c);
+}
+.lp-audio {
+  display: block;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-primary, #f5f7fa);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 文件名单独占整行，操作放下一行：4 列时也不会把名字挤成 "PN…" */
+.lp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  min-width: 0;
+}
+.lp-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary, #b2bbc5);
+}
+.lp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.lp-btn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lp-btn:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+}
+.lp-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lp-btn--quiet {
+  border-color: transparent;
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.lp-btn--danger {
+  border-color: transparent;
+  color: var(--text-tertiary, #89949f);
+}
+.lp-btn--danger:hover:not(:disabled) {
+  background: rgba(245, 63, 63, 0.12);
+  color: var(--danger, #ef4444);
+}

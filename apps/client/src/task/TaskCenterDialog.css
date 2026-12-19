@@ -1,0 +1,368 @@
+/*
+ * 任务中心（第三批A）：只做展示层与可访问性。
+ *
+ * 宽度约 880px 并受视口约束（1000px 窗口仍可用）；正文 14、动作 13、辅助 12；
+ * 控件高度 30–34。状态用「文字 + 圆点」双表达，不靠颜色单独承载信息。
+ */
+
+.tc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.tc-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 96vw);
+  height: min(720px, 90vh);
+  min-height: 0;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: 0 var(--space-6, 24px) 60px rgba(0, 0, 0, 0.5);
+  outline: none;
+}
+.tc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px var(--space-5, 20px) 12px;
+  border-bottom: 1px solid var(--border-l1, #ffffff12);
+}
+.tc-head-main {
+  min-width: 0;
+}
+.tc-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.tc-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-head-actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.tc-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px var(--space-5, 20px);
+  border-bottom: 1px solid var(--border-l1, #ffffff12);
+}
+.tc-filter {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tc-filter:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.tc-filter:focus-visible,
+.tc-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+.tc-filter[aria-pressed='true'] {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 14%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+.tc-btn {
+  height: var(--space-8, 32px);
+  padding: 0 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.tc-btn:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+}
+.tc-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tc-btn--quiet {
+  border-color: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-btn--primary {
+  border-color: transparent;
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font-weight: 600;
+}
+.tc-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+.tc-banner {
+  padding: 8px var(--space-5, 20px);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-l1, #ffffff12);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.tc-banner--warn {
+  color: var(--warning, #f59e0b);
+}
+.tc-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px var(--space-5, 20px) var(--space-5, 20px);
+}
+.tc-state {
+  padding: var(--space-6, 24px) 0;
+  font-size: 14px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-state--error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--danger, #ef4444);
+}
+/*
+ * 行高：一屏要放得下更多任务。原来一行 12/14 内边距 + 24px 状态胶囊 + 12px 来源行
+ * ≈ 76px，收起状态只看得到 8 行；现在收到 6/10 内边距 + 18px 胶囊 + 11px 来源行，
+ * 收起行 ≈ 40px（成功/进行中）／≈ 58px（失败多一行常显原因）。
+ */
+.tc-item {
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  background: var(--canvas-node-bg, #171b1f);
+}
+.tc-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+/* 状态：圆点 + 文字，色只是辅助 */
+.tc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: 11px;
+  flex: 0 0 auto;
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tc-status--ok {
+  color: var(--success, #22c55e);
+}
+.tc-status--danger {
+  color: var(--danger, #ef4444);
+}
+.tc-status--running {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.tc-status--queued {
+  color: var(--warning, #f59e0b);
+}
+.tc-status--muted {
+  color: var(--text-secondary, #b2bbc5);
+}
+/* 行首：节点名（拿不到节点名时这里就是模型名，所以两种情况下都不会空白） */
+.tc-item-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #f5f7fa);
+}
+/* 有节点名时，模型名退成次要信息跟在后边 */
+.tc-item-model {
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+}
+.tc-chip {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 12px;
+}
+.tc-item-time {
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.tc-item-toggle {
+  margin-left: auto;
+  flex: 0 0 auto;
+  /* 行内按钮跟着行高收，同时守住 WCAG 24px 最小点击目标高度 */
+  height: var(--space-6, 24px);
+  padding: 0 8px;
+  font-size: 11px;
+}
+/* 来源（项目 / 画布）挪到头行尾部：一行说清「哪个画布的哪个任务」，行高才收得下来 */
+.tc-item-source {
+  flex: 0 1 auto;
+  max-width: 200px;
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/*
+ * 失败原因常显：一行两行就够，全文在 title 里。
+ * 只给文字上色，不加底色/图标——失败已经在状态胶囊上标过一次，这里是补充说明。
+ */
+.tc-item-failure {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 3px;
+  min-width: 0;
+}
+.tc-item-failure-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--danger, #ef4444);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tc-item-code {
+  flex: 0 0 auto;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+}
+.tc-detail {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+}
+.tc-block {
+  display: grid;
+  gap: 4px;
+}
+.tc-block-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-meta {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+  overflow-wrap: anywhere;
+}
+.tc-failure {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary, #b2bbc5);
+  overflow-wrap: anywhere;
+}
+.tc-raw {
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-charges {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary, #b2bbc5);
+}
+.tc-settle {
+  font-size: 13px;
+  color: var(--warning, #f59e0b);
+}
+.tc-id {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  color: var(--text-secondary, #b2bbc5);
+  overflow-wrap: anywhere;
+}
+.tc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.tc-more {
+  padding: 6px 0 14px;
+  text-align: center;
+}
+
+/* 窄视口：留出边距，面板仍受视口约束，不压到边缘 */
+@media (max-width: 720px) {
+.tc-panel {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md, 12px);
+  }
+.tc-head {
+    padding: 12px 14px 10px;
+  }
+.tc-filters {
+    padding: 8px 14px;
+  }
+.tc-list {
+    padding: 10px 14px 16px;
+  }
+.tc-item-toggle {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,477 @@
+/* R13 图片宫格切分窗口：沿用画布主题变量，不改全局布局 */
+.igs-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6, 24px);
+  background: rgba(0, 0, 0, 0.55);
+  overflow: auto;
+}
+/*
+  面板抬到 surface-panel（比画布节点底色亮一档），和背后的画布分层；
+  品牌青在这一屏只留两处：CTA 实心按钮 + 选中格描边，其余强调一律中性。
+*/
+.igs-panel {
+  width: min(860px, 100%);
+  max-height: min(90vh, 960px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  border-radius: var(--radius-node, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.5);
+  outline: none;
+}
+.igs-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.igs-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.igs-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+/* 一句话说清结果：这窗口干的是什么活，不用先读参数 */
+.igs-lede {
+  margin: 4px 0 0;
+  font-size: var(--fs-label, 13px);
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+}
+/* 源图名与原尺寸是核对用的事实，压到三级文字一行 */
+.igs-meta {
+  margin: 2px 0 0;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.igs-close {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.igs-close:hover {
+  border-color: var(--border-l3, #ffffff2b);
+  background: var(--surface-hover, #ffffff0f);
+}
+.igs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* 滚动交给内容区：flex 子项默认会被压缩，必须显式给它可伸缩的滚动高度 */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/*
+  源图 + 等分网格叠层。
+  舞台只负责"居中 + 高度上限"；真正决定尺寸的是 .igs-frame —— 它由 JS 量出
+  图像的实际显示矩形（等比 contain 的整数像素，见 fitImageDisplay），
+  所以叠层 `inset: 0` 跟着的就是**图像本体**，而不是含留白的舞台。
+  这样横图/竖图/方图、窗口缩放后格线都仍然对应原图的等分边界。
+*/
+.igs-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /*
+    flex 子项默认 flex-shrink: 1：内容一多（源图 414px + 9 格预览）舞台会被压到 295px，
+    而内部 frame/网格仍是 414px → 下方格子被 overflow:hidden 裁掉、外层滚动也找不回来。
+    源图区固定自身完整高度，由 .igs-body 承担滚动，footer 始终可达。
+  */
+  flex: 0 0 auto;
+  margin: 0 auto;
+  border-radius: var(--radius-control, 10px);
+  /*
+    不画边框：全局 `* { box-sizing: border-box }` 下，边框会吃掉 2px 内容高，
+    frame 反而溢出被裁。外框改用 frame 的 box-shadow（不参与布局）。
+    底色透明：宽图居中后两侧的留白不该被染成一块黑，图自己站在面板上。
+  */
+  background: transparent;
+  overflow: hidden;
+}
+.igs-frame {
+  position: relative;
+  max-width: 100%;
+  border-radius: var(--radius-control, 10px);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border-l1, #ffffff12);
+}
+.igs-source {
+  display: block;
+  object-fit: contain;
+}
+.igs-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+/* 未选：细虚线 + 极淡底，只提示"这里可以框" */
+.igs-cell {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px;
+  margin: 0;
+  border: 1px dashed color-mix(in srgb, var(--text-primary, #f5f7fa) 30%, transparent);
+  background: color-mix(in srgb, var(--surface-page, #0d1114) 16%, transparent);
+  color: var(--text-primary, #f5f7fa);
+  cursor: pointer;
+  font: inherit;
+}
+.igs-cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* 已选：全屏唯一允许出现在选区上的品牌青（另一处是右下 CTA） */
+.igs-cell.is-on {
+  border-style: solid;
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 12%, transparent);
+}
+.igs-cell:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 1px;
+}
+.igs-cell-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-5, 20px);
+  height: var(--space-5, 20px);
+  padding: 0 4px;
+  border-radius: var(--radius-chip, 6px);
+  background: color-mix(in srgb, var(--surface-page, #0d1114) 62%, transparent);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1;
+}
+
+/* ── 参数：问句 + 卡片，而不是一排并列的小按钮 ───────────────────────── */
+.igs-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.igs-ask-q {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+.igs-sizes {
+  display: flex;
+  gap: 8px;
+}
+.igs-size-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 11px;
+  text-align: left;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  cursor: pointer;
+}
+.igs-size-card:hover:not(:disabled) {
+  border-color: var(--border-l2, #ffffff1c);
+}
+/* 选中只靠"抬起一档的表面 + 更亮的边框 + ✓"，不动品牌青 */
+.igs-size-card.is-active {
+  border-color: var(--border-l3, #ffffff2b);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.igs-size-card:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.igs-size-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.igs-glyph {
+  flex: 0 0 auto;
+}
+.igs-size-name {
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.igs-size-check {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  line-height: 1;
+  color: var(--text-secondary, #b2bbc5);
+}
+/* 未选中的卡片也占着 ✓ 的位置：切换格型时卡片宽度不跳 */
+.igs-size-check.is-idle {
+  visibility: hidden;
+}
+.igs-size-desc {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+/* ── 选区：先说人话，计数与全选/清空退到右边 ─────────────────────────── */
+.igs-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.igs-selection-say {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.igs-count {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 次要说明：折叠的是视觉，DOM 照常渲染 ───────────────────────────── */
+.igs-more {
+  padding: 6px 10px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 60%, transparent);
+}
+.igs-more > summary {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  list-style: none;
+}
+.igs-more > summary::-webkit-details-marker {
+  display: none;
+}
+/* 自己画折叠标记：list-style 去掉后仍有"可以点开"的暗示 */
+.igs-more > summary::before {
+  content: '▸ ';
+}
+.igs-more[open] > summary::before {
+  content: '▾ ';
+}
+.igs-more[open] > summary {
+  margin-bottom: 6px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.igs-more > .igs-hint {
+  font-size: var(--fs-micro, 11px);
+}
+
+.igs-btn {
+  font-size: var(--fs-meta, 12px);
+  padding: 6px 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  cursor: pointer;
+}
+.igs-btn:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  border-color: var(--border-l3, #ffffff2b);
+}
+.igs-btn--quiet {
+  color: var(--text-secondary, #b2bbc5);
+}
+/* 行内主操作：靠右、比次级按钮亮一档，但仍然中性（品牌青只给 CTA 与选区） */
+.igs-btn--go {
+  margin-left: auto;
+  border-color: var(--border-l3, #ffffff2b);
+  background: var(--surface-raised, #20262b);
+}
+.igs-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* 唯一主 CTA：实心品牌青，字用 on-brand */
+.igs-cta {
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--brand, #04caf6);
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  cursor: pointer;
+}
+.igs-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.igs-hint {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.igs-progress {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.igs-state {
+  padding: 18px 14px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px dashed var(--border-l2, #ffffff1c);
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.igs-state--error {
+  color: var(--danger, #ef4444);
+  border-color: color-mix(in srgb, var(--danger, #ef4444) 40%, transparent);
+}
+.igs-notice {
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+.igs-notice--ok {
+  color: var(--success, #22c55e);
+  background: color-mix(in srgb, var(--success, #22c55e) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--success, #22c55e) 25%, transparent);
+}
+.igs-notice--error {
+  color: var(--danger, #ef4444);
+  background: color-mix(in srgb, var(--danger, #ef4444) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger, #ef4444) 25%, transparent);
+}
+/* 预览区可滚动：格子多了也不会把底部保存按钮挤出视口 */
+.igs-preview {
+  /* 不许被 flex 压扁：压扁会让内部滚动条和 body 滚动条打架，缩略图只剩一条缝 */
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  max-height: 30vh;
+  overflow: auto;
+  padding: 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+}
+.igs-preview-cell {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.igs-preview-img {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  border: 1px solid var(--border-l1, #ffffff12);
+  display: block;
+}
+.igs-preview-cell figcaption {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 结果预览：一条链路 + 节点数 + 一次性后果 ───────────────────────── */
+/* 第 1 行"会得到什么"（标题句 + 链路胶囊），第 2 行单独写一次性后果，避免一行挤满 */
+.igs-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.igs-result-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.igs-result-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  font-variant-numeric: tabular-nums;
+}
+.igs-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.igs-chain-node {
+  padding: 3px 8px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-raised, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+/* 末端节点只做"更亮一级"的中性强调，不抢品牌青名额 */
+.igs-chain-node--last {
+  border: 1px solid var(--border-l2, #ffffff1c);
+  color: var(--text-primary, #f5f7fa);
+}
+.igs-chain-arrow {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+.igs-result-note {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.igs-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  padding-top: 10px;
+}
+.igs-foot-hint {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+.igs-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 1080px) {
+  .igs-backdrop {
+    padding: 12px;
+  }
+  .igs-panel {
+    width: min(96vw, 860px);
+    max-height: 94vh;
+  }
+}

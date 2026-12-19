@@ -1,0 +1,81 @@
+银发少女 / silver-haired-girl.glb
+================================
+
+权利来源与 MIT 许可证（Separate MIT License）
+---------------------------------------------
+本 3D 模型（silver-haired-girl.glb）由原作者 SilverKurali 个人原创制作，作为画布（huabu）
+3D 导演台的默认预览人物资产内置于仓库中。55 MB 原始底稿仅用于下方优化过程，不提交至版本库。
+
+本 3D 模型资产**单独按 MIT 许可证开源**，独立于仓库根目录 LICENSE 中的源代码许可条款，
+任何人均可按以下 MIT 许可证条款自由使用、复制、修改、合并、发布、分发、再许可或出售本模型。
+
+MIT License
+
+Copyright (c) 2026 SilverKurali
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+输入（未入库底稿规格记录）
+--------------------------
+文件：银发少女_仅作底稿.glb
+大小：55,287,104 bytes
+SHA-256：65b0d8f29c97c428042d0303d1b830a0bec25ff8b2efefb3014ce4d8903da317
+结构：1 node / 1 mesh / 1 material / 3 images；0 skins / 0 animations（无骨骼、无动画）
+顶点：763,556；三角形：1,468,924
+POSITION 边界 box：
+  min [-0.10390355437994003, -0.5, -0.17573706805706024]
+  max [0.10390355437994003, 0.5, 0.17573706805706024]
+node 变换：未声明 translation / rotation / scale，即恒等变换。
+贴图：Color PNG 4096x4096；ORM JPEG 4096x4096；NormalGL PNG 4096x4096。
+
+输出（仓库内置资产规格）
+------------------------
+文件：silver-haired-girl.glb
+大小：3,016,288 bytes（较输入减少 94.5443%）
+SHA-256：d7a7655444b2cab3443765031931811cd1ea2e138fe3e8720ab8b54499ba9368
+结构：1 node / 1 mesh / 1 material / 3 images；0 skins / 0 animations（无骨骼、无动画）
+顶点：31,003；三角形：44,066
+世界空间边界 box（已应用 node 变换）：
+  min [-0.10383885736803543, -0.4999637007713318, -0.1756365414729658]
+  max [0.10391832526068222, 0.4999745488166809, 0.17570136152415905]
+  尺寸 [0.20775718262871765, 0.9999382495880127, 0.35133790299712486]
+node 变换：
+  translation [0.000039733946323394775, 0.000005424022674560547, 0.00003241002559661865]
+  scale [0.49996912479400635, 0.49996912479400635, 0.49996912479400635]
+  未声明 rotation。该变换是 KHR_mesh_quantization 还原坐标所必需的，不可清除。
+贴图：
+  Color WebP 2048x2048，quality 90，315,550 bytes
+  ORM JPEG 2048x2048，quality 90，180,692 bytes
+  NormalGL PNG 2048x2048，无损 PNG，1,633,219 bytes
+
+优化与加载要求
+--------------
+使用临时运行的 @gltf-transform/cli 4.5.1（pnpm dlx，不作为项目依赖安装）：
+  weld
+  simplify --ratio 0.03 --error 0.001
+  resize --width 2048 --height 2048（Lanczos3）
+  webp --pattern 'Color*' --quality 90 --effort 80
+  jpeg --pattern 'ORM_*' --quality 90
+  quantize --quantize-position 14 --quantize-normal 10 --quantize-texcoord 12
+
+未使用 Draco 或 Meshopt 压缩，不需要 Draco/Meshopt 解码器。
+扩展：EXT_texture_webp、KHR_mesh_quantization（两者均为 required）。
+three 0.184.0 的 GLTFLoader 原生支持这两个扩展；浏览器需支持 WebP。
+量化后的 POSITION 为 normalized int16，NORMAL 为 normalized int16，TEXCOORD_0 为 normalized uint16。
+模型是静态网格，不能宣称或按带骨骼角色使用。坐标系为 glTF 的 Y-up，高度约 1；正面朝向 +X（由渲染对比确认）。

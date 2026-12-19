@@ -1,0 +1,484 @@
+/*
+ * 技能库的局部样式。
+ *
+ * 与素材中心同一套主题 token，不新增配色。左列表右详情：窄窗口时详情收到列表下方，
+ * 网格与正文各自在容器里滚动，面板本身不横向溢出。
+ */
+
+.sk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6, 24px);
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+.sk-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1180px, 100%);
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 14px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--float-bg, #191e22);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+}
+.sk-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-2, 8px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.sk-head-main {
+  min-width: 0;
+}
+.sk-title {
+  font-size: var(--fs-dialog-title, 18px);
+  letter-spacing: 0.2px;
+}
+.sk-sub {
+  margin-top: 4px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.sk-link {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-control, 10px);
+  font-family: inherit;
+}
+.sk-link:hover {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+/* 顶部工具条：分类标签 + 搜索。窄窗口自动折行，绝不横向溢出 */
+.sk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.sk-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-button, 10px);
+  background: var(--controls-bg, #20262b);
+  border: 1px solid var(--border-l1, #ffffff12);
+  min-width: 0;
+}
+.sk-tab {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sk-tab:hover {
+  color: var(--text-primary, #f5f7fa);
+}
+.sk-tab[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--brand, #04caf6) 18%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+/*
+ * 来源分段：跟分类标签栏同一套外观，但语义不同 —— 分类是「讲什么」，
+ * 来源是「这 47 条方法论 / 1601 条模板」。默认「全部」，切了才请求 source 参数。
+ */
+.sk-sources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-button, 10px);
+  background: var(--controls-bg, #20262b);
+  border: 1px solid var(--border-l1, #ffffff12);
+}
+.sk-source {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sk-source:hover {
+  color: var(--text-primary, #f5f7fa);
+}
+.sk-source[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--brand, #04caf6) 18%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+.sk-source-hint {
+  padding: 0 6px;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+}
+.sk-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 200px;
+}
+.sk-search-input {
+  flex: 1 1 auto;
+  min-width: 120px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: var(--canvas-bg, #101315);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+}
+.sk-search-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+.sk-btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sk-btn:hover:not(:disabled) {
+  border-color: var(--border-l3, #ffffff2b);
+}
+.sk-btn:disabled {
+  cursor: default;
+  color: var(--text-tertiary, #89949f);
+  opacity: 0.7;
+}
+.sk-btn--primary {
+  border-color: transparent;
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font-weight: 500;
+}
+.sk-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+/* 小号按钮：就地重试这类"行内动作"，别和主操作抢视觉 */
+.sk-btn--mini {
+  height: var(--space-6, 24px);
+  padding: 0 10px;
+  font-size: var(--fs-meta, 12px);
+}
+/* 需要用户处理的状态（读不到目录 / 后台没启用模型）：与错误通知同色，别和说明文字混在一起 */
+.sk-field-text.sk-warn {
+  color: var(--danger, #ef4444);
+}
+/* 「读不到模型目录」= 文字 + 就地重试按钮，一行放不下就换行 */
+.sk-models-issue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sk-notice {
+  margin: var(--space-2, 8px) var(--space-4, 16px) 0;
+  border-radius: var(--radius-control, 10px);
+  padding: 8px 10px;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.sk-notice[data-tone='error'] {
+  border-color: var(--danger, #ef4444);
+  color: var(--danger, #ef4444);
+}
+/* 主体：左列表右详情，窄到 900px 以下时详情沉到列表下方 */
+.sk-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: var(--space-3, 12px) var(--space-4, 16px) var(--space-4, 16px);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.sk-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 620px;
+  min-width: 0;
+  min-height: 0;
+}
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  min-height: 0;
+}
+.sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 0 0 8px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.sk-card:hover {
+  border-color: var(--border-l3, #ffffff2b);
+}
+.sk-card[aria-pressed='true'] {
+  border-color: var(--brand, #04caf6);
+}
+/* 封面固定比例：加载失败/没有封面时占位留白，网格不因为几张图失败而跳动 */
+.sk-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--canvas-bg, #101315);
+}
+.sk-cover--empty {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--controls-bg, #20262b),
+    var(--controls-bg, #20262b) 8px,
+    var(--canvas-bg, #101315) 8px,
+    var(--canvas-bg, #101315) 16px
+  );
+}
+.sk-card-name {
+  padding: 0 8px;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.5;
+  /* 名称最多两行：卡片高度整齐，长名字不把整列撑开 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sk-card-meta,
+.sk-card-stats {
+  padding: 0 8px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.5;
+}
+.sk-state {
+  padding: var(--space-6, 24px) 16px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px dashed var(--border-l2, #ffffff1c);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+  text-align: center;
+}
+.sk-state--error {
+  border-style: solid;
+  border-color: var(--danger, #ef4444);
+  color: var(--danger, #ef4444);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.sk-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  flex: 0 0 auto;
+}
+.sk-pager-text {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+}
+/* 详情面板：自己的滚动容器，正文再长也不把窗口撑高 */
+.sk-detail {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 380px;
+  max-width: 100%;
+  min-height: 0;
+  border-left: 1px solid var(--stroke-subtle, #ffffff12);
+  padding-left: 12px;
+}
+.sk-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.sk-detail-title {
+  font-size: var(--fs-dialog-title, 18px);
+  line-height: 1.4;
+  word-break: break-word;
+}
+.sk-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: 8px;
+}
+.sk-detail-meta {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+.sk-field-title {
+  margin: 0 0 4px;
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+  color: var(--text-secondary, #b2bbc5);
+}
+.sk-field-text {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+  color: var(--text-primary, #f5f7fa);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.sk-doc-note {
+  margin-bottom: 6px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+/* Markdown 原文：等宽 + 保留换行，纯文本，不做任何渲染 */
+.sk-doc {
+  margin: 0;
+  padding: 10px;
+  max-height: 320px;
+  overflow: auto;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-bg, #101315);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* 详情头：左边标题 + 分条面包屑，右边「回到总览 / 收起」 */
+.sk-detail-heading {
+  min-width: 0;
+}
+.sk-detail-sub {
+  margin-top: 2px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  word-break: break-word;
+}
+.sk-detail-head-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+/* 分条导航：一份长文档的切片，点一个小节看那一段 */
+.sk-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.sk-part {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font-family: inherit;
+  font-size: var(--fs-meta, 12px);
+  text-align: left;
+  cursor: pointer;
+}
+.sk-part:hover {
+  border-color: var(--border-l3, #ffffff2b);
+}
+.sk-part:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 1px;
+}
+/* 搜索命中的小节：给出与卡片上那句「命中小节」对应的视觉落点 */
+.sk-part[data-hit='true'] {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 14%, transparent);
+}
+.sk-part-token {
+  flex: none;
+  min-width: 22px;
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-weight: 600;
+  color: var(--text-secondary, #b2bbc5);
+}
+.sk-part-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* 卡片上的「命中小节」提示：说明这张卡是因为某个小节对上了关键词 */
+.sk-card-hit {
+  padding: 0 8px 6px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+@media (max-width: 900px) {
+.sk-detail {
+    flex: 1 1 100%;
+    border-left: none;
+    border-top: 1px solid var(--stroke-subtle, #ffffff12);
+    padding-left: 0;
+    padding-top: 10px;
+  }
+}

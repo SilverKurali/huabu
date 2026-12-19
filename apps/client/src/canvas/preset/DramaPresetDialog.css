@@ -1,0 +1,317 @@
+/*
+ * 爆款题材预设对话框样式：只引用主题变量。
+ * 观感遵循 docs/design/2026-12-01-dialog-pattern.md：
+ *   ① 选卡片（题材） ② 看一眼这部剧大概长什么样 ③ 结果预览（几个节点 + 一条链路）。
+ */
+
+.dpr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.45);
+}
+.dpr-card {
+  width: 100%;
+  max-width: 760px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-node, 12px);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-primary, #f5f7fa);
+}
+
+/* ① 头部：一句话说清这一步产出什么。 */
+.dpr-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  margin-bottom: var(--space-4, 16px);
+}
+.dpr-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.dpr-sub {
+  margin: 0;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+
+/* ② 题材卡片：题材标签 + 集数 + 名字 + 一句简介。 */
+.dpr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
+  gap: var(--space-3, 12px);
+}
+.dpr-preset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dpr-preset:hover {
+  border-color: var(--brand, #04caf6);
+}
+.dpr-preset:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 2px;
+}
+.dpr-preset-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+.dpr-genre {
+  padding: 2px var(--space-2, 8px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  line-height: 18px;
+}
+.dpr-ep {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  font-variant-numeric: tabular-nums;
+}
+.dpr-preset-name {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+}
+.dpr-preset-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ③ 选中之后：这部剧大概长什么样。 */
+.dpr-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+.dpr-preview-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+.dpr-preview-name {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+}
+.dpr-back {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+}
+.dpr-back:hover:not(:disabled) {
+  color: var(--text-primary, #f5f7fa);
+}
+.dpr-preview-desc {
+  margin: 0;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+}
+
+/* 设定用「问一句 / 答一句」，不用表单式的横向键值表。 */
+.dpr-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-2, 8px) var(--space-3, 12px);
+  margin: 0;
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+}
+.dpr-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dpr-meta dt {
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.dpr-meta dd {
+  margin: 0;
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+
+.dpr-episodes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+.dpr-episodes-title {
+  margin: 0;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+}
+.dpr-episodes ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;  /* 8 集正好一屏放完，不用滚 */
+  margin: 0;
+  padding: 0 0 0 2px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-l3, #ffffff2b) transparent;
+}
+.dpr-episodes li {
+  display: flex;
+  gap: var(--space-2, 8px);
+  padding: 3px 0;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+.dpr-ep-no {
+  flex: none;
+  width: 48px;
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+.dpr-ep-text {
+  min-width: 0;
+}
+
+/* 勾选做成一张可点的说明卡，而不是光秃秃一行 checkbox。 */
+.dpr-check {
+  display: flex;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  cursor: pointer;
+}
+.dpr-check input {
+  margin: 2px 0 0;
+  /* 勾选框刻意不用品牌色：一屏品牌青留给 CTA 与链路末端，避免第三处强调。 */
+  accent-color: var(--text-secondary, #b2bbc5);
+}
+.dpr-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dpr-check-title {
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+}
+.dpr-check-hint {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+
+/* ④ 结果预览：几个节点 + 一条链路 + 一句「不花积分」。 */
+.dpr-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+}
+.dpr-result-title {
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+}
+.dpr-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+.dpr-chain-node {
+  padding: 3px var(--space-2, 8px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 11px;
+  line-height: 18px;
+}
+.dpr-chain-node--brand {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--brand, #04caf6) 10%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+.dpr-chain-arrow {
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.dpr-result-note {
+  margin: 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dpr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-4, 16px);
+}
+.dpr-btn {
+  padding: 7px var(--space-4, 16px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+}
+.dpr-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.dpr-btn--primary {
+  border-color: transparent;
+  background: var(--button-primary-bg, #04caf6);
+  color: var(--button-primary-fg, #000000);
+  font-weight: 600;
+}
+.dpr-btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.dpr-btn--quiet:hover:not(:disabled) {
+  color: var(--text-primary, #f5f7fa);
+}

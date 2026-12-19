@@ -1,0 +1,249 @@
+/*
+ * 拍摄参数弹窗样式（多角度机位 / 打光光位 / 全景）：只引用主题变量。
+ */
+
+.ip-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.5);
+}
+.ip-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 720px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: var(--space-4, 16px);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.ip-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.ip-hint {
+  margin: 0;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.ip-state {
+  padding: var(--space-4, 16px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-body, 14px);
+  text-align: center;
+}
+.ip-error {
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--danger, #ef4444);
+  border-radius: var(--radius-control, 10px);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-body, 14px);
+}
+.ip-tabs {
+  display: flex;
+  gap: var(--space-2, 8px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.ip-tab {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.ip-tab.is-active {
+  border-bottom-color: var(--brand, #04caf6);
+  color: var(--text-primary, #f5f7fa);
+}
+.ip-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+}
+.ip-preview__img {
+  display: block;
+  max-width: 180px;
+  max-height: 120px;
+  border-radius: var(--radius-control, 10px);
+  background: #000;
+  object-fit: contain;
+}
+.ip-preview__meta {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.ip-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+.ip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+.ip-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-button, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.ip-chip.is-active {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 14%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+.ip-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+.ip-field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.ip-field__value {
+  color: var(--text-primary, #f5f7fa);
+  font-variant-numeric: tabular-nums;
+}
+.ip-field input[type='range'] {
+  width: 100%;
+}
+.ip-field input[type='text'],
+.ip-field select {
+  width: 100%;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+}
+.ip-field input[type='color'] {
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  cursor: pointer;
+}
+.ip-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  cursor: pointer;
+}
+.ip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+}
+.ip-note {
+  margin: 0;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.ip-summary {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-hover, #ffffff0f);
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+.ip-readonly summary {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  cursor: pointer;
+}
+.ip-prompt {
+  margin: var(--space-2, 8px) 0 0;
+  max-height: 180px;
+  overflow: auto;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-secondary, #b2bbc5);
+}
+.ip-notice {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--warning, #f59e0b);
+  font-size: var(--fs-body, 14px);
+}
+.ip-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2, 8px);
+}
+.ip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.ip-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ip-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+.ip-btn--quiet {
+  border-color: var(--stroke-subtle, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.ip-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+
+/* 问句化的字段标签：问句为主，可选说明用次级淡字，不再一律「标签: 值」 */
+.ip-field__label i {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+.ip-field__label {
+  font-size: var(--fs-body, 14px);
+  color: var(--text-primary, #f5f7fa);
+}

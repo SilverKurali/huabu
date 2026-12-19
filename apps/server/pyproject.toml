@@ -1,0 +1,16 @@
+[project]
+name = "huabu-server"
+version = "0.3.0"
+license = { file = "../../LICENSE" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+markers = [
+    "real_queue: 用真实队列语义（任务留在 SQL 队列里等 worker，不内联执行）",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

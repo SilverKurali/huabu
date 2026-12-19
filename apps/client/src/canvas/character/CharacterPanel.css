@@ -1,0 +1,166 @@
+/*
+ * 角色卡节点参数区。
+ *
+ * 版式按节点卡 350px 宽算：角色名 / 设定正文 / 参考图 / 音色 / 应用按钮 / 生成入口。
+ * 类名统一 `cp-` 前缀，避免与 PromptPanel（np-）、剧本（sp-）、技能库（sk-）、案例库（cl-）撞车。
+ * 只用既有主题变量，不引新配色。
+ */
+
+.cp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  background: var(--float-bg, #191e22);
+}
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cp-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.cp-dim {
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.cp-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.cp-count--over {
+  color: var(--danger, #ef4444);
+}
+.cp-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.cp-input:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 1px;
+}
+.cp-hint {
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+}
+.cp-hint--warn {
+  color: var(--danger, #ef4444);
+}
+.cp-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-ref {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-control, 10px);
+  overflow: hidden;
+  border: 1px solid var(--border-l2, #ffffff1c);
+}
+.cp-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--controls-bg, #20262b);
+}
+.cp-thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+}
+.cp-ref-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cp-ref-remove:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+.cp-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.cp-btn:hover:not(:disabled) {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.cp-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.cp-btn--primary {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.cp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* 不能应用的原因：跟按钮同一行，用户不用去别处找为什么点不动 */
+.cp-reason {
+  flex: 1 1 100%;
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.4;
+}
+.cp-notice {
+  padding: 6px 8px;
+  border-radius: var(--radius-control, 10px);
+  font-size: 11px;
+  line-height: 1.5;
+  background: rgba(35, 195, 67, 0.12);
+  color: var(--text-primary, #f5f7fa);
+}
+.cp-notice--error {
+  background: rgba(245, 63, 63, 0.12);
+}
+.cp-foot {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}

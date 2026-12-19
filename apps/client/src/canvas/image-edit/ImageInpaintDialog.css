@@ -1,0 +1,252 @@
+/*
+ * 局部重绘弹窗样式：只引用主题变量。
+ */
+
+.ii-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.ii-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 720px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--dialog-border, #ffffff1c);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--dialog-bg, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: var(--dialog-shadow, 0 8px 24px rgb(0 0 0 / 32%));
+}
+
+.ii-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.ii-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ii-hint {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.ii-state {
+  padding: var(--space-4, 16px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-body, 14px);
+  text-align: center;
+}
+
+.ii-error {
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--danger, #ef4444);
+  border-radius: var(--radius-control, 10px);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-body, 14px);
+}
+
+.ii-frame {
+  display: flex;
+  justify-content: center;
+}
+
+.ii-stage {
+  position: relative;
+  /* 舞台盒子必须缩到图片盒子：JS 会把 fit 盒子的宽高写进 inline style，
+     在那之前 `fit-content` 已经保证「舞台盒子 === 图片盒子」。否则竖图的
+     百分比覆盖层会按卡片宽度算，而图片其实窄得多（走查 §0 的 L-3/L-7）。 */
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-page, #0d1114);
+  touch-action: none;
+}
+
+.ii-img {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ii-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.ii-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+}
+
+.ii-widths {
+  display: flex;
+  gap: var(--space-2, 8px);
+  align-items: center;
+}
+
+.ii-width {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ii-width:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.ii-width span {
+  display: block;
+  border-radius: 50%;
+  background: var(--danger, #ef4444);
+}
+
+.ii-width--on {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 14%, transparent);
+}
+
+.ii-count {
+  margin-left: auto;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  font-variant-numeric: tabular-nums;
+}
+
+.ii-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.ii-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.ii-field__label {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.ii-field__hint {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.ii-field textarea {
+  width: 100%;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--field-border, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--field-bg, #0d1114);
+  color: var(--field-fg, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.ii-field textarea:focus {
+  border-color: var(--field-focus-border, #04caf6);
+}
+
+.ii-field textarea::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+
+.ii-select {
+  width: 100%;
+}
+
+.ii-notice {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--warning, #f59e0b);
+  font-size: var(--fs-meta, 12px);
+}
+
+.ii-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2, 8px);
+}
+
+.ii-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ii-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.ii-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ii-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+
+.ii-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+
+.ii-btn--quiet {
+  border-color: var(--stroke-control, #89949f);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.ii-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}

@@ -1,0 +1,348 @@
+/* 「从模板开始」引导弹窗：卡片选模板 + 只问一句 + 结果预览，不做成表单。 */
+
+.gt-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gt-title {
+  font-size: var(--fs-dialog-title, 18px);
+  letter-spacing: 0.2px;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.gt-sub {
+  margin-top: 3px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 三张模板卡：横排等宽，选中态用品牌青描边 + 极淡底，不加阴影 */
+.gt-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2, 8px);
+  margin-bottom: 14px;
+}
+
+.gt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  text-align: left;
+  background: var(--canvas-node-bg, #171b1f);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  color: var(--text-secondary, #b2bbc5);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.gt-card:hover:not(:disabled) {
+  border-color: var(--border-l2, #ffffff1c);
+}
+
+.gt-card.is-active {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 7%, var(--canvas-node-bg, #171b1f));
+}
+
+.gt-card:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.gt-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.gt-card.is-active .gt-card-top {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+.gt-glyph {
+  flex: 0 0 auto;
+}
+
+.gt-card-name {
+  font-size: var(--fs-label, 13px);
+}
+
+.gt-card-check {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+.gt-card-desc {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.55;
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-card-needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.gt-need {
+  padding: 1px 6px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+/* 问句区：一句一行，输入框跟着问句走 */
+.gt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gt-ask-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.gt-ask-q {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.gt-ask-q--quiet {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.gt-ask-limit {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-ask-hint {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-input {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--canvas-node-bg, #171b1f);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  line-height: 1.6;
+  outline: none;
+}
+
+.gt-input:focus {
+  border-color: var(--brand, #04caf6);
+}
+
+.gt-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-input--multi {
+  min-height: 66px;
+  resize: vertical;
+}
+
+/* 可留空的细节：默认折叠，标题本身就是一句"可以不管" */
+.gt-more {
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  padding: 8px 10px;
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 60%, transparent);
+}
+
+.gt-more > summary {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  list-style: none;
+}
+
+.gt-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gt-more[open] > summary {
+  margin-bottom: 10px;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+/* 素材：一块"把图丢这儿"的区域，而不是一个必填输入框 */
+.gt-drop {
+  border: 1px dashed var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  padding: 10px;
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 70%, transparent);
+}
+
+.gt-drop-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gt-drop-status {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-drop-hint {
+  margin-top: 6px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-model {
+  display: block;
+}
+
+.gt-polish {
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  padding-top: 10px;
+}
+
+.gt-polish-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  cursor: pointer;
+}
+
+.gt-error {
+  margin-top: 6px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--danger, #ef4444);
+}
+
+.gt-error--strong {
+  margin-top: 10px;
+  font-size: var(--fs-meta, 12px);
+}
+
+.gt-warn {
+  margin-top: 6px;
+  font-size: var(--fs-micro, 11px);
+  color: var(--warning, #f59e0b);
+}
+
+/* 结果预览：一条链路 + 价格，替代原来那块"价格明细表" */
+.gt-preview {
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  padding: 10px 12px;
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.gt-preview-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gt-preview-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.gt-preview-count {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.gt-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.gt-chain-node {
+  padding: 2px 8px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.gt-chain-node--brand {
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 10%, transparent);
+}
+
+.gt-chain-arrow {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-price-line {
+  margin-top: 6px;
+}
+
+.gt-price-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.gt-price-value {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+.gt-price-detail {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-preview-note {
+  margin-top: 8px;
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gt-foot-note {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.gt-cta {
+  margin-left: auto;
+  font-family: inherit;
+  cursor: pointer;
+}

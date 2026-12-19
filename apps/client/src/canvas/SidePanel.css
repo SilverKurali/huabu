@@ -1,0 +1,475 @@
+/*
+ * 侧栏导航与大纲：身份与视图切换在头部形成稳定层级。
+ * 320px 固定宽度；分组/节点标题 13px，辅助文字使用 11/12px 字阶；操作按钮 30px 高。
+ */
+
+.sp-shell {
+  position: relative;
+  width: 320px;
+  flex: 0 0 320px;
+  margin-right: 0;
+}
+
+.sp-shell[data-collapsed='true'] {
+  width: 0;
+  flex-basis: 0;
+  pointer-events: none;
+}
+
+.sp-inner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  transform: translateX(0);
+  border-left: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--surface-panel, #191e22);
+}
+
+.sp-shell[data-collapsed='true'] .sp-inner {
+  transform: translateX(100%);
+  border-left-color: transparent;
+}
+
+.sp-group-chevron {
+  transform: rotate(0);
+}
+
+.sp-group-chevron[data-open='true'] {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-inner {
+    transition: transform var(--motion-enter, 250ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+
+  .sp-group-chevron {
+    transition: transform var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+
+  .sp-tab--active,
+  .sp-tab--active:hover {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  }
+}
+.sp-head {
+  flex: 0 0 auto;
+  padding: 10px 12px 12px;
+  border-bottom: 1px solid var(--border-l1, #ffffff12);
+  min-width: 0;
+}
+.sp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin-bottom: 12px;
+}
+.sp-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.sp-identity-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in srgb, var(--brand, #04caf6) 28%, var(--border-l1, #ffffff12));
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--brand, #04caf6) 8%, var(--canvas-node-bg, #171b1f));
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.sp-identity-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.sp-title {
+  color: var(--text-primary, #f5f7fa);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.sp-subtitle {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.sp-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+}
+.sp-action-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--border-l1, #ffffff12);
+}
+.sp-tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+}
+.sp-tab {
+  flex: 1;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.sp-tab:hover {
+  color: var(--text-secondary, #b2bbc5);
+}
+.sp-tab--active,
+.sp-tab--active:hover {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.sp-icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.sp-icon:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.sp-icon--danger {
+  color: var(--danger, #ef4444);
+}
+.sp-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+}
+.sp-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin-bottom: 14px;
+  padding: 0 9px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-tertiary, #89949f);
+}
+.sp-search:focus-within {
+  border-color: color-mix(in srgb, var(--brand, #04caf6) 42%, var(--border-l2, #ffffff1c));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand, #04caf6) 7%, transparent);
+}
+.sp-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 12px;
+}
+.sp-search-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+.sp-search-clear {
+  display: grid;
+  place-items: center;
+  width: var(--space-6, 24px);
+  height: var(--space-6, 24px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.sp-search-clear:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.sp-search-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sp-search-result:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.sp-search-result-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sp-search-result-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sp-search-result-title,
+.sp-search-result-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-search-result-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sp-search-result:hover .sp-search-result-title {
+  color: var(--text-primary, #f5f7fa);
+}
+.sp-search-result-id {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.35;
+}
+.sp-section {
+  margin-bottom: 10px;
+}
+.sp-section-title {
+  margin: 0 0 6px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-group {
+  margin-bottom: 6px;
+}
+/* 一行放不下就换行：标题优先占位，操作按钮不被挤掉 */
+.sp-group-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 4px 6px;
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--brand, #04caf6) 8%, transparent);
+}
+.sp-group-name {
+  flex: 1 1 110px;
+  min-width: 110px;
+  padding: 4px 2px;
+  border: none;
+  background: none;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.sp-count {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-rename {
+  flex: 1 1 110px;
+  min-width: 110px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--brand, #04caf6);
+  border-radius: var(--radius-control, 10px);
+  background: var(--field-bg, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.sp-group-members {
+  padding: 4px 0 2px 8px;
+}
+.sp-nodes {
+  display: flex;
+  flex-direction: column;
+}
+/*
+ * 节点行：类型图标 + 标题 + 状态徽标 + 定位箭头，整行可点（平移到该节点）。
+ * 旧版是纯文字一行，看不出类型和状态、也点不动；现在是按钮，右键/中键行为不变。
+ */
+.sp-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.sp-node:hover,
+.sp-node:focus-visible {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.sp-node:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+.sp-node-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-node:hover .sp-node-icon,
+.sp-node:focus-visible .sp-node-icon {
+  color: var(--text-secondary, #b2bbc5);
+}
+.sp-node-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 类型名给读屏用：界面上已有图标，没必要在 320px 里再占一段文字 */
+.sp-node-kind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* 定位箭头：默认不显，悬停/聚焦才出现，避免每行都挂一个装饰符号 */
+.sp-node-locate {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  opacity: 0;
+  transition: opacity var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.sp-node:hover .sp-node-locate,
+.sp-node:focus-visible .sp-node-locate {
+  opacity: 1;
+}
+/* 状态徽标：只在非「待生成」时出现（见 SidePanel.tsx 的说明） */
+.sp-badge {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: var(--radius-chip, 6px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-badge[data-tone='queued'] {
+  color: var(--text-secondary, #b2bbc5);
+}
+.sp-badge[data-tone='running'] {
+  color: var(--brand-ink, var(--brand, #04caf6));
+  border-color: color-mix(in srgb, var(--brand, #04caf6) 40%, transparent);
+}
+.sp-badge[data-tone='ok'] {
+  color: var(--success, #22c55e);
+  border-color: color-mix(in srgb, var(--success, #22c55e) 34%, transparent);
+}
+.sp-badge[data-tone='failed'] {
+  color: var(--danger, #ef4444);
+  border-color: color-mix(in srgb, var(--danger, #ef4444) 34%, transparent);
+}
+.sp-group-members .sp-node {
+  padding-left: var(--space-5, 20px);
+}
+.sp-empty {
+  margin: 0;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-box {
+  width: 100%;
+  min-height: var(--space-8, 32px);
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px dashed var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sp-box:hover {
+  color: var(--text-secondary, #b2bbc5);
+}
+.sp-inner :where(button, input):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}

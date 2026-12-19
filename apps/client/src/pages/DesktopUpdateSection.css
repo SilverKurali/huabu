@@ -1,0 +1,186 @@
+/*
+ * 「桌面客户端更新」分区样式。
+ *
+ * 仅在 Electron 桌面端「个人中心 · 概览」内渲染，复用 ProfileView.css 的
+ * pv-group / pv-group-title / pv-btn / pv-input / pv-hint / pv-tip / pv-field / pv-field-row。
+ * 全量使用设计合约 CSS 令牌，兼容深色与浅色白标主题，不引入第二个品牌色。
+ */
+
+.du-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+}
+
+.du-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+
+.du-version {
+  padding: 2px var(--space-2, 8px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-page, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: var(--fs-meta, 12px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.du-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2, 8px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.5;
+}
+
+.du-badge--incremental {
+  border-color: color-mix(in srgb, var(--success, #22c55e) 35%, var(--border-l2, #ffffff1c));
+  background: color-mix(in srgb, var(--success, #22c55e) 12%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.du-badge--manual {
+  border-color: color-mix(in srgb, var(--warning, #f59e0b) 35%, var(--border-l2, #ffffff1c));
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.du-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  max-width: 560px;
+  padding: var(--space-4, 16px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-page, #0d1114);
+}
+
+.du-card--ready {
+  border-color: color-mix(in srgb, var(--brand, #04caf6) 45%, var(--border-l2, #ffffff1c));
+}
+
+.du-card--manual {
+  border-color: color-mix(in srgb, var(--warning, #f59e0b) 40%, var(--border-l2, #ffffff1c));
+}
+
+.du-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+
+.du-card-title {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.du-card-sub {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.du-notes {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-secondary, #b2bbc5);
+  font-family: inherit;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.du-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-raised, #20262b);
+  border: 1px solid var(--border-l1, #ffffff12);
+}
+
+.du-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--brand, #04caf6);
+}
+
+.du-progress-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  font-variant-numeric: tabular-nums;
+}
+
+.du-status-line {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.du-settings {
+  max-width: 560px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-page, #0d1114);
+}
+
+.du-settings-summary {
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  font-size: var(--fs-label, 13px);
+  font-weight: 500;
+  color: var(--text-secondary, #b2bbc5);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.du-settings-summary:hover {
+  color: var(--text-primary, #f5f7fa);
+}
+
+.du-settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  padding: 0 var(--space-4, 16px) var(--space-4, 16px);
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  padding-top: var(--space-3, 12px);
+}
+
+.du-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2, 8px);
+}
+
+@media (max-width: 560px) {
+  .du-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

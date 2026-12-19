@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <!--
+    本页是本项目内嵌的图像编辑台入口：基于固定上游版本 PhotoCraft 0.17.0
+    （storytold/photocraft, tag v0.17.0, commit b8c3f3aa…, MIT OR Apache-2.0）的中文增强派生构建。
+
+    改了什么是公开可复现的（integrations/studios/language/README.md）：
+      1. 源码补丁 patches/photocraft-0.17.0-cjk-language.patch —— 把宿主供应的字体接进 egui 的
+         界面字族，并新增 window.photocraftLanguage.set() 这条语言唤醒通道；
+      2. 字体 fonts/（Noto Sans SC 子集，SIL OFL 1.1）作为站点静态文件按需加载，wasm 不嵌入；
+      3. 其余是上游原样代码，构建用的上游 commit、release 与 zip sha256 仍记在 VENDOR.json。
+    本项目只额外加载 ./studio-bridge.js 做受控的素材注入与导出捕获。
+    上游入口页保留为 index.html，可单独打开对照。
+  -->
+  <title>图像编辑台 · PhotoCraft 0.17.0</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #262626; }
+    #photocraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #photocraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 16px; text-align: center; color: #b8b8b8; font: 14px system-ui, sans-serif; pointer-events: none; }
+    #photocraft_loading p { margin: 0 0 8px; max-width: 460px; line-height: 1.6; }
+    #photocraft_loading a { color: #e0e0e0; pointer-events: auto; }
+    #photocraft_loading .attrib { color: #8c8c8c; font-size: 12px; margin-top: 6px; }
+    #photocraft_stalled { color: #8c8c8c; visibility: hidden; animation: photocraft-stalled 0s 20s forwards; }
+    @keyframes photocraft-stalled { to { visibility: visible; } }
+  </style>
+</head>
+<body>
+  <canvas id="photocraft_canvas"></canvas>
+  <div id="photocraft_loading">
+    <p>正在加载图像编辑台（PhotoCraft 0.17.0，WebAssembly）…</p>
+    <p class="attrib">PhotoCraft 0.17.0 · storytold/photocraft · MIT OR Apache-2.0 · 本项目中文增强派生构建（上游版本与许可见 VENDOR.json 与本目录 LICENSE/NOTICE）</p>
+    <p id="photocraft_stalled">加载时间偏长。如果一直不出现，可能是静态包文件缺失或版本不匹配。
+      请在项目根执行 node integrations/studios/fetch-vendor.mjs --verify（含派生构建账本）核对资源，然后
+      <a href="">重新加载</a>。</p>
+  </div>
+  <!-- 界面语言：在加载 wasm 之前把「简体中文（或用户手动选的 English）」写进 PhotoCraft 自己的
+       偏好文档 photocraft.preferences（合并，不动主题等下选项）。内核按这份文档画菜单，
+       所以这里写的是真实偏好，不是盖在画布上的假菜单。 -->
+  <script type="module">
+    import { seedStudioLanguage } from '../language.js'
+    seedStudioLanguage('photo')
+  </script>
+  <script type="module">
+    import init, * as bindings from './studio-entry.js'
+    import { WASM_URL } from './studio-entry.js'
+    const wasm = await init({ module_or_path: WASM_URL })
+    window.wasmBindings = bindings
+    dispatchEvent(new CustomEvent('TrunkApplicationStarted', { detail: { wasm } }))
+  </script>
+  <script type="module" src="./studio-bridge.js"></script>
+</body>
+</html>

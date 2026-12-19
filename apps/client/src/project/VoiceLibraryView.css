@@ -1,0 +1,129 @@
+/*
+ * 音色库样式：只引用主题变量。
+ */
+
+.vl-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: var(--surface-page, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+}
+.vl-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.vl-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.vl-back:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.vl-title {
+  margin: 0;
+  font-size: var(--fs-page-title, 22px);
+  font-weight: 600;
+}
+.vl-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--space-4, 16px);
+}
+.vl-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  margin-bottom: var(--space-3, 12px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  font-size: var(--fs-body, 14px);
+}
+.vl-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  padding: var(--space-8, 32px) var(--space-4, 16px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-body, 14px);
+  text-align: center;
+}
+.vl-state-title {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+  color: var(--text-primary, #f5f7fa);
+}
+.vl-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+.vl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+}
+.vl-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  min-width: 0;
+}
+.vl-row-name {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+}
+.vl-row-id {
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-label, 13px);
+}
+.vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.vl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.vl-btn--quiet {
+  border-color: var(--stroke-subtle, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.vl-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": false,
+    "outDir": "./.bridge-build",
+    "rootDir": "../../apps/client/src",
+    "baseUrl": "../../apps/client",
+    "paths": { "@/*": ["src/*"] },
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": false,
+    "newLine": "lf"
+  },
+  "include": [
+    "../../apps/client/src/studios/photocraft/photoBridge.ts",
+    "../../apps/client/src/studios/filmcraft/filmBridge.ts",
+    "../../apps/client/src/studios/director3d/main.ts",
+    "../../apps/client/src/studios/director3d/director3dBridge.ts"
+  ]
+}

@@ -1,0 +1,175 @@
+/*
+ * 画布设计合约：已接入客户端与管理后台。
+ * 本文件是静态 CSS 令牌唯一所有者；客户端与后台 ThemeProvider 只拥有合并后的运行时值。
+ * Layer 1 镜像 ThemeConfig / 首帧字面值；Layer 2 为语义；
+ * Layer 3 为通用 UI；Layer 4 为组件槽。所有运行时引用保留回退。
+ */
+
+/* Layer 1 · 字面值：ThemeProvider 可用同名 inline 变量覆盖。 */
+:root {
+  --brand: #04caf6;
+  --brand-hover: #3fdafd;
+  /* 品牌色当**文字**用的可读版本。默认（深色）等于品牌色本身；白标把 bodyBg 配成
+     浅色时，客户端 ThemeProvider 会按背景亮度把它压到满足 4.5:1 的最亮版本，
+     否则品牌青在白底上只有 1.95:1，肉眼几乎看不见。 */
+  --brand-ink: var(--brand, #04caf6);
+  --on-brand: #000000;
+
+  --body-bg: #0d1114;
+  --float-bg: #191e22;
+  --controls-bg: #20262b;
+  --text-primary: #f5f7fa;
+  --text-secondary: #b2bbc5;
+  --text-tertiary: #89949f;
+  --border-l1: #ffffff12;
+  --border-l2: #ffffff1c;
+  --border-l3: #ffffff2b;
+  /* 交互控件边界；低透明度 --border-* 仅用于装饰分隔。 */
+  --control-border: #89949f;
+
+  /* 状态色镜像 shared ThemeConfig，运行时由同名 inline 变量覆盖。 */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --base-size: 13px;
+
+  --radius-node: 12px;
+  --radius-toolbar: 14px;
+  --radius-button: 10px;
+  /* 标签/徽标档：高度 18–24px 的小块用 10px 会直接变成胶囊（圆角 ≥ 半高），
+     这是 2026-12-01「椭圆按钮改圆角矩形」时补的第四档。 */
+  --radius-chip: 6px;
+
+  /* 画布 C-extension：保留既有 ThemeConfig / CSS 名称。 */
+  --canvas-bg: #101315;
+  --canvas-node-bg: #171b1f;
+  --canvas-node-border: #2a3035;
+  /* CSS 首帧别名；primary-only 合并仍由主题来源层解析。 */
+  --canvas-node-border-selected: var(--brand, #04caf6);
+  --canvas-dot: #343b40;
+  --edge: #86909c;
+}
+
+/* Layer 2 · 语义：品牌角色、8 档字阶、4pt 间距与 3 档圆角。 */
+:root {
+  --surface-page: var(--body-bg, #0d1114);
+  --surface-canvas: var(--canvas-bg, #101315);
+  --surface-panel: var(--float-bg, #191e22);
+  --surface-raised: var(--controls-bg, #20262b);
+  --surface-hover: #ffffff0f;
+  --surface-hover: color-mix(in srgb, var(--text-primary, #f5f7fa) 6%, transparent);
+
+  --stroke-subtle: var(--border-l1, #ffffff12);
+  --stroke-strong: var(--border-l2, #ffffff1c);
+  --stroke-emphasis: var(--border-l3, #ffffff2b);
+  --stroke-control: var(--control-border, #89949f);
+
+  --accent: var(--brand, #04caf6);
+  --selection: var(--brand, #04caf6);
+
+  --fs-micro: 11px;
+  --fs-meta: 12px;
+  --fs-label: 13px;
+  --fs-body: 14px;
+  --fs-subtitle: 16px;
+  --fs-heading: 18px;
+  --fs-page-title: 22px;
+  --fs-display: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --leading-title: 1.35;
+  --leading-body: 1.75;
+  --leading-compact: 1.4;
+  --tracking-cjk: normal;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-sm: var(--radius-button, 10px);
+  --radius-md: var(--radius-node, 12px);
+  --radius-lg: var(--radius-toolbar, 14px);
+}
+
+/* Layer 3 · 通用 UI：控件、高度、七级层级、动效与焦点。 */
+:root {
+  --control-h: 34px;
+  --control-h-compact: 32px;
+  --control-h-form: 36px;
+  --radius-control: var(--radius-sm, 10px);
+
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border-l2, #ffffff1c);
+  --elev-raised: 0 8px 24px rgb(0 0 0 / 32%);
+
+  /* 第 4 级外壳内部固定为 30 / 40 两档，其余每级一个值。 */
+  --z-canvas: 0;
+  --z-node-sticky: 10;
+  --z-node-actions: 20;
+  --z-chrome: 30;
+  --z-dock: 40;
+  --z-overlay: 90;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  --motion-instant: 100ms;
+  --motion-fast: 150ms;
+  --motion-enter: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --focus-ring: 0 0 0 2px #04caf699;
+  --focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand, #04caf6) 60%, transparent);
+}
+
+/* Layer 4 · 组件槽：只登记跨组件共享的槽，不建立平行主题。 */
+:root {
+  --fs-dialog-title: var(--fs-heading, 18px);
+
+  --button-primary-bg: var(--brand, #04caf6);
+  --button-primary-fg: var(--on-brand, #000000);
+  --button-primary-hover-bg: var(--brand-hover, #3fdafd);
+  --button-secondary-bg: var(--surface-raised, #20262b);
+  --button-secondary-fg: var(--text-primary, #f5f7fa);
+  --button-secondary-border: var(--stroke-control, #89949f);
+
+  --field-bg: var(--surface-page, #0d1114);
+  --field-fg: var(--text-primary, #f5f7fa);
+  --field-border: var(--stroke-control, #89949f);
+  --field-focus-border: var(--selection, #04caf6);
+
+  --dialog-bg: var(--surface-panel, #191e22);
+  --dialog-fg: var(--text-primary, #f5f7fa);
+  --dialog-border: var(--stroke-strong, #ffffff1c);
+  --dialog-radius: var(--radius-lg, 14px);
+  --dialog-shadow: var(--elev-raised, 0 8px 24px rgb(0 0 0 / 32%));
+  --radius-panel: var(--radius-lg, 14px);
+
+  --menu-bg: var(--surface-panel, #191e22);
+  --menu-border: var(--stroke-control, #89949f);
+  --menu-item-hover-bg: var(--surface-hover, #ffffff0f);
+  --tooltip-bg: var(--surface-raised, #20262b);
+  --tooltip-fg: var(--text-primary, #f5f7fa);
+  --toast-bg: var(--surface-raised, #20262b);
+  --toast-fg: var(--text-primary, #f5f7fa);
+
+  /* 节点、点阵、连线直接消费 Layer 1 的 --canvas-* / --edge 槽。 */
+}
+
+/* reduce 下空间运动取消；时长只服务透明度与非空间颜色反馈。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-fast: 100ms;
+    --motion-enter: 100ms;
+  }
+}

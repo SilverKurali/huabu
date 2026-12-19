@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "app/clip_plan_srt.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "clip-plan-srt-rs",
+  "exports": [
+    {
+      "name": "parse_srt",
+      "file": "app/clip_plan_srt.py",
+      "line": 48,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "duration",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "SrtCue[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "SrtCue",
+      "file": "app/clip_plan_srt.py",
+      "line": 18,
+      "reason": "class: decorated with `@dataclass`, public class attribute `cue_id`, public class attribute `end_ms`, public class attribute `start_ms`, public class attribute `text`"
+    },
+    {
+      "name": "SrtParseError",
+      "file": "app/clip_plan_srt.py",
+      "line": 25,
+      "reason": "class: inherits from ValueError, public attribute `code`, public attribute `message`"
+    }
+  ]
+}

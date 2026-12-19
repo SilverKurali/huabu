@@ -1,0 +1,292 @@
+/*
+ * 「把这张画布发布为案例」窗口样式（答一句 → 选标签 → 流程预览）。
+ *
+ * 只用 `design/contract/tokens.css` 的令牌：表面走 4 级（面板底 + 抬升卡片），
+ * 控件边界用 --stroke-control，圆角只用 --radius-control / --radius-chip，
+ * 品牌青一屏只出现一处（主按钮），标签选中态靠底色 + 勾号而非再来一处品牌色。
+ */
+
+.pc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.pc-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 540px;
+  max-height: calc(100vh - 2 * var(--space-6, 24px));
+  overflow: auto;
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--dialog-border, #ffffff1c);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--surface-panel, #191e22);
+  box-shadow: var(--elev-raised, 0 8px 24px rgb(0 0 0 / 32%));
+  color: var(--text-primary, #f5f7fa);
+}
+
+.pc-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.pc-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--leading-title, 1.35);
+}
+
+.pc-sub {
+  margin: 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.pc-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.pc-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.pc-label {
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-label, 13px);
+}
+
+.pc-limit {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-input,
+.pc-textarea {
+  min-height: var(--control-h-form, 36px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--field-border, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--field-bg, #0d1114);
+  color: var(--field-fg, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-body, 14px);
+  outline: none;
+}
+
+.pc-textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.pc-input:focus,
+.pc-textarea:focus {
+  border-color: var(--field-focus-border, #04caf6);
+}
+
+.pc-input::placeholder,
+.pc-textarea::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+
+.pc-hint {
+  margin: 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.pc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+
+.pc-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-compact, 32px);
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+}
+
+.pc-tag:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.pc-tag:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.pc-tag--on {
+  border-color: var(--stroke-control, #89949f);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+
+/* 选中不光靠底色：补一个勾号，色觉障碍用户也看得出选没选 */
+.pc-tag--on::after {
+  content: "✓";
+  margin-left: var(--space-1, 4px);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-micro, 11px);
+}
+
+.pc-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.pc-preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.pc-preview-title {
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+}
+
+.pc-preview-count {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px);
+}
+
+.pc-chain-node {
+  padding: 2px var(--space-2, 8px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-micro, 11px);
+}
+
+.pc-chain-node--out {
+  border-color: var(--border-l2, #ffffff1c);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.pc-chain-sep {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+}
+
+.pc-error {
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-meta, 12px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.pc-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  justify-content: flex-end;
+  margin-top: var(--space-1, 4px);
+}
+
+.pc-notice {
+  margin-right: auto;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: var(--leading-compact, 1.4);
+}
+
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  font-weight: var(--font-weight-medium, 500);
+  cursor: pointer;
+}
+
+.pc-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.pc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pc-btn--primary {
+  background: var(--button-primary-bg, #04caf6);
+  color: var(--button-primary-fg, #000000);
+}
+
+.pc-btn--primary:hover:not(:disabled) {
+  background: var(--button-primary-hover-bg, #3fdafd);
+}
+
+.pc-btn--quiet {
+  border-color: var(--stroke-control, #89949f);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.pc-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.pc-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-micro, 11px);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pc-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}

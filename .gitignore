@@ -1,0 +1,77 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+out/
+build/
+release/
+.vite/
+
+# 例外：客户端图标是打包资源，必须入库（上面的 build/ 会误伤）
+!apps/client/build/
+# 例外：创作者插件的发行物是**发给用户的单文件**（用户装的就是它，没有构建步骤可跑），
+# 必须入库；上面的 dist/ 会误伤。改了 tools/creator-plugin/src 就要重新 build 并一起提交。
+!tools/creator-plugin/dist/
+!tools/creator-plugin/dist/huabu-plugin.mjs
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# 数据与日志（开发库、产物、生成文件）
+data/
+!apps/client/src/vendor/grok-bot-avatar-engine/data/
+!apps/client/src/vendor/grok-bot-avatar-engine/data/*.json
+# 例外：技能库/案例库目录是构建出来的内置产品数据（scripts/build-*-catalog.mjs 生成），随仓库分发
+!apps/server/app/data/
+!apps/server/app/data/*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.log
+.DS_Store
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 密钥、证书与 CLI 凭据
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+token.json
+plugin-key.json
+
+# AI 代理 / 编辑器 / 本地验证临时产物
+.zcode/
+.mimocode/
+.screenshots/
+.claude/
+.codex/
+.agents/
+.cursor/
+.vscode/
+.idea/
+
+# Rust 构建缓存
+apps/server/rust/target/
+
+# 构建身份：由 pnpm build:info:server 生成，不入库
+apps/server/build_info.json
+
+# 本地供应商同步脚本（含 API Key，勿提交）
+apps/server/scripts_sync_providers.py

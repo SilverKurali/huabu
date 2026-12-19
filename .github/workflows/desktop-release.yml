@@ -1,0 +1,480 @@
+name: Desktop Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Target platform to build (default: all 3 platforms)'
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - windows-x64
+          - linux-x64
+          - macos-arm64
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: desktop-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-studios:
+    name: Prepare Chinese studio WASM bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute build matrix
+        id: set-matrix
+        shell: bash
+        env:
+          SELECTED_PLATFORM: ${{ inputs.platform || 'all' }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const selected = process.env.SELECTED_PLATFORM || "all";
+            const allTargets = [
+              {
+                target: "windows-x64",
+                os: "windows-latest",
+                arch: "x64",
+                builder_args: "--win nsis portable --x64 --publish never",
+                artifact_name: "huabu-desktop-windows-x64",
+                electron_cache_dir: "~/AppData/Local/electron/Cache",
+                builder_cache_dir: "~/AppData/Local/electron-builder/Cache",
+              },
+              {
+                target: "linux-x64",
+                os: "ubuntu-latest",
+                arch: "x64",
+                builder_args: "--linux AppImage --x64 --publish never",
+                artifact_name: "huabu-desktop-linux-x64",
+                electron_cache_dir: "~/.cache/electron",
+                builder_cache_dir: "~/.cache/electron-builder",
+              },
+              {
+                target: "macos-arm64",
+                os: "macos-15",
+                arch: "arm64",
+                builder_args: "--mac dmg zip --arm64 --publish never",
+                artifact_name: "huabu-desktop-macos-arm64",
+                electron_cache_dir: "~/Library/Caches/electron",
+                builder_cache_dir: "~/Library/Caches/electron-builder",
+              },
+            ];
+            const include = selected === "all"
+              ? allTargets
+              : allTargets.filter((t) => t.target === selected);
+            if (include.length === 0) {
+              console.error("Unknown platform input:", selected);
+              process.exit(1);
+            }
+            const json = JSON.stringify({ include });
+            console.log("Selected matrix:", json);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${json}\n`);
+          '
+
+      - name: Restore cached studio WASM bundle
+        id: studios-cache
+        uses: actions/cache@v4
+        with:
+          path: integrations/studios/.ci-bundle
+          key: studios-derived-v1-${{ hashFiles('integrations/studios/manifest.json', 'integrations/studios/language/sources.json', 'integrations/studios/language/font-pin.json', 'integrations/studios/language/patches/*.patch', 'integrations/studios/language/build-font.py') }}
+
+      - name: Setup Node.js 22
+        if: steps.studios-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Python 3.12
+        if: steps.studios-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned Rust, trunk, wasm-bindgen-cli & fonttools
+        if: steps.studios-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v curl tar patch zip unzip >/dev/null
+
+          rustup toolchain install 1.99.0 --profile minimal --target wasm32-unknown-unknown
+          rustup default 1.99.0
+          rustc --version
+          cargo --version
+
+          mkdir -p "$HOME/.local/bin" /tmp/trunk-extract /tmp/wb-extract
+          curl -sSL --fail \
+            "https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /tmp/trunk-extract
+          install -m 755 "$(find /tmp/trunk-extract -name trunk -type f | head -n 1)" "$HOME/.local/bin/trunk"
+
+          curl -sSL --fail \
+            "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz" \
+            | tar -xz -C /tmp/wb-extract
+          install -m 755 "$(find /tmp/wb-extract -name wasm-bindgen -type f | head -n 1)" "$HOME/.local/bin/wasm-bindgen"
+
+          rm -rf /tmp/trunk-extract /tmp/wb-extract
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/trunk" --version
+          "$HOME/.local/bin/wasm-bindgen" --version
+
+          python3 -m venv /tmp/studios-venv
+          /tmp/studios-venv/bin/pip install --no-cache-dir "fonttools[woff]==4.60.1"
+
+      - name: Build & verify Chinese-derived PhotoCraft & FilmCraft WASM studios
+        if: steps.studios-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHON=/tmp/studios-venv/bin/python \
+            node integrations/studios/language/build-derived.mjs --app both --allow-source-drift
+          node integrations/studios/apply-shims.mjs
+          node integrations/studios/fetch-vendor.mjs --verify
+          node integrations/studios/apply-shims.mjs --check
+          node integrations/studios/language/install-derived.mjs --verify
+
+          mkdir -p integrations/studios/.ci-bundle
+          tar -czf integrations/studios/.ci-bundle/studios-bundle.tar.gz \
+            --exclude='apps/client/public/studios/photocraft/studio.html' \
+            --exclude='apps/client/public/studios/photocraft/studio-bridge.js' \
+            --exclude='apps/client/public/studios/photocraft/VENDOR.json' \
+            --exclude='apps/client/public/studios/filmcraft/studio.html' \
+            --exclude='apps/client/public/studios/filmcraft/studio-bridge.js' \
+            --exclude='apps/client/public/studios/filmcraft/VENDOR.json' \
+            apps/client/public/studios/photocraft \
+            apps/client/public/studios/filmcraft \
+            integrations/studios/language/derived-photocraft.json \
+            integrations/studios/language/derived-filmcraft.json
+          ls -lh integrations/studios/.ci-bundle/studios-bundle.tar.gz
+
+      - name: Upload studio WASM bundle for platform builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: studios-bundle
+          path: integrations/studios/.ci-bundle/studios-bundle.tar.gz
+          retention-days: 1
+          if-no-files-found: error
+
+  build:
+    name: Build desktop (${{ matrix.target }})
+    needs: prepare-studios
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare-studios.outputs.matrix) }}
+    steps:
+      - name: Configure git line endings on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: git config --global core.autocrlf false
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify runner architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Runner OS: ${{ runner.os }}, Arch: ${{ runner.arch }}, uname -m: $(uname -m)"
+          if [ "${{ matrix.target }}" = "macos-arm64" ] && [ "$(uname -m)" != "arm64" ]; then
+            echo "::error::Expected Apple Silicon arm64 runner, got $(uname -m)"
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cache Electron & electron-builder binaries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ matrix.electron_cache_dir }}
+            ${{ matrix.builder_cache_dir }}
+          key: electron-builder-${{ matrix.target }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            electron-builder-${{ matrix.target }}-
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download studio WASM bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: studios-bundle
+          path: .ci-studios-tmp
+
+      - name: Extract studio WASM bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -xzf .ci-studios-tmp/studios-bundle.tar.gz
+          rm -rf .ci-studios-tmp
+          ls -la apps/client/public/studios/photocraft apps/client/public/studios/filmcraft
+
+      - name: Build client web bundle & verify studio resources
+        env:
+          HUABU_REVISION: ${{ github.sha }}
+          HUABU_DIRTY: "false"
+        run: pnpm --filter @huabu/client build
+
+      - name: Run Electron unit tests
+        run: pnpm --filter @huabu/client test:electron
+
+      - name: Package desktop installer (${{ matrix.target }})
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          set -euo pipefail
+          pnpm --filter @huabu/client exec electron-builder ${{ matrix.builder_args }}
+
+      - name: Verify packaged app.asar, stage artifacts & generate SHA256 checksums
+        shell: bash
+        env:
+          BUILD_TARGET: ${{ matrix.target }}
+        run: |
+          node -e '
+            const crypto = require("node:crypto");
+            const fs = require("node:fs");
+            const path = require("node:path");
+
+            const target = process.env.BUILD_TARGET;
+            const releaseDir = path.resolve("apps/client/release");
+            const stageDir = path.resolve("apps/client/release-stage");
+            fs.rmSync(stageDir, { recursive: true, force: true });
+            fs.mkdirSync(stageDir, { recursive: true });
+
+            if (!fs.existsSync(releaseDir)) {
+              throw new Error(`Missing release directory: ${releaseDir}`);
+            }
+
+            const rawEntries = fs.readdirSync(releaseDir, { withFileTypes: true });
+            console.log("=== apps/client/release contents ===");
+            for (const entry of rawEntries) {
+              const full = path.join(releaseDir, entry.name);
+              const label = entry.isDirectory() ? "[dir]" : `${fs.statSync(full).size} B`;
+              console.log(`  ${entry.name} (${label})`);
+            }
+
+            // 1) Verify packaged app.asar contains studios WASM + runtime without test leaks
+            const asarCandidates = {
+              "windows-x64": path.join(releaseDir, "win-unpacked", "resources", "app.asar"),
+              "linux-x64": path.join(releaseDir, "linux-unpacked", "resources", "app.asar"),
+              "macos-arm64": path.join(releaseDir, "mac-arm64", "画布.app", "Contents", "Resources", "app.asar"),
+            };
+            const asarPath = asarCandidates[target];
+            if (!asarPath || !fs.existsSync(asarPath)) {
+              throw new Error(`Expected packaged app.asar missing: ${asarPath}`);
+            }
+            const fd = fs.openSync(asarPath, "r");
+            let asarFiles;
+            try {
+              const head = Buffer.alloc(16);
+              fs.readSync(fd, head, 0, 16, 0);
+              const jsonLen = head.readUInt32LE(12);
+              const jsonBuf = Buffer.alloc(jsonLen);
+              fs.readSync(fd, jsonBuf, 0, jsonLen, 16);
+              const tree = JSON.parse(jsonBuf.toString("utf8"));
+              asarFiles = new Set();
+              const walk = (node, prefix) => {
+                for (const [k, v] of Object.entries(node.files || {})) {
+                  const rel = prefix ? `${prefix}/${k}` : k;
+                  if (v.files) walk(v, rel);
+                  else asarFiles.add(rel);
+                }
+              };
+              walk(tree, "");
+            } finally {
+              fs.closeSync(fd);
+            }
+            const requiredInAsar = [
+              "package.json",
+              "electron/main.cjs",
+              "electron/preload.cjs",
+              "electron/updater.cjs",
+              "out/electron-updater.cjs",
+              "dist/index.html",
+              "dist/build-info.json",
+              "dist/studios/language.js",
+              "dist/studios/filmcraft/filmcraft_web_bg.wasm",
+              "dist/studios/filmcraft/filmcraft_web.js",
+              "dist/studios/photocraft/studio-entry.js",
+              "dist/studios/photocraft/app/parts.txt",
+              "dist/studios/photocraft/fonts/noto-sans-sc/NotoSansSC-Work5-Regular.ttf",
+            ];
+            for (const req of requiredInAsar) {
+              if (!asarFiles.has(req)) {
+                throw new Error(`Packaged app.asar missing required entry: ${req}`);
+              }
+            }
+            const appUpdateYml = path.join(path.dirname(asarPath), "app-update.yml");
+            if (!fs.existsSync(appUpdateYml)) {
+              throw new Error(`Expected app-update.yml missing next to app.asar: ${appUpdateYml}`);
+            }
+            const leakedTests = [...asarFiles].filter((f) => /\.test\.cjs$/.test(f));
+            if (leakedTests.length > 0) {
+              throw new Error(`Packaged app.asar contains test files: ${leakedTests.join(", ")}`);
+            }
+            console.log(`✔ app.asar verified (${asarFiles.size} files, ${fs.statSync(asarPath).size} bytes)`);
+
+            // 2) Select target installers + differential update metadata (latest*.yml, *.blockmap)
+            const topFiles = rawEntries
+              .filter((e) => e.isFile())
+              .map((e) => e.name)
+              .sort();
+
+            const installerMatchers = {
+              "windows-x64": (name) => name.endsWith(".exe"),
+              "linux-x64": (name) => name.endsWith(".AppImage"),
+              "macos-arm64": (name) => name.endsWith(".dmg") || name.endsWith(".zip"),
+            };
+            const isInstaller = installerMatchers[target];
+            const isUpdateMeta = (name) =>
+              name.endsWith(".blockmap") || /^latest.*\.yml$/i.test(name);
+
+            const installers = topFiles.filter(isInstaller);
+            const updateMeta = topFiles.filter((n) => !isInstaller(n) && isUpdateMeta(n));
+
+            const expectedFeedYml = {
+              "windows-x64": "latest.yml",
+              "linux-x64": "latest-linux.yml",
+              "macos-arm64": "latest-mac.yml",
+            }[target];
+            if (!updateMeta.includes(expectedFeedYml)) {
+              throw new Error(`Expected update feed manifest ${expectedFeedYml} missing in release dir (got: ${updateMeta.join(", ")})`);
+            }
+            if ((target === "windows-x64" || target === "macos-arm64") && !updateMeta.some((n) => n.endsWith(".blockmap"))) {
+              throw new Error(`Expected .blockmap differential metadata missing for ${target} (got: ${updateMeta.join(", ")})`);
+            }
+
+            if (target === "windows-x64") {
+              if (installers.length < 2 || !installers.some((n) => n.includes("portable"))) {
+                throw new Error(`Expected both NSIS and portable .exe installers, got: ${installers.join(", ")}`);
+              }
+            } else if (target === "linux-x64") {
+              if (installers.length < 1) {
+                throw new Error(`Expected Linux AppImage installer, got none`);
+              }
+            } else if (target === "macos-arm64") {
+              const hasDmg = installers.some((n) => n.endsWith(".dmg"));
+              const hasZip = installers.some((n) => n.endsWith(".zip"));
+              const hasX64 = topFiles.some((n) => /x64/i.test(n));
+              if (!hasDmg || !hasZip) {
+                throw new Error(`Expected both .dmg and .zip for macos-arm64, got: ${installers.join(", ")}`);
+              }
+              if (hasX64) {
+                throw new Error(`Unexpected x64 artifact found on macos-arm64 build: ${topFiles.join(", ")}`);
+              }
+            }
+
+            const sha256File = (filePath) => {
+              const hash = crypto.createHash("sha256");
+              const buf = fs.readFileSync(filePath);
+              if (buf.length === 0) throw new Error(`Zero-byte artifact: ${filePath}`);
+              hash.update(buf);
+              return { bytes: buf.length, sha256: hash.digest("hex") };
+            };
+
+            const staged = [...installers, ...updateMeta];
+            const summaryLines = [];
+            console.log("=== Staged deliverables ===");
+            for (const name of staged) {
+              const src = path.join(releaseDir, name);
+              const dst = path.join(stageDir, name);
+              fs.copyFileSync(src, dst);
+              const { bytes, sha256 } = sha256File(dst);
+              summaryLines.push(`${sha256}  ${name}`);
+              if (isInstaller(name)) {
+                fs.writeFileSync(path.join(stageDir, `${name}.sha256`), `${sha256}  ${name}\n`, "utf8");
+              }
+              console.log(`  ${name}  ${bytes} B  sha256=${sha256}`);
+            }
+            fs.writeFileSync(
+              path.join(stageDir, `SHA256SUMS-${target}.sha256`),
+              `${summaryLines.join("\n")}\n`,
+              "utf8",
+            );
+          '
+
+      - name: Upload installer artifacts (${{ matrix.target }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: apps/client/release-stage
+          retention-days: 30
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: huabu-desktop-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Combine SHA256SUMS & inspect release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -lh release-assets
+          cat release-assets/SHA256SUMS-*.sha256 > release-assets/SHA256SUMS.txt
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOTES=$(cat <<'EOF'
+          ## 画布桌面客户端安装包
+
+          | 平台 | 架构 | 产物 |
+          | --- | --- | --- |
+          | Windows | x64 (`amd64`) | NSIS 安装包 (`.exe`) + 便携版 (`-portable-x64.exe`) |
+          | Linux | x64 (`amd64`) | `AppImage` |
+          | macOS | Apple Silicon (`arm64`, M1–M5) | `.dmg` + `.zip` |
+
+          > **未签名说明**：当前构建未配置 Apple / Windows 代码签名证书，首次运行需在系统安全弹窗中手动放行（Windows SmartScreen 点击「更多信息 → 仍要运行」；macOS 在「系统设置 → 隐私与安全性」点击「仍要打开」或执行 `xattr -dr com.apple.quarantine /Applications/画布.app`）。建议下载后对照 `SHA256SUMS.txt` 校验文件完整性。
+          EOF
+          )
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --repo "$GH_REPO" --clobber
+          else
+            gh release create "$TAG" release-assets/* \
+              --repo "$GH_REPO" \
+              --verify-tag \
+              --title "画布 ${TAG}" \
+              --notes "$NOTES"
+          fi

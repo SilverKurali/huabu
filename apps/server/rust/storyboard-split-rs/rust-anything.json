@@ -1,0 +1,79 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "app/storyboard_split.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "storyboard-split-rs",
+  "exports": [
+    {
+      "name": "build_prompt",
+      "file": "app/storyboard_split.py",
+      "line": 117,
+      "params": [
+        {
+          "name": "script",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "context",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_shots",
+      "file": "app/storyboard_split.py",
+      "line": 165,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "StoryboardShotOut[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "StoryboardSplitIn",
+      "file": "app/storyboard_split.py",
+      "line": 34,
+      "reason": "class: inherits from BaseModel, public class attribute `context`, public class attribute `model_config`, public class attribute `model_id`, public class attribute `script`"
+    },
+    {
+      "name": "StoryboardShotOut",
+      "file": "app/storyboard_split.py",
+      "line": 63,
+      "reason": "class: inherits from BaseModel, public class attribute `motion`, public class attribute `prompt`, public class attribute `title`"
+    },
+    {
+      "name": "StoryboardSplitOut",
+      "file": "app/storyboard_split.py",
+      "line": 69,
+      "reason": "class: inherits from BaseModel, public class attribute `billing`, public class attribute `credit_cost`, public class attribute `free_credits_left`, public class attribute `paid_credits_left`, public class attribute `shots`, public class attribute `wallet`"
+    },
+    {
+      "name": "SplitOutputError",
+      "file": "app/storyboard_split.py",
+      "line": 79,
+      "reason": "class: inherits from Exception, public attribute `code`, public attribute `message`"
+    }
+  ]
+}

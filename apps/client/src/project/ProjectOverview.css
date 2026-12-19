@@ -1,0 +1,211 @@
+/*
+ * R33「项目总览」窗口的局部样式。
+ *
+ * 只引用主题变量与 index.css 的语义别名（与 ProjectsView / 技能库同一套 token），
+ * 不新增配色：白标换名换色时这里不用改一行。行内三段（集名+数字 / 版本+时间 / 打开）
+ * 用 flex + wrap，窄窗口折行而不是横向溢出。
+ */
+
+.po-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4, 16px);
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+.po-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: 80vh;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 14px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--float-bg, #191e22);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+}
+.po-panel:focus {
+  outline: none;
+}
+.po-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-3, 12px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.po-head-main {
+  min-width: 0;
+}
+.po-title {
+  font-size: var(--fs-page-title, 22px);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.po-summary {
+  margin-top: 4px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.po-link {
+  flex: 0 0 auto;
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+}
+.po-link:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+/* 三态：加载 / 失败 / 空，各是一个独立壳，不共用同一个「什么都没有」 */
+.po-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3, 12px);
+  margin: var(--space-4, 16px);
+  padding: var(--space-6, 24px);
+  border: 1px dashed var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-panel, 14px);
+}
+.po-state--loading {
+  flex-direction: row;
+  align-items: center;
+  border-style: solid;
+  border-color: var(--stroke-subtle, #ffffff12);
+}
+.po-state--error {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--danger, #ef4444) 40%, transparent);
+  background: color-mix(in srgb, var(--danger, #ef4444) 8%, transparent);
+}
+.po-state-title {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+}
+.po-state-text {
+  font-size: var(--fs-label, 13px);
+  line-height: 1.7;
+  color: var(--text-secondary, #b2bbc5);
+  overflow-wrap: anywhere;
+}
+.po-spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 2px solid var(--stroke-strong, #ffffff1c);
+  border-top-color: var(--brand, #04caf6);
+  border-radius: 50%;
+
+}
+.po-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-3, 12px) var(--space-4, 16px);
+  overflow-y: auto;
+  min-height: 0;
+}
+.po-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  flex-wrap: wrap;
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-panel, #191e22);
+}
+.po-row + .po-row {
+  margin-top: var(--space-2, 8px);
+}
+.po-row:hover {
+  border-color: var(--stroke-strong, #ffffff1c);
+}
+.po-row-main {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.po-row-name {
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 数字只陈述事实（节点/产物/分组），不带进度条、不带百分比 */
+.po-row-stats {
+  margin-top: 2px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.po-row-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  flex: 0 1 auto;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+}
+.po-row-version {
+  padding: 1px 6px;
+  border-radius: var(--radius-chip, 6px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  font-variant-numeric: tabular-nums;
+}
+.po-row-time {
+  font-variant-numeric: tabular-nums;
+}
+.po-btn {
+  flex: 0 0 auto;
+  height: var(--control-h, 34px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+  transition: background var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.po-btn:hover {
+  background: var(--surface-hover, #ffffff0f);
+  border-color: color-mix(in srgb, var(--text-primary, #f5f7fa) 24%, transparent);
+}
+
+/* 窄窗口：版本/时间挪到第二行，按钮不换位 */
+@media (max-width: 620px) {
+.po-backdrop {
+    padding: var(--space-2, 8px);
+  }
+.po-row-meta {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .po-spinner {
+    animation: huabu-spin calc(var(--motion-enter, 250ms) * 4) linear infinite;
+  }
+}

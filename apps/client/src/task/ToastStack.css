@@ -1,0 +1,5 @@
+@media (prefers-reduced-motion: no-preference) {
+  .toast-status-dot[data-status='running'] {
+    animation: huabu-pulse calc(var(--motion-enter, 250ms) * 4) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) infinite;
+  }
+}

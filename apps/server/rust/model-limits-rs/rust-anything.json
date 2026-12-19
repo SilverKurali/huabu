@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "app/model_limits.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "model-limits-rs",
+  "exports": [
+    {
+      "name": "normalize_model_id",
+      "file": "app/model_limits.py",
+      "line": 94,
+      "params": [
+        {
+          "name": "model_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "find_model_context_limits",
+      "file": "app/model_limits.py",
+      "line": 142,
+      "params": [
+        {
+          "name": "model_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, int> | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "estimate_token_range",
+      "file": "app/model_limits.py",
+      "line": 188,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "prompt_budget",
+      "file": "app/model_limits.py",
+      "line": 214,
+      "params": [
+        {
+          "name": "model_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ContextBudget | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ModelLimit",
+      "file": "app/model_limits.py",
+      "line": 59,
+      "reason": "class: decorated with `@dataclass`, public class attribute `context_window`, public class attribute `max_tokens`, public class attribute `model_id`, public class attribute `source`"
+    },
+    {
+      "name": "ContextBudget",
+      "file": "app/model_limits.py",
+      "line": 206,
+      "reason": "class: decorated with `@dataclass`, public class attribute `context_window`, public class attribute `high`, public class attribute `low`"
+    }
+  ]
+}

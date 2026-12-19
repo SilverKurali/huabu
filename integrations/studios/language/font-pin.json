@@ -1,0 +1,30 @@
+{
+  "$comment": "派生构建的字体输入。官方变量字体按 URL + sha256 固定，子集由 build-font.py 确定性生成并自带 cmap 闸门。",
+  "schema": 1,
+  "family": "Noto Sans SC",
+  "style": "Regular",
+  "license": "OFL-1.1",
+  "licenseFile": "fonts/OFL-NotoSansSC.txt",
+  "source": {
+    "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "bytes": 17772300,
+    "note": "google/fonts 的 ofl/notosanssc 变量字体；上游 SUBSTITUTION: 变量轴 wght=400 用于常规字重；URL 固定在 google/fonts 的 commit 上，不用 main（main 会漂移）",
+    "googleFontsCommit": "2894aab31764f10f29c421bdfd2340d3b382d384",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/OFL.txt"
+  },
+  "subset": {
+    "tool": "fonttools[woff]==4.60.1",
+    "toolVersion": "4.60.1",
+    "instance": {
+      "wght": 400
+    },
+    "charset": "PhotoCraft zh-hans.tsv ∪ FilmCraft zh-cn.tsv ∪ GB2312 ∪ ASCII ∪ 界面标点/符号",
+    "command": "python3 -m venv .venv && .venv/bin/pip install \"fonttools[woff]==4.60.1\" && PYTHON=.venv/bin/python node integrations/studios/language/build-derived.mjs --app both",
+    "sha256": "ad31f94eb9ff1f9b0bd2e040cac6cb00288a2c8abf40e6fb0ecef306e6e6a5f4",
+    "bytes": 2434436,
+    "boundary": "GB2312 之外的生僻字 / CJK 扩展区 / 用户输入的超纲字没有字形；U+2325 ⌥（macOS Option 键提示，PhotoCraft 中文目录里有 9 条提示用到）Noto Sans SC 本身没有该字形，egui 自带字面也不含，故这些提示在 Web 构建里会缺这一个符号；界面其余字符（含全部汉字译文与 GB2312）完整覆盖。若需要，可再并入一个 OFL 符号字面（Noto Sans Symbols 2）补齐。",
+    "deterministic": true,
+    "note": "fontTools 子集：canonical_order + 不重算时间戳 + head.modified=0，同一输入在任意机器上得到同一 sha256（本机两次构建已实测一致）。"
+  }
+}

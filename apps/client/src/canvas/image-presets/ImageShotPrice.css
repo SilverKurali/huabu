@@ -1,0 +1,45 @@
+/* 「这一步大概花多少」报价块：两个弹窗共用（拍摄参数 / 局部重绘） */
+
+.shot-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control, 10px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.shot-price__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shot-price__label {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.shot-price__amount {
+  font-size: 13px;
+  font-weight: 600;
+}
+.shot-price__meta {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.shot-price__detail {
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.55;
+}
+/* 半价兜底等非阻塞提醒：与项目其它地方的 warning 色一致 */
+.shot-price__notice {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #ff9f43;
+}
+.shot-price__blocked {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--danger, #ef4444);
+}

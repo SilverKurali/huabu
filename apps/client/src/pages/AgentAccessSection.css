@@ -1,0 +1,129 @@
+/*
+ * 「Agent 接入」分区样式。
+ *
+ * 这一块只出现在「个人中心 · 概览」里，按钮/提示/字段行直接复用 ProfileView.css 的
+ * pv-btn / pv-hint / pv-label / pv-tip / pv-field-row，这里只补命令块、key 行和降级提示
+ * 这三样本分区独有的东西。颜色全部走 CSS 变量，不引入第二个品牌色。
+ */
+
+.aa-intro {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.aa-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+}
+
+.aa-notice-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.aa-key {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aa-key-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aa-key-tag {
+  padding: 0 8px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--text-tertiary, #89949f);
+}
+
+.aa-key-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aa-key-value {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.aa-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aa-block-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aa-code {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 下载步骤：与 key 区、命令区并列的独立一步，视觉上只做分组，不抢主 CTA */
+.aa-step {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-panel, #191e22);
+}
+
+.aa-step-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #b2bbc5);
+  margin-bottom: 8px;
+}
+
+/* 终端选择：三颗并排小钮，只切换命令语法，不做强调 */
+.aa-shells {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.aa-shells .pv-btn--on {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}

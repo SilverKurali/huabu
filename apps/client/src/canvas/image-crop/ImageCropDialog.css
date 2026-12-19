@@ -1,0 +1,132 @@
+/*
+ * 图片裁剪弹窗样式：只引用主题变量。
+ */
+
+.ic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.5);
+}
+.ic-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 720px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: var(--space-4, 16px);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.ic-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+}
+.ic-state {
+  padding: var(--space-4, 16px);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-body, 14px);
+  text-align: center;
+}
+.ic-error {
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--danger, #ef4444);
+  border-radius: var(--radius-control, 10px);
+  color: var(--danger, #ef4444);
+  font-size: var(--fs-body, 14px);
+}
+.ic-frame {
+  display: flex;
+  justify-content: center;
+}
+/* 选区层：盒子与图片盒子完全重合，遮罩阴影靠 overflow:hidden 关在图片范围内。
+   `inset: 0` 是没算出 fit 尺寸前的兜底——此时舞台由 fit-content 撑到图片大小。 */
+.ic-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ic-stage {
+  position: relative;
+  /* 舞台盒子必须缩到图片盒子：JS 会把 fit 盒子的宽高写进 inline style，
+     在那之前 `fit-content` 已经保证「舞台盒子 === 图片盒子」。否则竖图的
+     百分比覆盖层会按卡片宽度算，而图片其实窄得多（走查 §0 的 L-3/L-7）。 */
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius-control, 10px);
+  background: #000;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+.ic-img {
+  display: block;
+  max-width: 100%;
+  max-height: 400px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+.ic-selection {
+  position: absolute;
+  border: 2px solid var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 12%, transparent);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.ic-hint {
+  margin: 0;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.ic-notice {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--warning, #f59e0b);
+  font-size: var(--fs-body, 14px);
+}
+.ic-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2, 8px);
+}
+.ic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  cursor: pointer;
+}
+.ic-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ic-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+.ic-btn--quiet {
+  border-color: var(--stroke-subtle, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.ic-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}

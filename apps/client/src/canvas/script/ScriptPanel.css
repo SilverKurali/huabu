@@ -1,0 +1,150 @@
+/*
+ * 剧本节点参数区。
+ *
+ * 只做版式与可读性：正文编辑区、场次预览、拆镜按钮三段式，
+ * 尺寸按节点卡 350px 宽算，长标题省略而不是把卡片撑开。
+ * 类名统一 `sp-` 前缀，避免与 PromptPanel（np-）/分镜窗口（storyboard-）撞车。
+ */
+
+.sp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  background: var(--float-bg, #191e22);
+}
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sp-label {
+  font-size: 11px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.sp-dim {
+  color: var(--text-tertiary, #89949f);
+}
+.sp-input {
+  resize: vertical;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  outline: none;
+}
+.sp-input:focus {
+  border-color: var(--brand, #04caf6);
+}
+.sp-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sp-count {
+  font-size: 11px;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-scenes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 140px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.sp-scene {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-secondary, #b2bbc5);
+}
+.sp-scene-no {
+  flex: 0 0 auto;
+  min-width: 14px;
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.sp-scene-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary, #f5f7fa);
+}
+.sp-scene-meta {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-error {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--danger, #ef4444);
+}
+.sp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sp-split {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: var(--radius-control, 10px);;
+  background: transparent;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font-family: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sp-split:disabled {
+  border-color: var(--border-l1, #ffffff12);
+  color: var(--text-tertiary, #89949f);
+  cursor: not-allowed;
+}
+.sp-reason {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}
+.sp-notice {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.sp-notice--error {
+  color: var(--danger, #ef4444);
+}
+/* AI 续写按钮 */
+.sp-continue {
+  align-self: flex-end;
+  padding: 2px 10px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  background: transparent;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.sp-continue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sp-continue:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand, #04caf6) 12%, transparent);
+}

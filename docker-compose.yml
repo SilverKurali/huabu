@@ -1,0 +1,123 @@
+# 画布 AI 创作平台 · 一键部署（Compose >=2.24）
+#
+# 使用：
+#   1. cp .env.example .env  &&  编辑 .env 填入供应商 Key 与 JWT 密钥
+#   2. docker compose up -d --build
+#   3. 浏览器打开 http://<服务器IP>:8000/admin 进管理后台，
+#      http://<服务器IP>:8000/api/health 应返回 {"status":"ok"}
+#
+# 数据保存在命名卷 huabu-data 中，升级镜像不会丢。
+#
+# 隔离验收请使用 README「隔离验收」的完整步骤：独立临时目录、显式空 env 文件、
+# 显式测试 DATABASE_URL、独立测试镜像标签、容器名/数据卷/回环端口；完整生命周期复用变量。
+# 仅覆盖容器名或数据卷不等于隔离：继承的 DATABASE_URL 仍可能指向外部数据库，
+# 在同一 daemon 上用默认 huabu/server:latest 构建也会改写共享标签。
+# 本文件保持正式部署默认名；不要把它直接当作隔离测试命令。
+#
+# 注意：构建上下文是仓库根目录——镜像里要同时构建并托管管理后台（/admin），
+# 并带上服务端主题（/api/public/theme）。
+#
+# 两个进程，一个镜像、一个数据库、一个素材卷：
+#   server  = HTTP API + 管理后台，只负责鉴权/校验/扣费/入队，不再执行供应商长调用
+#   worker  = python -m app.queue_worker，从 SQL 持久队列领取并执行任务
+# 只起 server 不起 worker，任务会一直停在 pending（已扣费的排队任务需要 worker 才会被执行）。
+# 队列本身是本轮实现的 SQL 队列（Task 行 + 租约），本编排**没有** Redis 组件。
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+      # 构建身份（可选）：镜像里没有 .git，revision/dirty 只能由外部显式传入。
+      #   set -euo pipefail
+      #   revision=$(git rev-parse HEAD)        # 失败即终止，不会带空值继续部署
+      #   HUABU_REVISION=$revision docker compose up -d --build
+      # dirty 默认不传＝未知；要标就先判断 git status 退出码（见 deploy/README.md）。
+      # 不传：revision/dirty 记为「未知」；built_at 取本次构建的 UTC 时刻（不是 null）。
+      args:
+        HUABU_REVISION: ${HUABU_REVISION:-}
+        HUABU_BUILT_AT: ${HUABU_BUILT_AT:-}
+        HUABU_DIRTY: ${HUABU_DIRTY:-}
+    image: huabu/server:latest
+    container_name: ${HUABU_CONTAINER_PREFIX:-huabu}-server
+    restart: unless-stopped
+    # 默认只绑回环（127.0.0.1）：容器编排跑在开发机/验收机上时不会意外把 8000 暴露到局域网。
+    # 正式部署必须显式 HOST_BIND=0.0.0.0（或指定网卡地址），见 README「对外提供服务」。
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-8000}:8000"
+    # .env 不是启动前置条件：首次安装由 deploy/install.sh 生成；隔离试跑可以完全不落地
+    # 密钥文件，改用 shell 注入 JWT_SECRET（见文件头）。
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/huabu.db}
+      ASSET_DIR: /data/assets
+      # Compose 插值：shell 优先，其次显式 --env-file；未指定后者时才读项目 .env。
+      # 两者都没有时容器里是空串——服务端照样按「未配置 JWT 密钥」拒绝启动，
+      # 不会退化成任何默认口令/默认管理员。
+      JWT_SECRET: ${JWT_SECRET:-}
+    volumes:
+      - huabu-data:/data
+    healthcheck:
+      # 用镜像里自带的 python 探活，不额外依赖 curl
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys,urllib.request as u; sys.exit(0 if u.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  worker:
+    # 与 API 共用同一个 server 镜像：镜像里已含 app/、theme/、admin_dist 与全部运行时依赖，
+    # worker 只是换入口命令。因此这里只引用 image，不重复声明 build——
+    # `docker compose up -d --build` 会由 server 服务构建出 huabu/server:latest，worker 直接复用。
+    image: huabu/server:latest
+    container_name: ${HUABU_CONTAINER_PREFIX:-huabu}-worker
+    restart: unless-stopped
+    # 独立进程入口（契约固定为 python -m app.queue_worker），不是 uvicorn。
+    command: ["python", "-m", "app.queue_worker"]
+    # 与 API 完全相同的 .env 和库/素材路径：同一件事务事实源，不能各用一套。
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/huabu.db}
+      ASSET_DIR: /data/assets
+      JWT_SECRET: ${JWT_SECRET:-}
+    volumes:
+      - huabu-data:/data
+    # worker 启动时同样会调用 ensure_schema：空库它自己能建表，已有库只校验、绝不补字段，
+    # 旧库仍然拒绝启动（不会静默升级）。这里仍等 server 健康后再起：让 API 先完成建表/校验
+    # 并对外就绪，避免两个进程同时抢空库初始化，也避免 worker 在旧库上反复重启刷日志。
+    depends_on:
+      server:
+        condition: service_healthy
+    # 镜像级 HEALTHCHECK 探的是 127.0.0.1:8000/api/health，worker 不监听端口，
+    # 照搬会永远 unhealthy（进而被 restart 循环或阻断编排）。这里显式禁用，
+    # 用 restart 策略 + 日志判断存活；本轮没有真实可探的 worker HTTP 端点，不伪造探针。
+    healthcheck:
+      disable: true
+    # 收到 SIGTERM 后停止领取并排空在飞任务：job_drain_seconds 默认 30s，
+    # 默认的 10s 宽限期会在排空前 SIGKILL，因此显式放宽到 45s。
+    stop_grace_period: 45s
+    # worker 不暴露任何端口。
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+volumes:
+  huabu-data:
+    # 卷键仍是 huabu-data（compose 里的引用不变）；实际卷名可覆盖，隔离验收用它避免
+    # 碰到真实部署的 huabu-data。
+    name: ${HUABU_DATA_VOLUME:-huabu-data}

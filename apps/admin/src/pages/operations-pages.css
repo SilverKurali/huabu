@@ -1,0 +1,359 @@
+/*
+ * 运营页（第三批E）：用户 / 钱包、充值工单、公告与开关。
+ * 只在 `.ops-page` 根类与 portal 的 `.ops-portal` 下生效，不碰全局样式与主题变量。
+ * 正文 14、标签/操作 13、辅助 12；按钮约 32。
+ */
+
+.ops-page {
+  min-width: 0;
+  font-size: 14px;
+}
+
+/* 设置是表单，限制阅读宽度，让开关与说明保持在同一视线范围内。 */
+.ops-page.cp-settings {
+  max-width: 960px;
+}
+
+/* 工具栏 / 筛选：成组换行，动作与筛选分开 */
+.ops-page .ops-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.ops-page .ops-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.ops-page .ops-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ops-page .ops-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ops-page .ops-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+}
+
+.ops-page .ops-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.ops-page .ops-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-page .ops-mono {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.ops-page .ops-table {
+  min-width: 0;
+}
+
+.ops-page .ops-account {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 详情分区 */
+.ops-page .ops-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.ops-page .ops-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ops-page .ops-field-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ops-page .ops-field-label {
+  flex: 0 0 auto;
+  min-width: 76px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.ops-page .ops-field-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ops-page .ops-state {
+  padding: 20px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.ops-page .ops-state--error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--danger);
+}
+
+/* 未保存 / 待确认提示 */
+.ops-page .ops-notice {
+  margin: 0 0 var(--space-3, 12px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--warning, #f59e0b);
+  border-radius: var(--radius-sm, 10px);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 8%, transparent);
+  font-size: var(--fs-label, 13px);
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.ops-page .ops-notice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px) var(--space-3, 12px);
+}
+
+/* 运营设置/表单分区面板：统一 --surface-panel 与 12px 圆角 */
+.ops-page .ops-panel {
+  min-width: 0;
+  margin-bottom: var(--space-4, 16px);
+  padding: var(--space-4, 16px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-panel, #191e22);
+}
+
+.ops-page .ops-panel-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px) var(--space-3, 12px);
+  margin-bottom: var(--space-3, 12px);
+}
+
+.ops-page .ops-panel-title {
+  margin: 0;
+  font-size: var(--fs-body, 14px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.ops-page .ops-setting-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ops-page .ops-setting-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4, 16px);
+  padding: var(--space-3, 12px) 0;
+}
+
+.ops-page .ops-setting-row:first-child {
+  padding-top: 0;
+}
+
+.ops-page .ops-setting-row:last-child {
+  padding-bottom: 0;
+}
+
+.ops-page .ops-setting-row + .ops-setting-row {
+  border-top: 1px solid var(--border-l1, #ffffff12);
+}
+
+.ops-page .ops-setting-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.ops-page .ops-setting-title {
+  font-size: var(--fs-body, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.ops-page .ops-setting-desc {
+  font-size: var(--fs-label, 13px);
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.ops-page .ops-setting-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-4, 16px);
+}
+
+/* 积分调整快捷档位与结果预览 */
+.ops-page .ops-quick-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-2, 8px);
+}
+
+.ops-page .ops-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-chip, 6px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-label, 13px);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.ops-page .ops-quick-chip:hover {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+  border-color: var(--border-l3, #ffffff2b);
+}
+
+.ops-page .ops-quick-chip[aria-pressed='true'] {
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  border-color: var(--stroke-control, #89949f);
+}
+
+.ops-page .ops-quick-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.ops-page .ops-preview-box {
+  margin-bottom: var(--space-3, 12px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--surface-raised, #20262b);
+  font-size: var(--fs-label, 13px);
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-page .ops-preview-box strong {
+  color: var(--text-primary, #f5f7fa);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+/* Drawer 的 footer 渲染在 body 之外（.ant-drawer-footer），
+   .ops-page 根类命中不到，必须挂在 portal 根类上 */
+.ops-portal .ops-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ops-page .ops-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 表单字段：标签 13、控件 32 */
+.ops-page .ops-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+/* 凭证预览：长图在视口内滚动 */
+.ops-page .ops-receipt {
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--border-l1);
+  border-radius: 8px;
+}
+
+.ops-page .ops-receipt img {
+  display: block;
+  width: 100%;
+}
+
+/* portal（Drawer/Modal）里的几何 */
+.ops-portal .ant-drawer-body {
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.ops-portal .ant-drawer-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-l1);
+}
+
+.ops-portal .ant-modal-body {
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+}
+
+.ops-portal .ant-table-wrapper .ant-table {
+  font-size: 13px;
+}
+
+/* 根内小号按钮统一 32 / 13 */
+.ops-page .ant-btn-sm {
+  height: 32px;
+  font-size: 13px;
+}
+
+.ops-portal .ant-btn-sm {
+  height: 32px;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .ops-page .ops-actions-push {
+    margin-left: 0;
+  }
+}

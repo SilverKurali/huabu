@@ -1,0 +1,150 @@
+{
+  "name": "@huabu/client",
+  "version": "0.3.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "studios:ensure": "node ../../integrations/studios/ensure-vendor.mjs",
+    "studios:vendor": "node ../../integrations/studios/fetch-vendor.mjs --install",
+    "studios:bridges": "node ../../integrations/studios/build-bridges.mjs",
+    "studios:verify": "node ../../integrations/studios/fetch-vendor.mjs --verify && node ../../integrations/studios/apply-shims.mjs --check && node ../../integrations/studios/build-bridges.mjs --check",
+    "prebuild": "node ../../integrations/studios/ensure-vendor.mjs",
+    "build:updater": "node electron/updater.cjs --bundle",
+    "build": "vite build && node electron/updater.cjs --bundle",
+    "electron:dev": "node ../../integrations/studios/ensure-vendor.mjs && concurrently -k -n vite,electron \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "package": "node ../../integrations/studios/ensure-vendor.mjs && vite build && node electron/updater.cjs --bundle && electron-builder",
+    "test:electron": "node --test electron/protocol.test.cjs electron/app-protocol.test.cjs electron/navigation.test.cjs electron/export-grants.test.cjs electron/desktop-runtime.test.cjs electron/selfcheck-rules.test.cjs electron/updater.test.cjs",
+    "desktop:selfcheck": "electron electron/protocol-selfcheck.cjs",
+    "desktop:verify": "node ../../scripts/verify-desktop-package.mjs"
+  },
+  "dependencies": {
+    "@huabu/shared": "workspace:*",
+    "@xyflow/react": "^12.3.5",
+    "electron-updater": "^6.8.11",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "0.184.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@types/three": "0.184.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.5",
+    "vitest": "^3.2.7",
+    "wait-on": "^8.0.1"
+  },
+  "type": "module",
+  "description": "节点式 AI 创作画布",
+  "author": {
+    "name": "Huabu"
+  },
+  "build": {
+    "appId": "com.huabu.canvas",
+    "productName": "画布",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "out/electron-updater.cjs",
+      "electron/**/*",
+      "!electron/*.test.cjs",
+      "!electron/protocol-selfcheck.cjs",
+      "!electron/selfcheck-rules.cjs",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "SilverKurali",
+        "repo": "huabu",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "huabu-${version}-win-${arch}.${ext}",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "画布",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": true
+    },
+    "portable": {
+      "artifactName": "huabu-${version}-win-portable-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "artifactName": "huabu-${version}-linux-${arch}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.png",
+      "artifactName": "huabu-${version}-darwin-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true
+    }
+  }
+}

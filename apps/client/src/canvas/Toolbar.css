@@ -1,0 +1,102 @@
+/* 节点悬浮工具条：清晰的分组分隔线、悬停高亮与焦点环。 */
+
+.nt-bar {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: var(--z-node-actions, 20);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-1, 4px);
+  width: max-content;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--radius-toolbar, 14px);
+  background: var(--controls-bg, #20262b);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  box-shadow: 0 6px var(--space-5, 20px) light-dark(rgb(15 23 42 / 12%), rgb(0 0 0 / 45%));
+}
+
+.nt-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.nt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 4px);
+  height: var(--control-h-compact, 32px);
+  padding: 0 var(--space-3, 12px);
+  border: none;
+  border-radius: var(--radius-button, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  line-height: 1;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.nt-btn:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.nt-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.nt-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.nt-btn--danger {
+  color: color-mix(in srgb, var(--danger, #ef4444) 74%, var(--text-primary, #f5f7fa));
+}
+
+.nt-btn--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger, #ef4444) 14%, transparent);
+  color: color-mix(in srgb, var(--danger, #ef4444) 74%, var(--text-primary, #f5f7fa));
+}
+
+.nt-op-price {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--stroke-subtle, #ffffff12);
+}
+
+.nt-extras {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  flex: 0 0 auto;
+}
+
+.nt-extras:empty {
+  display: none;
+}
+
+.nt-extras:not(:empty)::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--stroke-subtle, #ffffff12);
+}

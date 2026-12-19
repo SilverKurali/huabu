@@ -1,0 +1,92 @@
+/*
+ * 本地识别入口（BrowserAsrAction）的样式。
+ * 全部走主题变量并带兜底，避免在深色画布上出现"只有这里白得发光"的块。
+ */
+
+.basr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  font-size: 11px;
+}
+.basr-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.basr-title {
+  color: var(--text-primary, #f5f7fa);
+  font-size: 11px;
+}
+.basr-hint {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.basr-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.basr-btn {
+  padding: 3px 8px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-button, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font-size: 11px;
+  cursor: pointer;
+}
+.basr-btn:hover:not(:disabled) {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+/* 不可用/不可重试时按钮要么不渲染、要么明显是死的，不要做成"看起来能点"。 */
+.basr-btn:disabled {
+  color: var(--text-tertiary, #89949f);
+  cursor: default;
+}
+.basr-btn--ghost {
+  border-color: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.basr-state {
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 11px;
+  line-height: 1.5;
+}
+/* 错误块要能装下长中文（"本构建没有语音服务"那句就很长），别让它横向溢出。 */
+.basr-state--error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid rgba(245, 63, 63, 0.45);
+  border-radius: var(--radius-control, 10px);
+  background: rgba(245, 63, 63, 0.06);
+  color: var(--text-primary, #f5f7fa);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.basr-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.basr-text {
+  width: 100%;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-size: 11px;
+  font-family: inherit;
+  line-height: 1.6;
+}

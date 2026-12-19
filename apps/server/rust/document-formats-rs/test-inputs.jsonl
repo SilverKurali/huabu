@@ -1,0 +1,45 @@
+{"fn": "normalize_mime", "args": ["text/plain"]}
+{"fn": "text_extension", "args": ["第一集.txt", "text/plain"]}
+{"fn": "extension_of", "args": ["第一集.txt"]}
+{"fn": "decode_text", "args": [{"$bytes": [231, 172, 172, 49, 233, 155, 134, 10, 229, 156, 186, 49, 32, 230, 151, 165, 32, 229, 134, 133, 32, 229, 146, 150, 229, 149, 161, 233, 166, 134, 10, 230, 158, 151, 230, 153, 154, 239, 188, 154, 228, 189, 160, 232, 191, 159, 229, 136, 176, 228, 186, 134, 227, 128, 130, 10, 233, 161, 190, 232, 168, 128, 239, 188, 154, 232, 183, 175, 228, 184, 138, 229, 160, 181, 227, 128, 130, 10]}]}
+{"fn": "text_extension", "args": ["剧本-国标.txt", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本-国标.txt"]}
+{"fn": "decode_text", "args": [{"$bytes": [181, 218, 49, 188, 175, 10, 179, 161, 49, 32, 200, 213, 32, 196, 218, 32, 191, 167, 183, 200, 185, 221, 10, 193, 214, 205, 237, 163, 186, 196, 227, 179, 217, 181, 189, 193, 203, 161, 163, 10, 185, 203, 209, 212, 163, 186, 194, 183, 201, 207, 182, 194, 161, 163, 10]}]}
+{"fn": "text_extension", "args": ["剧本-u16.txt", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本-u16.txt"]}
+{"fn": "decode_text", "args": [{"$bytes": [255, 254, 44, 123, 49, 0, 198, 150, 10, 0, 58, 87, 49, 0, 32, 0, 229, 101, 32, 0, 133, 81, 32, 0, 150, 84, 97, 85, 134, 153, 10, 0, 151, 103, 90, 102, 26, 255, 96, 79, 223, 143, 48, 82, 134, 78, 2, 48, 10, 0, 126, 152, 0, 138, 26, 255, 239, 141, 10, 78, 53, 88, 2, 48, 10, 0]}]}
+{"fn": "text_extension", "args": ["剧本-crlf.txt", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本-crlf.txt"]}
+{"fn": "decode_text", "args": [{"$bytes": [229, 156, 186, 49, 13, 10, 229, 156, 186, 50, 13, 10]}]}
+{"fn": "text_extension", "args": ["剧本.TXT", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本.TXT"]}
+{"fn": "text_extension", "args": ["剧本", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本"]}
+{"fn": "normalize_mime", "args": ["application/octet-stream"]}
+{"fn": "text_extension", "args": ["分镜.md", "application/octet-stream"]}
+{"fn": "extension_of", "args": ["分镜.md"]}
+{"fn": "decode_text", "args": [{"$bytes": [35, 32, 229, 136, 134, 233, 149, 156, 232, 161, 168, 10]}]}
+{"fn": "text_extension", "args": ["a.srt", "text/plain"]}
+{"fn": "extension_of", "args": ["a.srt"]}
+{"fn": "decode_text", "args": [{"$bytes": [49, 10, 48, 48, 58, 48, 48, 58, 48, 49, 44, 48, 48, 48, 32, 45, 45, 62, 32, 48, 48, 58, 48, 48, 58, 48, 50, 44, 48, 48, 48, 10, 104, 105, 10]}]}
+{"fn": "text_extension", "args": ["a.vtt", "text/plain"]}
+{"fn": "extension_of", "args": ["a.vtt"]}
+{"fn": "text_extension", "args": ["a.ass", "text/plain"]}
+{"fn": "extension_of", "args": ["a.ass"]}
+{"fn": "text_extension", "args": ["a.ssa", "text/plain"]}
+{"fn": "extension_of", "args": ["a.ssa"]}
+{"fn": "text_extension", "args": ["a.csv", "text/plain"]}
+{"fn": "extension_of", "args": ["a.csv"]}
+{"fn": "text_extension", "args": ["a.json", "text/plain"]}
+{"fn": "extension_of", "args": ["a.json"]}
+{"fn": "text_extension", "args": ["剧本.xyz", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本.xyz"]}
+{"fn": "binary_document_extension", "args": ["剧本.xyz", "text/plain"]}
+{"fn": "supported_text_extensions", "args": []}
+{"fn": "text_extension", "args": ["剧本.docx", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本.docx"]}
+{"fn": "binary_document_extension", "args": ["剧本.docx", "text/plain"]}
+{"fn": "text_extension", "args": ["剧本.txt", "text/plain"]}
+{"fn": "extension_of", "args": ["剧本.txt"]}
+{"fn": "decode_text", "args": [{"$bytes": [97, 98, 99, 0, 0, 100, 101, 102]}]}
+{"fn": "decode_text", "args": [{"$bytes": [255, 255, 255, 129, 64, 255]}]}

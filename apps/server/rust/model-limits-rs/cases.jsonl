@@ -1,0 +1,978 @@
+{"fn": "normalize_model_id", "args": ["é"], "ok": "é"}
+{"fn": "normalize_model_id", "args": [""], "ok": ""}
+{"fn": "normalize_model_id", "args": ["straße"], "ok": "straße"}
+{"fn": "normalize_model_id", "args": ["abc{name} has {count} items"], "ok": "abc-name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["key_name-1"], "ok": "key-name-1"}
+{"fn": "normalize_model_id", "args": ["trailing."], "ok": "trailing"}
+{"fn": "normalize_model_id", "args": ["İstanbul"], "ok": "i-stanbul"}
+{"fn": "normalize_model_id", "args": ["😀"], "ok": ""}
+{"fn": "normalize_model_id", "args": ["./x/**/*.json"], "ok": "x-json"}
+{"fn": "normalize_model_id", "args": ["abc"], "ok": "abc"}
+{"fn": "normalize_model_id", "args": ["﻿bomtab\tseparated"], "ok": "bomtab-separated"}
+{"fn": "normalize_model_id", "args": ["ünïcödé"], "ok": "ünïcödé"}
+{"fn": "normalize_model_id", "args": ["straßea.b.c"], "ok": "straßea-b-c"}
+{"fn": "normalize_model_id", "args": ["a"], "ok": "a"}
+{"fn": "normalize_model_id", "args": ["key_name-1a"], "ok": "key-name-1-a"}
+{"fn": "normalize_model_id", "args": ["hello world"], "ok": "hello-world"}
+{"fn": "normalize_model_id", "args": ["ns:key.path"], "ok": "ns-key-path"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} items"], "ok": "name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["a..b"], "ok": "a-b"}
+{"fn": "normalize_model_id", "args": [".leading"], "ok": "leading"}
+{"fn": "normalize_model_id", "args": ["ΣΊΣΥΦΟΣ"], "ok": "σίσυφος"}
+{"fn": "normalize_model_id", "args": ["tab\tseparatedé"], "ok": "tab-separatedé"}
+{"fn": "normalize_model_id", "args": ["😀Hello World"], "ok": "hello-world"}
+{"fn": "normalize_model_id", "args": ["tab\tseparated"], "ok": "tab-separated"}
+{"fn": "normalize_model_id", "args": ["src/a/b.ts"], "ok": "src-a-b-ts"}
+{"fn": "normalize_model_id", "args": ["a😀b😀c"], "ok": "a-b-c"}
+{"fn": "normalize_model_id", "args": ["日本語のテキスト"], "ok": "日本語のテキスト"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mix"], "ok": "emoji-mix"}
+{"fn": "normalize_model_id", "args": ["İstanbulline1\nline2"], "ok": "i-stanbulline-1-line-2"}
+{"fn": "normalize_model_id", "args": ["line1\nline2"], "ok": "line-1-line-2"}
+{"fn": "normalize_model_id", "args": ["a:b:c"], "ok": "a-b-c"}
+{"fn": "normalize_model_id", "args": ["aa.b.c"], "ok": "aa-b-c"}
+{"fn": "normalize_model_id", "args": ["  padded    padded  "], "ok": "padded-padded"}
+{"fn": "normalize_model_id", "args": ["ab"], "ok": "ab"}
+{"fn": "normalize_model_id", "args": ["﻿bom"], "ok": "bom"}
+{"fn": "normalize_model_id", "args": ["abcΣΊΣΥΦΟΣ"], "ok": "abcσίσυφος"}
+{"fn": "normalize_model_id", "args": ["a😀b😀cab"], "ok": "a-b-cab"}
+{"fn": "normalize_model_id", "args": [":"], "ok": ""}
+{"fn": "normalize_model_id", "args": ["a.b.c"], "ok": "a-b-c"}
+{"fn": "normalize_model_id", "args": ["HELLO"], "ok": "hello"}
+{"fn": "normalize_model_id", "args": ["src/a/b.ts./x/**/*.json"], "ok": "src-a-b-ts-x-json"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tsa😀b😀c"], "ok": "src-a-b-tsa-b-c"}
+{"fn": "normalize_model_id", "args": ["./x/**/*.json.leading"], "ok": "x-json-leading"}
+{"fn": "normalize_model_id", "args": ["日本語のテキスト{name} has {count} items"], "ok": "日本語のテキスト-name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["hello日本語のテキスト"], "ok": "hello日本語のテキスト"}
+{"fn": "normalize_model_id", "args": ["ΣΊΣΥΦΟΣé"], "ok": "σίσυφοσé"}
+{"fn": "normalize_model_id", "args": ["straße😀"], "ok": "straße"}
+{"fn": "normalize_model_id", "args": ["  padded  "], "ok": "padded"}
+{"fn": "normalize_model_id", "args": ["a:b:chello"], "ok": "a-b-chello"}
+{"fn": "normalize_model_id", "args": ["abİstanbul"], "ok": "abi-stanbul"}
+{"fn": "normalize_model_id", "args": ["helloline1\nline2"], "ok": "helloline-1-line-2"}
+{"fn": "normalize_model_id", "args": ["a😀b😀ca.b.c"], "ok": "a-b-ca-b-c"}
+{"fn": "normalize_model_id", "args": ["  padded  a..b"], "ok": "padded-a-b"}
+{"fn": "normalize_model_id", "args": ["ΣΊΣΥΦΟΣHello World"], "ok": "σίσυφοσhello-world"}
+{"fn": "normalize_model_id", "args": ["a..b:"], "ok": "a-b"}
+{"fn": "normalize_model_id", "args": ["éünïcödé"], "ok": "éünïcödé"}
+{"fn": "normalize_model_id", "args": ["😀a.b.c"], "ok": "a-b-c"}
+{"fn": "normalize_model_id", "args": ["straßeΣΊΣΥΦΟΣ"], "ok": "straßeσίσυφος"}
+{"fn": "normalize_model_id", "args": ["aabc"], "ok": "aabc"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "ok": "emoji-mixσίσυφος"}
+{"fn": "normalize_model_id", "args": ["😀a:b:c"], "ok": "a-b-c"}
+{"fn": "normalize_model_id", "args": ["hello"], "ok": "hello"}
+{"fn": "normalize_model_id", "args": ["Hello World😀"], "ok": "hello-world"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mixtrailing."], "ok": "emoji-mixtrailing"}
+{"fn": "normalize_model_id", "args": ["Hello World"], "ok": "hello-world"}
+{"fn": "normalize_model_id", "args": ["a😀b😀c{name} has {count} items"], "ok": "a-b-c-name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["﻿bom.leading"], "ok": "bom-leading"}
+{"fn": "normalize_model_id", "args": ["﻿bomünïcödé"], "ok": "bomünïcödé"}
+{"fn": "normalize_model_id", "args": ["line1\nline2abc"], "ok": "line-1-line-2-abc"}
+{"fn": "normalize_model_id", "args": [":src/a/b.ts"], "ok": "src-a-b-ts"}
+{"fn": "normalize_model_id", "args": [".leadingtab\tseparated"], "ok": "leadingtab-separated"}
+{"fn": "normalize_model_id", "args": ["a:b:cΣΊΣΥΦΟΣ"], "ok": "a-b-cσίσυφος"}
+{"fn": "normalize_model_id", "args": ["hello worldstraße"], "ok": "hello-worldstraße"}
+{"fn": "normalize_model_id", "args": ["HELLO{name} has {count} items"], "ok": "hello-name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["hello worldhello world"], "ok": "hello-worldhello-world"}
+{"fn": "normalize_model_id", "args": ["éΣΊΣΥΦΟΣ"], "ok": "éσίσυφος"}
+{"fn": "normalize_model_id", "args": ["İstanbultab\tseparated"], "ok": "i-stanbultab-separated"}
+{"fn": "normalize_model_id", "args": ["HELLOa😀b😀c"], "ok": "helloa-b-c"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} itemsa..b"], "ok": "name-has-count-itemsa-b"}
+{"fn": "normalize_model_id", "args": ["ab  padded  "], "ok": "ab-padded"}
+{"fn": "normalize_model_id", "args": ["trailing.ab"], "ok": "trailing-ab"}
+{"fn": "normalize_model_id", "args": ["./x/**/*.jsonHELLO"], "ok": "x-jsonhello"}
+{"fn": "normalize_model_id", "args": ["./x/**/*.jsonns:key.path"], "ok": "x-jsonns-key-path"}
+{"fn": "normalize_model_id", "args": ["😀line1\nline2"], "ok": "line-1-line-2"}
+{"fn": "normalize_model_id", "args": ["aé"], "ok": "aé"}
+{"fn": "normalize_model_id", "args": ["helloa😀b😀c"], "ok": "helloa-b-c"}
+{"fn": "normalize_model_id", "args": ["key_name-1ns:key.path"], "ok": "key-name-1-ns-key-path"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} itemsstraße"], "ok": "name-has-count-itemsstraße"}
+{"fn": "normalize_model_id", "args": ["日本語のテキスト  padded  "], "ok": "日本語のテキスト-padded"}
+{"fn": "normalize_model_id", "args": ["日本語のテキストünïcödé"], "ok": "日本語のテキストünïcödé"}
+{"fn": "normalize_model_id", "args": ["日本語のテキスト﻿bom"], "ok": "日本語のテキスト-bom"}
+{"fn": "normalize_model_id", "args": ["ns:key.patha.b.c"], "ok": "ns-key-patha-b-c"}
+{"fn": "normalize_model_id", "args": ["line1\nline2﻿bom"], "ok": "line-1-line-2-bom"}
+{"fn": "normalize_model_id", "args": ["key_name-1abc"], "ok": "key-name-1-abc"}
+{"fn": "normalize_model_id", "args": ["a:b:c  padded  "], "ok": "a-b-c-padded"}
+{"fn": "normalize_model_id", "args": ["abcé"], "ok": "abcé"}
+{"fn": "normalize_model_id", "args": ["HELLOstraße"], "ok": "hellostraße"}
+{"fn": "normalize_model_id", "args": ["İstanbulab"], "ok": "i-stanbulab"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tsstraße"], "ok": "src-a-b-tsstraße"}
+{"fn": "normalize_model_id", "args": ["a..bé"], "ok": "a-bé"}
+{"fn": "normalize_model_id", "args": ["trailing.HELLO"], "ok": "trailing-hello"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mix﻿bom"], "ok": "emoji-mix-bom"}
+{"fn": "normalize_model_id", "args": ["  padded  :"], "ok": "padded"}
+{"fn": "normalize_model_id", "args": ["ünïcödé:"], "ok": "ünïcödé"}
+{"fn": "normalize_model_id", "args": ["a.b.cHELLO"], "ok": "a-b-chello"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} itemsline1\nline2"], "ok": "name-has-count-itemsline-1-line-2"}
+{"fn": "normalize_model_id", "args": ["日本語のテキストa😀b😀c"], "ok": "日本語のテキストa-b-c"}
+{"fn": "normalize_model_id", "args": ["a.b.cünïcödé"], "ok": "a-b-cünïcödé"}
+{"fn": "normalize_model_id", "args": ["İstanbulns:key.path"], "ok": "i-stanbulns-key-path"}
+{"fn": "normalize_model_id", "args": ["abca:b:c"], "ok": "abca-b-c"}
+{"fn": "normalize_model_id", "args": ["line1\nline2日本語のテキスト"], "ok": "line-1-line-2-日本語のテキスト"}
+{"fn": "normalize_model_id", "args": ["éİstanbul"], "ok": "éi-stanbul"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} items  padded  "], "ok": "name-has-count-items-padded"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mixHELLO"], "ok": "emoji-mixhello"}
+{"fn": "normalize_model_id", "args": ["İstanbulHello World"], "ok": "i-stanbulhello-world"}
+{"fn": "normalize_model_id", "args": ["a😀b😀c:"], "ok": "a-b-c"}
+{"fn": "normalize_model_id", "args": ["key_name-1emoji 👍🏽 mix"], "ok": "key-name-1-emoji-mix"}
+{"fn": "normalize_model_id", "args": ["helloΣΊΣΥΦΟΣ"], "ok": "helloσίσυφος"}
+{"fn": "normalize_model_id", "args": ["line1\nline2key_name-1"], "ok": "line-1-line-2-key-name-1"}
+{"fn": "normalize_model_id", "args": ["Hello Worldkey_name-1"], "ok": "hello-worldkey-name-1"}
+{"fn": "normalize_model_id", "args": ["tab\tseparatedabc"], "ok": "tab-separatedabc"}
+{"fn": "normalize_model_id", "args": ["😀trailing."], "ok": "trailing"}
+{"fn": "normalize_model_id", "args": ["line1\nline2ünïcödé"], "ok": "line-1-line-2-ünïcödé"}
+{"fn": "normalize_model_id", "args": ["😀abc"], "ok": "abc"}
+{"fn": "normalize_model_id", "args": ["trailing.日本語のテキスト"], "ok": "trailing-日本語のテキスト"}
+{"fn": "normalize_model_id", "args": ["tab\tseparatedİstanbul"], "ok": "tab-separatedi-stanbul"}
+{"fn": "normalize_model_id", "args": ["aba.b.c"], "ok": "aba-b-c"}
+{"fn": "normalize_model_id", "args": ["ns:key.pathhello world"], "ok": "ns-key-pathhello-world"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": "emoji-mix日本語のテキスト"}
+{"fn": "normalize_model_id", "args": ["aba😀b😀c"], "ok": "aba-b-c"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tsHELLO"], "ok": "src-a-b-tshello"}
+{"fn": "normalize_model_id", "args": [".leadingkey_name-1"], "ok": "leadingkey-name-1"}
+{"fn": "normalize_model_id", "args": ["hello{name} has {count} items"], "ok": "hello-name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["  padded  .leading"], "ok": "padded-leading"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mix  padded  "], "ok": "emoji-mix-padded"}
+{"fn": "normalize_model_id", "args": ["aa"], "ok": "aa"}
+{"fn": "normalize_model_id", "args": ["ababc"], "ok": "ababc"}
+{"fn": "normalize_model_id", "args": ["key_name-1{name} has {count} items"], "ok": "key-name-1-name-has-count-items"}
+{"fn": "normalize_model_id", "args": ["日本語のテキストab"], "ok": "日本語のテキストab"}
+{"fn": "normalize_model_id", "args": ["tab\tseparatedline1\nline2"], "ok": "tab-separatedline-1-line-2"}
+{"fn": "normalize_model_id", "args": ["éé"], "ok": "éé"}
+{"fn": "normalize_model_id", "args": ["aline1\nline2"], "ok": "aline-1-line-2"}
+{"fn": "normalize_model_id", "args": [".leadingtrailing."], "ok": "leadingtrailing"}
+{"fn": "normalize_model_id", "args": ["İstanbulünïcödé"], "ok": "i-stanbulünïcödé"}
+{"fn": "normalize_model_id", "args": ["abHello World"], "ok": "abhello-world"}
+{"fn": "normalize_model_id", "args": ["﻿boma.b.c"], "ok": "boma-b-c"}
+{"fn": "normalize_model_id", "args": ["Hello Worldtrailing."], "ok": "hello-worldtrailing"}
+{"fn": "normalize_model_id", "args": ["absrc/a/b.ts"], "ok": "absrc-a-b-ts"}
+{"fn": "normalize_model_id", "args": ["straßens:key.path"], "ok": "straßens-key-path"}
+{"fn": "normalize_model_id", "args": ["ns:key.pathns:key.path"], "ok": "ns-key-pathns-key-path"}
+{"fn": "normalize_model_id", "args": ["tab\tseparatedHello World"], "ok": "tab-separatedhello-world"}
+{"fn": "normalize_model_id", "args": ["a😀b😀c  padded  "], "ok": "a-b-c-padded"}
+{"fn": "normalize_model_id", "args": ["a😀b😀cline1\nline2"], "ok": "a-b-cline-1-line-2"}
+{"fn": "normalize_model_id", "args": ["a.b.c./x/**/*.json"], "ok": "a-b-c-x-json"}
+{"fn": "normalize_model_id", "args": ["abca.b.c"], "ok": "abca-b-c"}
+{"fn": "normalize_model_id", "args": ["Hello WorldHELLO"], "ok": "hello-worldhello"}
+{"fn": "normalize_model_id", "args": ["a😀b😀cHello World"], "ok": "a-b-chello-world"}
+{"fn": "normalize_model_id", "args": [":hello"], "ok": "hello"}
+{"fn": "normalize_model_id", "args": ["a:b:c日本語のテキスト"], "ok": "a-b-c日本語のテキスト"}
+{"fn": "normalize_model_id", "args": ["😀tab\tseparated"], "ok": "tab-separated"}
+{"fn": "normalize_model_id", "args": ["trailing.emoji 👍🏽 mix"], "ok": "trailing-emoji-mix"}
+{"fn": "normalize_model_id", "args": [".leadinga.b.c"], "ok": "leadinga-b-c"}
+{"fn": "normalize_model_id", "args": ["tab\tseparatedhello"], "ok": "tab-separatedhello"}
+{"fn": "normalize_model_id", "args": ["a.b.c  padded  "], "ok": "a-b-c-padded"}
+{"fn": "normalize_model_id", "args": ["Hello Worlda😀b😀c"], "ok": "hello-worlda-b-c"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": "name-has-count-itemsemoji-mix"}
+{"fn": "normalize_model_id", "args": ["a..babc"], "ok": "a-babc"}
+{"fn": "normalize_model_id", "args": ["a.b.ca.b.c"], "ok": "a-b-ca-b-c"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tssrc/a/b.ts"], "ok": "src-a-b-tssrc-a-b-ts"}
+{"fn": "normalize_model_id", "args": ["a😀b😀ca..b"], "ok": "a-b-ca-b"}
+{"fn": "normalize_model_id", "args": ["HELLOİstanbul"], "ok": "helloi-stanbul"}
+{"fn": "normalize_model_id", "args": ["hello:"], "ok": "hello"}
+{"fn": "normalize_model_id", "args": [".leadingsrc/a/b.ts"], "ok": "leadingsrc-a-b-ts"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tstab\tseparated"], "ok": "src-a-b-tstab-separated"}
+{"fn": "normalize_model_id", "args": ["HELLOhello"], "ok": "hellohello"}
+{"fn": "normalize_model_id", "args": [":./x/**/*.json"], "ok": "x-json"}
+{"fn": "normalize_model_id", "args": ["ünïcödéhello"], "ok": "ünïcödéhello"}
+{"fn": "normalize_model_id", "args": ["  padded  straße"], "ok": "padded-straße"}
+{"fn": "normalize_model_id", "args": ["a:b:cünïcödé"], "ok": "a-b-cünïcödé"}
+{"fn": "normalize_model_id", "args": ["İstanbul﻿bom"], "ok": "i-stanbul-bom"}
+{"fn": "normalize_model_id", "args": ["😀key_name-1"], "ok": "key-name-1"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tsline1\nline2"], "ok": "src-a-b-tsline-1-line-2"}
+{"fn": "normalize_model_id", "args": ["日本語のテキストtrailing."], "ok": "日本語のテキストtrailing"}
+{"fn": "normalize_model_id", "args": ["key_name-1hello world"], "ok": "key-name-1-hello-world"}
+{"fn": "normalize_model_id", "args": ["HELLOtrailing."], "ok": "hellotrailing"}
+{"fn": "normalize_model_id", "args": ["ns:key.pathé"], "ok": "ns-key-pathé"}
+{"fn": "normalize_model_id", "args": ["  padded  ns:key.path"], "ok": "padded-ns-key-path"}
+{"fn": "normalize_model_id", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": "name-has-count-itemssrc-a-b-ts"}
+{"fn": "normalize_model_id", "args": [":abc"], "ok": "abc"}
+{"fn": "normalize_model_id", "args": ["a😀b😀ca😀b😀c"], "ok": "a-b-ca-b-c"}
+{"fn": "normalize_model_id", "args": ["hello world.leading"], "ok": "hello-world-leading"}
+{"fn": "normalize_model_id", "args": ["  padded  emoji 👍🏽 mix"], "ok": "padded-emoji-mix"}
+{"fn": "normalize_model_id", "args": ["ab./x/**/*.json"], "ok": "ab-x-json"}
+{"fn": "normalize_model_id", "args": ["ΣΊΣΥΦΟΣhello world"], "ok": "σίσυφοσhello-world"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mixa.b.c"], "ok": "emoji-mixa-b-c"}
+{"fn": "normalize_model_id", "args": ["src/a/b.tsemoji 👍🏽 mix"], "ok": "src-a-b-tsemoji-mix"}
+{"fn": "normalize_model_id", "args": ["ünïcödéabc"], "ok": "ünïcödéabc"}
+{"fn": "normalize_model_id", "args": ["emoji 👍🏽 mix😀"], "ok": "emoji-mix"}
+{"fn": "normalize_model_id", "args": ["a..bstraße"], "ok": "a-bstraße"}
+{"fn": "normalize_model_id", "args": ["ahello world"], "ok": "ahello-world"}
+{"fn": "normalize_model_id", "args": ["héllo wörld"], "ok": "héllo-wörld"}
+{"fn": "normalize_model_id", "args": ["👍🏽 thumbs"], "ok": "thumbs"}
+{"fn": "normalize_model_id", "args": ["日本語"], "ok": "日本語"}
+{"fn": "normalize_model_id", "args": ["ılık ırmak"], "ok": "ılık-ırmak"}
+{"fn": "normalize_model_id", "args": ["👨‍👩‍👧 family"], "ok": "family"}
+{"fn": "normalize_model_id", "args": ["a b"], "ok": "a-b"}
+{"fn": "normalize_model_id", "args": ["a😀b"], "ok": "a-b"}
+{"fn": "normalize_model_id", "args": ["a²b x½ y①"], "ok": "a-2-b-x-1-2-y-1"}
+{"fn": "normalize_model_id", "args": ["aⅠb Ⅻ"], "ok": "aib-xii"}
+{"fn": "normalize_model_id", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐨b-abc"}
+{"fn": "normalize_model_id", "args": ["कि ٣٤"], "ok": "क-٣٤"}
+{"fn": "find_model_context_limits", "args": ["tab\tseparated"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hellostraße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mixstraße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["src/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a😀b😀c:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mix"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leading"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["line1\nline2"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} items"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["key_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bom"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["trailing.hello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:ca.b.c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["tab\tseparatedİstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["straßeünïcödé"], "ok": null}
+{"fn": "find_model_context_limits", "args": [""], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bomline1\nline2"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["日本語のテキスト"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["İstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["é"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["straße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a😀b😀cns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["trailing."], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["éhello"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leadingsrc/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀a:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["Hello World"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:c😀"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀hello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["src/a/b.tsΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["aHello World"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀hello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello worlda:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödéhello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": [":"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["aba..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["HELLO"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": null}
+{"fn": "find_model_context_limits", "args": ["  padded  "], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödéİstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leadingab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a😀b😀c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemskey_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abcabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.pathabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["straße:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemshello"], "ok": null}
+{"fn": "find_model_context_limits", "args": [":İstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.pathHELLO"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bomhello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["éline1\nline2"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mixns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["日本語のテキスト:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemsa:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["./x/**/*.jsonHello World"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["line1\nline2a😀b😀c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["line1\nline2hello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["helloabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.path{name} has {count} items"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bom.leading"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["éa😀b😀c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["src/a/b.tsa.b.c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a..b{name} has {count} items"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.pathHello World"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["HELLOa..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödé  padded  "], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemstrailing."], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:cstraße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": [":a.b.c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemsns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.ca:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["İstanbula:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mix./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["line1\nline2a:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ékey_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abc﻿bom"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello worldemoji 👍🏽 mix"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemsstraße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["straße😀"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["  padded  İstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.chello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ésrc/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": [":hello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["key_name-1a.b.c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ab{name} has {count} items"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:c./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.cstraße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["é.leading"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["src/a/b.ts日本語のテキスト"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["HELLOΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["İstanbulhello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["日本語のテキストns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.ctrailing."], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello worldé"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leadinga"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["trailing.abc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀Hello World"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.pathsrc/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["étab\tseparated"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["trailing.key_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["src/a/b.ts:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a..bhello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["Hello Worlda..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["straßeİstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abcns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leading:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bomns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀key_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["é﻿bom"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["line1\nline2İstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["key_name-1ns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["straßea:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["./x/**/*.jsonhello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bomkey_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemsab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a..ba:b:c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["aba😀b😀c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abtab\tseparated"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello worldabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leadinga😀b😀c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["  padded  ab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣ:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello world.leading"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["trailing.ünïcödé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:c日本語のテキスト"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hellons:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["HELLOé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀trailing."], "ok": null}
+{"fn": "find_model_context_limits", "args": ["key_name-1./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["src/a/b.tsns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ahello world"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.pathkey_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["astraße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["tab\tseparatedabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.cns:key.path"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:cab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.cΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a😀b😀cé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bomé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["key_name-1ünïcödé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣline1\nline2"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ab:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.path:"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a😀b😀ca..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bomabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀HELLO"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["{name} has {count} itemsİstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a:b:cline1\nline2"], "ok": null}
+{"fn": "find_model_context_limits", "args": [".leadinga..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["key_name-1İstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["helloa..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["é./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["😀é"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödéé"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ns:key.patha"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["éΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mixabc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿bom  padded  "], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["﻿boma.b.c"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": null}
+{"fn": "find_model_context_limits", "args": [":abc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["Hello Worldsrc/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a..bab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödé﻿bom"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["./x/**/*.json﻿bom"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abcΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello worldab"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mixhello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["abemoji 👍🏽 mix"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ünïcödétrailing."], "ok": null}
+{"fn": "find_model_context_limits", "args": ["HELLOhello"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["  padded  a..b"], "ok": null}
+{"fn": "find_model_context_limits", "args": [":straße"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["日本語のテキストa"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["emoji 👍🏽 mixsrc/a/b.ts"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hello./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["tab\tseparated😀"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["./x/**/*.json.leading"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["HELLOemoji 👍🏽 mix"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["hellokey_name-1"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a..b./x/**/*.json"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a.b.c{name} has {count} items"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["héllo wörld"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["👍🏽 thumbs"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["日本語"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["ılık ırmak"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["👨‍👩‍👧 family"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a😀b"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a²b x½ y①"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["aⅠb Ⅻ"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["a𐐀b 𝐀bc"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["कि ٣٤"], "ok": null}
+{"fn": "estimate_token_range", "args": ["straße"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["a.b.cünïcödé"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["😀"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": [""], "ok": {"$tuple": [0, 0]}}
+{"fn": "estimate_token_range", "args": ["trailing."], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["abc"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["emoji 👍🏽 mix"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["ab"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparated"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["./x/**/*.json"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["trailing.tab\tseparated"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["line1\nline2./x/**/*.json"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["ns:key.path"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": [".leadingünïcödé"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["a😀b😀c"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["{name} has {count} items"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["İstanbul"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["a:b:ckey_name-1"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["line1\nline2"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["ns:key.patha..b"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["a:b:c"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["key_name-1"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["é"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["hello"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["Hello Worldab"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["a..b"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["line1\nline2key_name-1"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["  padded  "], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.ts"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["hello{name} has {count} items"], "ok": {"$tuple": [5, 10]}}
+{"fn": "estimate_token_range", "args": ["HELLO"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": [":"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["﻿bom"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["日本語のテキスト"], "ok": {"$tuple": [6, 12]}}
+{"fn": "estimate_token_range", "args": [".leading"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["ünïcödé"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["a.b.c"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["a.b.ca"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["straßea..b"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["hello world"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["a"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["İstanbultrailing."], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["Hello World"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": [":a..b"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["./x/**/*.jsoné"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["straßetrailing."], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["﻿bomemoji 👍🏽 mix"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["HELLOemoji 👍🏽 mix"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["a.b.c  padded  "], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["abc😀"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["abckey_name-1"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["abca"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["key_name-1{name} has {count} items"], "ok": {"$tuple": [5, 12]}}
+{"fn": "estimate_token_range", "args": ["straße  padded  "], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": [".leading  padded  "], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["abab"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["./x/**/*.jsonhello"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["key_name-1key_name-1"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": [".leadingtrailing."], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["😀{name} has {count} items"], "ok": {"$tuple": [4, 9]}}
+{"fn": "estimate_token_range", "args": ["﻿boma..b"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["key_name-1é"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["a.b.c./x/**/*.json"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["ünïcödé﻿bom"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["﻿bomhello"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": [".leadingsrc/a/b.ts"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["line1\nline2a.b.c"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["abtrailing."], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["日本語のテキストünïcödé"], "ok": {"$tuple": [7, 15]}}
+{"fn": "estimate_token_range", "args": [":İstanbul"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["éa.b.c"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["a:b:c﻿bom"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["日本語のテキスト日本語のテキスト"], "ok": {"$tuple": [12, 24]}}
+{"fn": "estimate_token_range", "args": ["abİstanbul"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["İstanbulhello world"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["a.b.ca..b"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["a:b:ctab\tseparated"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparatedabc"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["İstanbulsrc/a/b.ts"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["﻿boma:b:c"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparatedünïcödé"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["ns:key.path:"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["HELLO{name} has {count} items"], "ok": {"$tuple": [5, 10]}}
+{"fn": "estimate_token_range", "args": ["a😀b😀cünïcödé"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["key_name-1a😀b😀c"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["{name} has {count} itemshello world"], "ok": {"$tuple": [5, 12]}}
+{"fn": "estimate_token_range", "args": ["aünïcödé"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["ns:key.patha"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.ts😀"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["aemoji 👍🏽 mix"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["a:b:csrc/a/b.ts"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": [":straße"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["İstanbulns:key.path"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["abc日本語のテキスト"], "ok": {"$tuple": [7, 13]}}
+{"fn": "estimate_token_range", "args": ["a.b.cstraße"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["./x/**/*.jsonstraße"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["a:b:cstraße"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["key_name-1trailing."], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["trailing.:"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": [".leadinga..b"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["straßekey_name-1"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["İstanbulünïcödé"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["ünïcödéa😀b😀c"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["ünïcödé:"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["aba:b:c"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["hello worlda"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["éHello World"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["{name} has {count} itemsns:key.path"], "ok": {"$tuple": [5, 12]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparated:"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["İstanbula"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["a:b:c日本語のテキスト"], "ok": {"$tuple": [7, 14]}}
+{"fn": "estimate_token_range", "args": ["hello worlda:b:c"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["HELLO  padded  "], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["abΣΊΣΥΦΟΣ"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["hello worldline1\nline2"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.tsabc"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["ns:key.pathstraße"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["ünïcödéHELLO"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["Hello Worldline1\nline2"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["😀emoji 👍🏽 mix"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["aline1\nline2"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["﻿bom﻿bom"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["ünïcödéa"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["日本語のテキストa..b"], "ok": {"$tuple": [7, 14]}}
+{"fn": "estimate_token_range", "args": ["İstanbulHello World"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.tsHello World"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparatedHELLO"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["Hello World日本語のテキスト"], "ok": {"$tuple": [8, 16]}}
+{"fn": "estimate_token_range", "args": ["Hello Worldünïcödé"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["日本語のテキスト:"], "ok": {"$tuple": [6, 13]}}
+{"fn": "estimate_token_range", "args": ["emoji 👍🏽 mixHELLO"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparateda.b.c"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["emoji 👍🏽 mix  padded  "], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": [".leadingab"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.tskey_name-1"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["trailing.ab"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": [".leadingtab\tseparated"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["hello:"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": [":a"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["abcHello World"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.tsİstanbul"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["straßeHello World"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["日本語のテキストa😀b😀c"], "ok": {"$tuple": [7, 14]}}
+{"fn": "estimate_token_range", "args": ["straße{name} has {count} items"], "ok": {"$tuple": [5, 10]}}
+{"fn": "estimate_token_range", "args": ["a..bHELLO"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["trailing.日本語のテキスト"], "ok": {"$tuple": [7, 15]}}
+{"fn": "estimate_token_range", "args": ["İstanbulé"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["  padded  src/a/b.ts"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["emoji 👍🏽 mixtab\tseparated"], "ok": {"$tuple": [4, 9]}}
+{"fn": "estimate_token_range", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["src/a/b.tsa.b.c"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["İstanbul😀"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["trailing.trailing."], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["HELLOHELLO"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparated./x/**/*.json"], "ok": {"$tuple": [4, 9]}}
+{"fn": "estimate_token_range", "args": ["a..bab"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["é./x/**/*.json"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["😀ns:key.path"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["éΣΊΣΥΦΟΣ"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["a.b.cé"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["Hello Worldns:key.path"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["aé"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["emoji 👍🏽 mixhello"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["line1\nline2src/a/b.ts"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["straße😀"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparated日本語のテキスト"], "ok": {"$tuple": [8, 17]}}
+{"fn": "estimate_token_range", "args": ["ns:key.patha:b:c"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["a:b:c  padded  "], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["Hello Worldemoji 👍🏽 mix"], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["straßea.b.c"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["abkey_name-1"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["abcİstanbul"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["a..b:"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["trailing.a..b"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["abc./x/**/*.json"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["a.b.cHello World"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["trailing.  padded  "], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": {"$tuple": [5, 11]}}
+{"fn": "estimate_token_range", "args": ["  padded  ab"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": [".leadinga"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["./x/**/*.json.leading"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": ["  padded  HELLO"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["😀key_name-1"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["Hello Worlda..b"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": {"$tuple": [3, 7]}}
+{"fn": "estimate_token_range", "args": [".leadingé"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["😀./x/**/*.json"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["a./x/**/*.json"], "ok": {"$tuple": [2, 5]}}
+{"fn": "estimate_token_range", "args": ["straßeemoji 👍🏽 mix"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["{name} has {count} items{name} has {count} items"], "ok": {"$tuple": [7, 16]}}
+{"fn": "estimate_token_range", "args": [":hello world"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["tab\tseparatedtrailing."], "ok": {"$tuple": [4, 8]}}
+{"fn": "estimate_token_range", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["straßea"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["ünïcödéline1\nline2"], "ok": {"$tuple": [3, 6]}}
+{"fn": "estimate_token_range", "args": ["héllo wörld"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["👍🏽 thumbs"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["日本語"], "ok": {"$tuple": [3, 5]}}
+{"fn": "estimate_token_range", "args": ["ılık ırmak"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["👨‍👩‍👧 family"], "ok": {"$tuple": [2, 4]}}
+{"fn": "estimate_token_range", "args": ["a b"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["a😀b"], "ok": {"$tuple": [1, 1]}}
+{"fn": "estimate_token_range", "args": ["a²b x½ y①"], "ok": {"$tuple": [2, 3]}}
+{"fn": "estimate_token_range", "args": ["aⅠb Ⅻ"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["a𐐀b 𝐀bc"], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["कि ٣٤"], "ok": {"$tuple": [1, 2]}}
+{"fn": "prompt_budget", "args": ["😀", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", "a..b.leading"], "ok": null}
+{"fn": "prompt_budget", "args": ["﻿bom", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbulHello World", "Hello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["tab\tseparated", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["Hello Worldtrailing.", " Worldtr"], "ok": null}
+{"fn": "prompt_budget", "args": ["  padded  ünïcödé", "ab"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts{name} has {count} items", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["Hello World日本語のテキスト", "テキス"], "ok": null}
+{"fn": "prompt_budget", "args": ["ns:key.path", "p"], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["abc", "c"], "ok": null}
+{"fn": "prompt_budget", "args": ["./x/**/*.json", "hello world"], "ok": null}
+{"fn": "prompt_budget", "args": ["ΣΊΣΥΦΟΣ", "hello"], "ok": null}
+{"fn": "prompt_budget", "args": ["", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["has {count}", "{name} has {count} items"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["日本語のテキスト", "a..ba😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["本", "日本語のテキスト"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀cΣΊΣΥΦΟΣ", "ΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "😀"], "ok": null}
+{"fn": "prompt_budget", "args": ["ns:key.path./x/**/*.jso", "ns:key.path./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts", ":"], "ok": null}
+{"fn": "prompt_budget", "args": [" padded  ", "  padded  "], "ok": null}
+{"fn": "prompt_budget", "args": ["LLO", "hello"], "ok": null}
+{"fn": "prompt_budget", "args": ["emoji 👍🏽 mix", "a..b"], "ok": null}
+{"fn": "prompt_budget", "args": ["a", "./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["straße", "trailing."], "ok": null}
+{"fn": "prompt_budget", "args": ["RA", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "日本語のテキスト"], "ok": null}
+{"fn": "prompt_budget", "args": ["éstraße", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["b", "ab"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["emoji 👍🏽 mix", "helloa.b.c"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello world", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀ca..b", "  padded  "], "ok": null}
+{"fn": "prompt_budget", "args": ["é:", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["el", "hello world"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": [".leading", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["ΣΊΣΥΦΟΣ", "src/a/b.ts"], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "ab"], "ok": null}
+{"fn": "prompt_budget", "args": ["ünïcödé", "ab"], "ok": null}
+{"fn": "prompt_budget", "args": ["bo", "abc﻿bom"], "ok": null}
+{"fn": "prompt_budget", "args": ["NG.", "日本語のテキストtrailing."], "ok": null}
+{"fn": "prompt_budget", "args": ["ra", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["ns:key.path", "./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["HELLO", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "ns:key.path"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "é"], "ok": null}
+{"fn": "prompt_budget", "args": [":ab", "{name} has {count} items"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "trailing."], "ok": null}
+{"fn": "prompt_budget", "args": ["ns:key.path", "  padded  "], "ok": null}
+{"fn": "prompt_budget", "args": ["😀line1\nline2", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["ns:key.path", "abc"], "ok": null}
+{"fn": "prompt_budget", "args": [".leading", "a:b:c"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello", "é"], "ok": null}
+{"fn": "prompt_budget", "args": ["ünïcödé", "ödé"], "ok": null}
+{"fn": "prompt_budget", "args": ["ünïcödé", "ünïcödé"], "ok": null}
+{"fn": "prompt_budget", "args": [":", "😀"], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "2"], "ok": null}
+{"fn": "prompt_budget", "args": [":", "abca..b"], "ok": null}
+{"fn": "prompt_budget", "args": ["a", "﻿bom"], "ok": null}
+{"fn": "prompt_budget", "args": ["a", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["é", "e"], "ok": null}
+{"fn": "prompt_budget", "args": ["tab\tseparated", "separate"], "ok": null}
+{"fn": "prompt_budget", "args": ["trailing.", "."], "ok": null}
+{"fn": "prompt_budget", "args": ["a..b", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["éhello", "abc"], "ok": null}
+{"fn": "prompt_budget", "args": ["abc", "abc"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", "c"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "emoji 👍🏽 mixé"], "ok": null}
+{"fn": "prompt_budget", "args": ["HELLO", "﻿bom"], "ok": null}
+{"fn": "prompt_budget", "args": ["ab", "ΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "tab\tseparated"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", "hellotab\tseparated"], "ok": null}
+{"fn": "prompt_budget", "args": ["helloa..b", "./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["abc", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["Hello World", "hello"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "ΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "ΣΊΣΥΦΟΣhello world"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c", "C"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "."], "ok": null}
+{"fn": "prompt_budget", "args": ["trailing.ünïcödé", "a..b"], "ok": null}
+{"fn": "prompt_budget", "args": ["aΣΊΣΥΦΟΣ", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "Hello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["emoji 👍🏽 mix", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "HELLO"], "ok": null}
+{"fn": "prompt_budget", "args": ["tab\tseparated", "Hello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["Hello World", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "tab\tseparated"], "ok": null}
+{"fn": "prompt_budget", "args": ["é", "é"], "ok": null}
+{"fn": "prompt_budget", "args": ["ΣΊΣΥΦΟΣ", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "trailing."], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["  padded  .leading", "hello"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["./x/**/*.json", "a.b.c"], "ok": null}
+{"fn": "prompt_budget", "args": ["﻿bom", "é"], "ok": null}
+{"fn": "prompt_budget", "args": ["ab", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["emoji 👍🏽 mix", "src/a/b.ts"], "ok": null}
+{"fn": "prompt_budget", "args": ["abc", "ünïcödé"], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "Hello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["straße", "HELLO"], "ok": null}
+{"fn": "prompt_budget", "args": ["ünïcödé", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", "日本語のテキスト"], "ok": null}
+{"fn": "prompt_budget", "args": ["./x/**/*.jsonline1\nline2", "/*.jsonline1\nline"], "ok": null}
+{"fn": "prompt_budget", "args": ["g.", "trailing."], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "B"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "m"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "c"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "﻿bom"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello", "Hello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["é", "É"], "ok": null}
+{"fn": "prompt_budget", "args": [".leading", ":"], "ok": null}
+{"fn": "prompt_budget", "args": ["日本語のテキスト", "abc"], "ok": null}
+{"fn": "prompt_budget", "args": ["straße", "ße"], "ok": null}
+{"fn": "prompt_budget", "args": ["aline1\nline2", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["  padded  ", "日本語のテキスト"], "ok": null}
+{"fn": "prompt_budget", "args": [":", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["é", "HELLO"], "ok": null}
+{"fn": "prompt_budget", "args": ["b", "a.b.c"], "ok": null}
+{"fn": "prompt_budget", "args": [".leading", "😀"], "ok": null}
+{"fn": "prompt_budget", "args": ["ab", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": [".", "trailing."], "ok": null}
+{"fn": "prompt_budget", "args": [" wo", "hello world"], "ok": null}
+{"fn": "prompt_budget", "args": ["helloa", "é"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "src/a/b.tstab\tseparated"], "ok": null}
+{"fn": "prompt_budget", "args": [":", "ünïcödé"], "ok": null}
+{"fn": "prompt_budget", "args": ["./x/**/*.json", "a..bhello"], "ok": null}
+{"fn": "prompt_budget", "args": ["straße", "line1\nline2"], "ok": null}
+{"fn": "prompt_budget", "args": [".leading", "abc"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.tshello world", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["ab", "src/a/b.ts"], "ok": null}
+{"fn": "prompt_budget", "args": ["./x/**/*.json﻿bom", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello", "﻿bomkey_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", "tab\tseparatedtab\tseparated"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c", "😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "ame} ha"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["a..b", "a..b"], "ok": null}
+{"fn": "prompt_budget", "args": ["A.B", "a.b.c"], "ok": null}
+{"fn": "prompt_budget", "args": ["tab\tseparated", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": [".leading", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1a😀b😀c", "abc"], "ok": null}
+{"fn": "prompt_budget", "args": ["key_name-1", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["Hello World", "./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["ΣΊΣΥΦΟΣ", "ΥΦ"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts", "emoji 👍🏽 mix"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello", "o"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀日本語のテキスト", ":"], "ok": null}
+{"fn": "prompt_budget", "args": ["straße", "tr"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:cé", "́"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts", "a.b.c"], "ok": null}
+{"fn": "prompt_budget", "args": [":", "ab"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c", "a..b"], "ok": null}
+{"fn": "prompt_budget", "args": [":", ":"], "ok": null}
+{"fn": "prompt_budget", "args": ["abc{name} has {count} items", "ünïcödé"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", " has {count}"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "日本語のテキストHello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["ab", "Hello World"], "ok": null}
+{"fn": "prompt_budget", "args": ["﻿bom", "hello world"], "ok": null}
+{"fn": "prompt_budget", "args": ["a.b.c", "日本語のテキスト"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello world", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "{name} has {count} items"], "ok": null}
+{"fn": "prompt_budget", "args": ["trailing.", ":HELLO"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "tab\tseparated"], "ok": null}
+{"fn": "prompt_budget", "args": ["", "ΣΊΣΥΦΟΣa😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["LO", "hello"], "ok": null}
+{"fn": "prompt_budget", "args": ["src/a/b.ts", "a.b.c./x/**/*.json"], "ok": null}
+{"fn": "prompt_budget", "args": ["emoji 👍🏽 mix", "line1\nline2"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:cünïcödé", "cünïcöd"], "ok": null}
+{"fn": "prompt_budget", "args": ["line1\nline2", "a"], "ok": null}
+{"fn": "prompt_budget", "args": ["", ".leading"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:ctrailing.", "😀"], "ok": null}
+{"fn": "prompt_budget", "args": ["{name} has {count} items", "coun"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:ctrailing.", "a😀b😀c"], "ok": null}
+{"fn": "prompt_budget", "args": ["a..b", "b"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b😀c日本語のテキスト", "é"], "ok": null}
+{"fn": "prompt_budget", "args": ["a:b:c", "a😀b😀cab"], "ok": null}
+{"fn": "prompt_budget", "args": [":", ":trailing."], "ok": null}
+{"fn": "prompt_budget", "args": ["ünïcödé", "﻿bom"], "ok": null}
+{"fn": "prompt_budget", "args": ["a..b.leading", "a:b:c"], "ok": null}
+{"fn": "prompt_budget", "args": ["  padded  tab\tseparated", "ab"], "ok": null}
+{"fn": "prompt_budget", "args": ["HELLO", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a..b", "a:b:c"], "ok": null}
+{"fn": "prompt_budget", "args": ["hello world", "src/a/b.ts"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "src/a/b.ts"], "ok": null}
+{"fn": "prompt_budget", "args": ["tr", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["HELLO", "😀ünïcödé"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "Hello WorldHELLO"], "ok": null}
+{"fn": "prompt_budget", "args": ["héllo wörld", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["👍🏽 thumbs", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["日本語", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["é", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["İstanbul", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["straße", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["ılık ırmak", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["👨‍👩‍👧 family", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a b", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["ΣΊΣΥΦΟΣ", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a😀b", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["﻿bom", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a²b x½ y①", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["aⅠb Ⅻ", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["a𐐀b 𝐀bc", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["कि ٣٤", "key_name-1"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "héllo wörld"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "👍🏽 thumbs"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "日本語"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", ""], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "é"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "İstanbul"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "straße"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "ılık ırmak"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "👨‍👩‍👧 family"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "a b"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "ΣΊΣΥΦΟΣ"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "a😀b"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "﻿bom"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "a²b x½ y①"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "aⅠb Ⅻ"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "a𐐀b 𝐀bc"], "ok": null}
+{"fn": "prompt_budget", "args": ["😀", "कि ٣٤"], "ok": null}
+{"fn": "normalize_model_id", "args": ["deepseek-flash"], "ok": "deepseek-flash"}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-flash"], "ok": "deepseek-v-4-flash"}
+{"fn": "normalize_model_id", "args": ["kimi-k3"], "ok": "kimi-k-3"}
+{"fn": "normalize_model_id", "args": ["kimi-k2.6"], "ok": "kimi-k-2-6"}
+{"fn": "normalize_model_id", "args": ["agnes-3.0-flash"], "ok": "agnes-3-0-flash"}
+{"fn": "normalize_model_id", "args": ["agnes-2.5-flash"], "ok": "agnes-2-5-flash"}
+{"fn": "normalize_model_id", "args": ["agnes-2.5-pro"], "ok": "agnes-2-5-pro"}
+{"fn": "find_model_context_limits", "args": ["agnes-2.5-flash"], "ok": {"context_window": 524288, "max_tokens": 65536}}
+{"fn": "find_model_context_limits", "args": ["agnes-2.5-pro"], "ok": {"context_window": 1048576, "max_tokens": 65536}}
+{"fn": "find_model_context_limits", "args": ["agnes-3.0-flash"], "ok": {"context_window": 524288, "max_tokens": 65536}}
+{"fn": "find_model_context_limits", "args": ["deepseek-flash"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-flash"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "find_model_context_limits", "args": ["kimi-k2.6"], "ok": {"context_window": 262144, "max_tokens": 262144}}
+{"fn": "find_model_context_limits", "args": ["kimi-k3"], "ok": {"context_window": 1048576, "max_tokens": 1048576}}
+{"fn": "find_model_context_limits", "args": ["DeepSeek-V4-Flash"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "normalize_model_id", "args": ["DeepSeek-V4-Flash"], "ok": "deepseek-v-4-flash"}
+{"fn": "find_model_context_limits", "args": ["deepseek_v4_flash"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "normalize_model_id", "args": ["deepseek_v4_flash"], "ok": "deepseek-v-4-flash"}
+{"fn": "find_model_context_limits", "args": ["deepseek v4 flash"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "normalize_model_id", "args": ["deepseek v4 flash"], "ok": "deepseek-v-4-flash"}
+{"fn": "find_model_context_limits", "args": ["  deepseek-v4-flash  "], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "find_model_context_limits", "args": ["kimi-k2-6"], "ok": {"context_window": 262144, "max_tokens": 262144}}
+{"fn": "normalize_model_id", "args": ["kimi-k2-6"], "ok": "kimi-k-2-6"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-flash-260501"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-flash-260501"], "ok": "deepseek-v-4-flash-260501"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-flash-20260501"], "ok": {"context_window": 1048576, "max_tokens": 393216}}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-flash-20260501"], "ok": "deepseek-v-4-flash-20260501"}
+{"fn": "find_model_context_limits", "args": ["kimi-k3-260101"], "ok": {"context_window": 1048576, "max_tokens": 1048576}}
+{"fn": "normalize_model_id", "args": ["kimi-k3-260101"], "ok": "kimi-k-3-260101"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-flash-260501-1"], "ok": null}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-flash-260501-1"], "ok": "deepseek-v-4-flash-260501-1"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-flash-v260501"], "ok": null}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-flash-v260501"], "ok": "deepseek-v-4-flash-v-260501"}
+{"fn": "find_model_context_limits", "args": ["agnes-2.5-pro-alpha"], "ok": null}
+{"fn": "normalize_model_id", "args": ["agnes-2.5-pro-alpha"], "ok": "agnes-2-5-pro-alpha"}
+{"fn": "find_model_context_limits", "args": ["agnes-2.5-pro-beta"], "ok": null}
+{"fn": "normalize_model_id", "args": ["agnes-2.5-pro-beta"], "ok": "agnes-2-5-pro-beta"}
+{"fn": "find_model_context_limits", "args": ["agnes-2.5-flash-preview"], "ok": null}
+{"fn": "normalize_model_id", "args": ["agnes-2.5-flash-preview"], "ok": "agnes-2-5-flash-preview"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-pro-0813"], "ok": null}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-pro-0813"], "ok": "deepseek-v-4-pro-0813"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4.1-flash-1017"], "ok": null}
+{"fn": "normalize_model_id", "args": ["deepseek-v4.1-flash-1017"], "ok": "deepseek-v-4-1-flash-1017"}
+{"fn": "find_model_context_limits", "args": ["kimi-k2.7-code"], "ok": null}
+{"fn": "normalize_model_id", "args": ["kimi-k2.7-code"], "ok": "kimi-k-2-7-code"}
+{"fn": "find_model_context_limits", "args": ["glm-5.3-flash"], "ok": null}
+{"fn": "normalize_model_id", "args": ["glm-5.3-flash"], "ok": "glm-5-3-flash"}
+{"fn": "find_model_context_limits", "args": ["deepseek-v4-flash-0731"], "ok": null}
+{"fn": "normalize_model_id", "args": ["deepseek-v4-flash-0731"], "ok": "deepseek-v-4-flash-0731"}
+{"fn": "find_model_context_limits", "args": ["gpt-6.1-sol"], "ok": null}
+{"fn": "normalize_model_id", "args": ["gpt-6.1-sol"], "ok": "gpt-6-1-sol"}
+{"fn": "find_model_context_limits", "args": ["gpt-4o"], "ok": null}
+{"fn": "normalize_model_id", "args": ["gpt-4o"], "ok": "gpt-4-o"}
+{"fn": "find_model_context_limits", "args": ["claude-opus-5"], "ok": null}
+{"fn": "normalize_model_id", "args": ["claude-opus-5"], "ok": "claude-opus-5"}
+{"fn": "find_model_context_limits", "args": ["claude-sonnet-4-5"], "ok": null}
+{"fn": "normalize_model_id", "args": ["claude-sonnet-4-5"], "ok": "claude-sonnet-4-5"}
+{"fn": "find_model_context_limits", "args": ["gemini-2.5-pro"], "ok": null}
+{"fn": "normalize_model_id", "args": ["gemini-2.5-pro"], "ok": "gemini-2-5-pro"}
+{"fn": "find_model_context_limits", "args": ["qwen3.5-27b"], "ok": null}
+{"fn": "normalize_model_id", "args": ["qwen3.5-27b"], "ok": "qwen-3-5-27-b"}
+{"fn": "find_model_context_limits", "args": ["glm-5"], "ok": null}
+{"fn": "normalize_model_id", "args": ["glm-5"], "ok": "glm-5"}
+{"fn": "find_model_context_limits", "args": ["doubao-seed-1-6-250615"], "ok": null}
+{"fn": "normalize_model_id", "args": ["doubao-seed-1-6-250615"], "ok": "doubao-seed-1-6-250615"}
+{"fn": "find_model_context_limits", "args": ["sensenova-6.8-flash"], "ok": null}
+{"fn": "normalize_model_id", "args": ["sensenova-6.8-flash"], "ok": "sensenova-6-8-flash"}
+{"fn": "find_model_context_limits", "args": ["sensenova-u1.5-lite"], "ok": null}
+{"fn": "normalize_model_id", "args": ["sensenova-u1.5-lite"], "ok": "sensenova-u-1-5-lite"}
+{"fn": "find_model_context_limits", "args": ["mimo-v2.6-pro"], "ok": null}
+{"fn": "normalize_model_id", "args": ["mimo-v2.6-pro"], "ok": "mimo-v-2-6-pro"}
+{"fn": "find_model_context_limits", "args": ["intern-s2"], "ok": null}
+{"fn": "normalize_model_id", "args": ["intern-s2"], "ok": "intern-s-2"}
+{"fn": "find_model_context_limits", "args": ["Agents-A1"], "ok": null}
+{"fn": "normalize_model_id", "args": ["Agents-A1"], "ok": "agents-a-1"}
+{"fn": "find_model_context_limits", "args": ["Atria-Dawn"], "ok": null}
+{"fn": "normalize_model_id", "args": ["Atria-Dawn"], "ok": "atria-dawn"}
+{"fn": "find_model_context_limits", "args": ["Sage-A1.5"], "ok": null}
+{"fn": "normalize_model_id", "args": ["Sage-A1.5"], "ok": "sage-a-1-5"}
+{"fn": "find_model_context_limits", "args": ["minimax-m3"], "ok": null}
+{"fn": "normalize_model_id", "args": ["minimax-m3"], "ok": "minimax-m-3"}
+{"fn": "find_model_context_limits", "args": ["qwen3.8-27b"], "ok": null}
+{"fn": "normalize_model_id", "args": ["qwen3.8-27b"], "ok": "qwen-3-8-27-b"}
+{"fn": "find_model_context_limits", "args": [""], "ok": null}
+{"fn": "find_model_context_limits", "args": ["   "], "ok": null}
+{"fn": "find_model_context_limits", "args": [null], "ok": null}
+{"fn": "find_model_context_limits", "args": [123], "ok": null}
+{"fn": "find_model_context_limits", "args": [{"$bytes": [107, 105, 109, 105, 45, 107, 51]}], "ok": null}
+{"fn": "prompt_budget", "args": ["sensenova-6.8-flash", "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": null}
+{"fn": "prompt_budget", "args": ["kimi-k3", "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": {"$object": "ContextBudget", "attrs": {"context_window": 1048576, "low": 8400, "high": 18000}}}
+{"fn": "estimate_token_range", "args": ["中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": {"$tuple": [8400, 18000]}}
+{"fn": "find_model_context_limits", "args": ["relay-kimi-flagship"], "ok": null}
+{"fn": "normalize_model_id", "args": ["relay-kimi-flagship"], "ok": "relay-kimi-flagship"}
+{"fn": "estimate_token_range", "args": ["中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": {"$tuple": [700, 1500]}}
+{"fn": "estimate_token_range", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": [100, 234]}}
+{"fn": "estimate_token_range", "args": ["中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": [170, 384]}}
+{"fn": "estimate_token_range", "args": [""], "ok": {"$tuple": [0, 0]}}
+{"fn": "estimate_token_range", "args": ["       "], "ok": {"$tuple": [1, 3]}}
+{"fn": "estimate_token_range", "args": ["中"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["hello"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": {"$tuple": [350, 750]}}
+{"fn": "estimate_token_range", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": [143, 334]}}
+{"fn": "estimate_token_range", "args": ["混合 mixed 文本 123 !@#"], "ok": {"$tuple": [5, 11]}}
+{"fn": "estimate_token_range", "args": ["\n\t  \n"], "ok": {"$tuple": [1, 2]}}
+{"fn": "estimate_token_range", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": [1715, 4000]}}
+{"fn": "normalize_model_id", "args": ["tiny-4k"], "ok": "tiny-4-k"}
+{"fn": "prompt_budget", "args": ["tiny-4k", "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": null}
+{"fn": "find_model_context_limits", "args": ["tiny-4k"], "ok": null}
+{"fn": "prompt_budget", "args": ["tiny-4k", "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": null}
+{"fn": "estimate_token_range", "args": ["中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"], "ok": {"$tuple": [2800, 6000]}}
+{"fn": "prompt_budget", "args": ["tiny-4k", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null}

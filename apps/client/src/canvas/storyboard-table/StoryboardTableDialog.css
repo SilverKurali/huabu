@@ -1,0 +1,485 @@
+/*
+ * 分镜表的局部样式。
+ *
+ * 只做布局与可读性：颜色/字号/圆角全走既有主题 token，不新增颜色体系。
+ * 三个宽度（1000 / 1280 / 1440）都要可用：面板吃满可用宽度但封顶，
+ * 表格在自己的容器里横竖滚动，页面本身绝不溢出。
+ */
+
+.sbt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6, 24px);
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+.sbt-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 14px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--float-bg, #191e22);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+}
+.sbt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  /* 三个批量入口 + 摘要 + 关闭：窄屏时头部整体换行，功能一个都不丢 */
+  flex-wrap: wrap;
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-2, 8px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.sbt-head-main {
+  min-width: 0;
+}
+.sbt-title {
+  font-size: var(--fs-dialog-title, 18px);
+  letter-spacing: 0.2px;
+}
+.sbt-sub {
+  margin-top: 4px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.6;
+}
+.sbt-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* R14 起头部有三个批量入口：窄屏（1000 宽）时允许换行，
+     绝不能把「关闭」挤出可视区，也不让按钮文字被压成两行 */
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.sbt-summary {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  white-space: nowrap;
+}
+/* 预算预估：只是参考值，颜色比摘要弱一档，缺钱时才变红 */
+.sbt-budget {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sbt-budget-short {
+  color: var(--danger, #ef4444);
+}
+/* 生产线条：三段进度，下一步高亮 */
+.sbt-pipeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sbt-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--space-6, 24px);
+  padding: 0 8px;
+  border-radius: var(--radius-chip, 6px);;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+.sbt-stage:hover:not(:disabled) {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.sbt-stage:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.sbt-stage--done {
+  border-color: var(--success, #22c55e);
+  color: var(--success, #22c55e);
+}
+.sbt-stage--next {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: rgba(4, 202, 246, 0.12);
+}
+.sbt-stage-progress {
+  font-variant-numeric: tabular-nums;
+}
+.sbt-stage-cost,
+.sbt-stage-check,
+.sbt-stage-next {
+  font-size: 11px;
+  opacity: 0.85;
+}
+.sbt-link {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-control, 10px);
+  font-family: inherit;
+}
+.sbt-link:hover {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.sbt-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3, 12px) var(--space-4, 16px) var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sbt-notice {
+  border-radius: var(--radius-control, 10px);
+  padding: 8px 10px;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.sbt-notice[data-tone='error'] {
+  border-color: var(--danger, #ef4444);
+  color: var(--danger, #ef4444);
+}
+.sbt-confirm {
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--warning, #f59e0b);
+  padding: 10px 12px;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sbt-empty {
+  border: 1px dashed var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  padding: 22px 18px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.8;
+}
+.sbt-table-wrap {
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  overflow: auto;
+  max-height: 46vh;
+}
+.sbt-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sbt-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-node-sticky, 10);
+  background: var(--float-bg, #191e22);
+  text-align: left;
+  font-weight: 500;
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+.sbt-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+  vertical-align: top;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-primary, #f5f7fa);
+  overflow-wrap: anywhere;
+}
+.sbt-table tr.is-active td {
+  background: color-mix(in srgb, var(--brand, #04caf6) 8%, transparent);
+}
+.sbt-shot {
+  font-size: var(--fs-body, 14px);
+  color: var(--text-primary, #f5f7fa);
+  line-height: 1.5;
+}
+.sbt-dim {
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+}
+.sbt-thumb {
+  display: block;
+  width: 100%;
+  max-width: 132px;
+  height: 76px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+  object-fit: cover;
+  overflow: hidden;
+}
+.sbt-thumb--none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  text-align: center;
+  padding: 4px;
+}
+.sbt-status {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+  line-height: 1.7;
+}
+.sbt-status.sbt-dim {
+  color: var(--text-tertiary, #89949f);
+}
+.sbt-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.sbt-chip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sbt-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sbt-chip--brand {
+  border: none;
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+.sbt-chip--ghost {
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+.sbt-skipped {
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  padding: 10px 12px;
+}
+.sbt-skipped-title {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+  margin-bottom: 6px;
+}
+.sbt-skipped-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 18vh;
+  overflow-y: auto;
+}
+.sbt-skipped-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+.sbt-skipped-name {
+  color: var(--text-primary, #f5f7fa);
+}
+.sbt-editor {
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sbt-editor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sbt-editor-title {
+  font-size: var(--fs-body, 14px);
+}
+.sbt-conflict {
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--warning, #f59e0b);
+  background: color-mix(in srgb, var(--warning, #f59e0b) 10%, transparent);
+  padding: 8px 10px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-primary, #f5f7fa);
+  line-height: 1.7;
+}
+.sbt-warn {
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--warning, #f59e0b);
+  padding: 6px 10px;
+  font-size: var(--fs-meta, 12px);
+  color: var(--warning, #f59e0b);
+}
+.sbt-prompt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sbt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sbt-label {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-secondary, #b2bbc5);
+}
+.sbt-textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 8px 9px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+  font-family: inherit;
+  outline: none;
+}
+.sbt-textarea:focus {
+  border-color: var(--brand, #04caf6);
+}
+.sbt-textarea:disabled {
+  opacity: 0.6;
+}
+
+/* 窄窗口：两个提示词上下排，不横向挤压 */
+@media (max-width: 1100px) {
+.sbt-prompt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 760px) {
+.sbt-panel {
+    max-height: 92vh;
+  }
+.sbt-table-wrap {
+    max-height: 40vh;
+  }
+}
+/* ---------- 配音：表格里的真实台词 / 模型音色 / 状态 ---------- */
+
+.sbt-dub-text {
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+  color: var(--text-primary, #f5f7fa);
+  /* 长台词在表里只占两行，完整内容在 title 与音频节点上 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sbt-dub-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.sbt-audio {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: var(--space-8, 32px);
+  margin-top: 6px;
+}
+/* ---------- 配音：添加面板 ---------- */
+
+.sbt-dub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sbt-dub-grid .sbt-field--wide {
+  grid-column: 1 / -1;
+}
+.sbt-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  outline: none;
+}
+.sbt-input:focus {
+  border-color: var(--brand, #04caf6);
+}
+.sbt-input:disabled {
+  opacity: 0.6;
+}
+.sbt-textarea--short {
+  min-height: 92px;
+}
+
+/* 窄窗口：配音表单也上下排，不横向挤压 */
+@media (max-width: 1100px) {
+.sbt-dub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* 说话人 → 角色音色建议：一行弱提示 + 一个可点的动作，不抢正文的视线 */
+.sbt-suggest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* 行筛选：只影响视图，不改画布 */
+.sbt-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 12px 0;
+}
+.sbt-chip--on {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: rgba(4, 202, 246, 0.12);
+}
+.sbt-search {
+  width: 200px;
+  height: 26px;
+}

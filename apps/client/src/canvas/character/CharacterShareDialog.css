@@ -1,0 +1,330 @@
+/*
+ * 分享角色对话框样式（选卡片 → 答一句 → 结果预览）：只引用主题变量。
+ * 新增类名使用 .csd-* 前缀，避免与 ContactSheetDialog.css 的 .cs-* 碰撞。
+ */
+
+.cs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4, 16px);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.cs-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  max-width: 540px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: var(--space-5, 20px);
+  border: 1px solid var(--dialog-border, #ffffff1c);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--dialog-bg, #191e22);
+  color: var(--text-primary, #f5f7fa);
+  box-shadow: var(--dialog-shadow, 0 8px 24px rgb(0 0 0 / 32%));
+}
+
+.csd-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.cs-title {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.csd-sub {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.csd-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+.csd-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2, 8px);
+}
+
+@media (max-width: 520px) {
+  .csd-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.csd-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.csd-plan:hover:not(:disabled) {
+  border-color: var(--border-l2, #ffffff1c);
+  background: var(--surface-hover, #ffffff0f);
+}
+
+.csd-plan:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.csd-plan.is-active {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 7%, var(--canvas-node-bg, #171b1f));
+}
+
+.csd-plan-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.csd-plan.is-active .csd-plan-top {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+.csd-plan-name {
+  font-size: var(--fs-label, 13px);
+  font-weight: 500;
+}
+
+.csd-plan-check {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+
+.csd-plan-desc {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}
+
+.csd-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.csd-price-field {
+  margin-top: var(--space-1, 4px);
+}
+
+.csd-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.csd-label {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.csd-label--quiet {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.csd-limit {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.csd-input {
+  min-height: var(--control-h-form, 36px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--field-border, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--field-bg, #0d1114);
+  color: var(--field-fg, #f5f7fa);
+  font: inherit;
+  font-size: var(--fs-body, 14px);
+  outline: none;
+}
+
+.csd-input:focus {
+  border-color: var(--field-focus-border, #04caf6);
+}
+
+.csd-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+
+.csd-select {
+  width: 100%;
+}
+
+.csd-more {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--canvas-node-bg, #171b1f) 60%, transparent);
+}
+
+.csd-more > summary {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  list-style: none;
+}
+
+.csd-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.csd-more[open] > summary {
+  margin-bottom: var(--space-3, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.csd-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+
+.csd-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.csd-preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.csd-preview-title {
+  font-size: var(--fs-meta, 12px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.csd-preview-count {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.csd-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px);
+}
+
+.csd-chain-node {
+  padding: 2px var(--space-2, 8px);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.csd-chain-node--out {
+  border-color: var(--border-l2, #ffffff1c);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.csd-chain-sep {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.cs-error {
+  font-size: var(--fs-meta, 12px);
+  color: var(--danger, #ef4444);
+}
+
+.cs-success {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--success, #22c55e) 12%, transparent);
+  color: var(--success, #22c55e);
+  font-size: var(--fs-meta, 12px);
+}
+
+.cs-actions {
+  display: flex;
+  gap: var(--space-2, 8px);
+  justify-content: flex-end;
+  margin-top: var(--space-1, 4px);
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h, 34px);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  font-size: var(--fs-label, 13px);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cs-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+.cs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-btn--primary {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+}
+
+.cs-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover, #3fdafd);
+}
+
+.cs-btn--quiet {
+  border-color: var(--stroke-control, #89949f);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.cs-btn--quiet:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}

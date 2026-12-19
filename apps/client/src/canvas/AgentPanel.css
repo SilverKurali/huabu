@@ -1,0 +1,758 @@
+/* 画布助手：中性石墨层级、单一品牌青点缀，所有颜色沿用主题变量。 */
+
+.ap-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.ap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+.ap-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 7px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)), color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.ap-new:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.ap-new:disabled {
+  color: var(--text-tertiary, #89949f);
+  opacity: 0.45;
+  cursor: default;
+}
+.ap-head-note {
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.ap-model-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 0;
+  min-width: 0;
+}
+.ap-label {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.ap-hint {
+  padding: 8px 12px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary, #89949f);
+}
+/* 消息区独立滚动，输入区固定。 */
+.ap-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 12px;
+}
+.ap-empty {
+  display: flex;
+  flex-direction: column;
+  /*
+   * 面板高度不足时（1280×800、侧栏被压短），空态内容比列表高；
+   * 普通 center 会把它同时挤出上下两端，顶端标题被列表裁剪掉一半。
+   * safe center 在放不下时退化为从顶部排，保证标题与说明完整可读。
+   */
+  justify-content: safe center;
+  min-height: 100%;
+  padding: 12px 0;
+}
+.ap-empty-intro {
+  margin-bottom: var(--space-5, 20px);
+}
+.ap-empty-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  font-size: var(--fs-micro, 11px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.ap-empty-title {
+  margin: 0 0 6px;
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-heading, 18px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ap-empty-copy {
+  margin: 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.6;
+}
+/*
+ * 空态快捷入口：一行可换行的文字芯，不是卡片。
+ * 旧版是四张 48px 高的灰卡（图标块 + 箭头 + 边框），面板 320px 宽时空态一半被
+ * 「设置项列表」占掉；现在默认无边框无底色，悬停才浮一层，注意力回到标题与输入框。
+ */
+.ap-suggests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ap-suggests-label {
+  flex: 0 0 100%;
+  margin-bottom: 1px;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  letter-spacing: 0.04em;
+}
+.ap-suggest {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition:
+    color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.ap-suggest svg {
+  flex: 0 0 auto;
+  color: var(--text-tertiary, #89949f);
+  transition: color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.ap-suggest:hover:not(:disabled) {
+  border-color: var(--border-l1, #ffffff12);
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.ap-suggest:hover:not(:disabled) svg {
+  color: var(--text-secondary, #b2bbc5);
+}
+.ap-suggest:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+.ap-suggest:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+/* 说明「对话按画布保存」的行为，避免用户以为切走就丢了 */
+.ap-empty-note {
+  margin: 14px 0 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+}
+.ap-guide-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 2px 0;
+  border: none;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.ap-guide-link span {
+  color: var(--text-secondary, #b2bbc5);
+}
+.ap-guide-link:hover,
+.ap-guide-link:hover span {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+/* 消息 */
+.ap-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+.ap-msg--user {
+  align-items: flex-end;
+}
+.ap-msg--assistant {
+  align-items: flex-start;
+}
+.ap-role {
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+.ap-bubble {
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ap-msg--user .ap-bubble {
+  background: color-mix(in srgb, var(--brand, #04caf6) 18%, transparent);
+}
+.ap-ops {
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+.ap-planning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.ap-planning-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-control, 10px);
+  background: var(--brand, #04caf6);
+
+}
+/* 错误：与空态/消息分支无关，任何情况下都看得见 */
+.ap-error {
+  margin: 0 12px 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--danger, #ef4444) 40%, transparent);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, var(--danger, #ef4444) 8%, transparent);
+  color: var(--danger, #ef4444);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* 输入区：外壳、文本与工具三层分明，不用半透明或模糊。 */
+.ap-composer {
+  flex: 0 0 auto;
+  position: relative;
+  padding: 12px;
+  border-top: 1px solid var(--border-l2, #ffffff1c);
+  background: var(--float-bg, #191e22);
+}
+.ap-gate {
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--warning, #f59e0b);
+}
+.ap-mentions {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% - 6px);
+  max-height: 220px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-panel, #191e22);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+  z-index: var(--z-overlay, 90);
+}
+.ap-mentions-hint {
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+.ap-mention {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.ap-mention:hover,
+.ap-mention--active {
+  background: var(--surface-hover, #ffffff0f);
+}
+.ap-mention-kind {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-panel, #191e22);
+  color: var(--text-tertiary, #89949f);
+  font-size: 12px;
+}
+.ap-mention-thumb {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-control, 10px);
+  object-fit: cover;
+}
+.ap-mention-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ap-input-shell {
+  padding: 10px 10px 7px;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: var(--radius-md, 12px);
+  background: var(--canvas-node-bg, #171b1f);
+  transition: border-color var(--motion-instant, 100ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.ap-input-shell:focus-within {
+  border-color: color-mix(in srgb, var(--brand, #04caf6) 48%, var(--border-l2, #ffffff1c));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand, #04caf6) 8%, transparent);
+}
+.ap-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ap-attachment {
+  position: relative;
+}
+.ap-attachment-img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  object-fit: cover;
+}
+/* 移除附件：命中区域 var(--space-6, 24px)+，带明确 aria-label */
+.ap-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: var(--space-6, 24px);
+  height: var(--space-6, 24px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-l2, #ffffff1c);
+  border-radius: 50%;
+  background: var(--surface-panel, #191e22);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ap-remove:hover {
+  color: var(--text-primary, #f5f7fa);
+}
+.ap-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+}
+.ap-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+.ap-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-l1, #ffffff12);
+  min-width: 0;
+}
+.ap-mode-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+.ap-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ap-mode:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.ap-mode:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ap-mode-menu {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  width: 240px;
+  padding: 4px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-l2, #ffffff1c);
+  background: var(--surface-panel, #191e22);
+  box-shadow: 0 8px var(--space-6, 24px) rgba(0, 0, 0, 0.5);
+  z-index: var(--z-overlay, 90);
+}
+.ap-mode-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 7px 8px;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.ap-mode-item:hover,
+.ap-mode-item--active {
+  background: var(--surface-hover, #ffffff0f);
+}
+.ap-mode-label {
+  font-size: 13px;
+  color: var(--text-primary, #f5f7fa);
+}
+.ap-mode-hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-tertiary, #89949f);
+}
+.ap-attach {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ap-attach:hover:not(:disabled) {
+  background: var(--surface-hover, #ffffff0f);
+  color: var(--text-primary, #f5f7fa);
+}
+.ap-attach:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ap-attach-busy {
+  color: var(--brand-ink, var(--brand, #04caf6));
+}
+.ap-tools-spacer {
+  flex: 1;
+}
+.ap-refcount {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--brand-ink, var(--brand, #04caf6));
+  white-space: nowrap;
+}
+.ap-send {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control, 10px);
+  background: var(--controls-bg, #20262b);
+  color: var(--text-tertiary, #89949f);
+  cursor: default;
+}
+.ap-send:not(:disabled) {
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  cursor: pointer;
+}
+.ap-send:not(:disabled):hover {
+  background: var(--brand-hover, #3fdafd);
+}
+.ap-composer-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 2px 0;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.ap-composer-hint kbd {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font: inherit;
+}
+/* 统一焦点可见 */
+.ap-root :where(button, select, textarea):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 2px #04caf699);
+}
+
+/* 模型名只在选择器出现一次，结算信息独立成辅助行。 */
+.ap-model-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 12px 9px;
+  border-bottom: 1px solid var(--border-l1, #ffffff12);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.5;
+}
+.ap-model-cost {
+  flex: 0 0 auto;
+  color: var(--text-secondary, #b2bbc5);
+  white-space: nowrap;
+}
+.ap-model-note {
+  color: var(--text-tertiary, #89949f);
+  white-space: nowrap;
+}
+/* ---------- 工具回执 / 越界说明 / 追问卡 / 删除确认（Agent 工具层） ---------- */
+
+/* 回执默认收起：展开时最多给 40vh，避免把侧栏顶飞 */
+.ap-receipts {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+.ap-receipts summary {
+  cursor: pointer;
+  user-select: none;
+}
+.ap-receipts ul {
+  margin: 4px 0 0;
+  padding: 0 0 0 14px;
+  max-height: 40vh;
+  overflow: auto;
+  list-style: none;
+}
+.ap-receipt {
+  display: flex;
+  gap: 6px;
+  padding: 3px 0;
+  line-height: 1.5;
+  color: var(--text-secondary, #b2bbc5);
+  overflow-wrap: anywhere;
+}
+.ap-receipt code {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.ap-receipt--bad {
+  color: var(--danger, #ef4444);
+}
+/* 被拒的操作：一眼能扫完，不做成弹窗 */
+.ap-blocked {
+  margin: 6px 0 0;
+  padding: 0 0 0 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--danger, #ef4444);
+}
+.ap-ask,
+.ap-delete {
+  margin: 8px 0 0;
+  padding: 10px;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  font-size: 12px;
+}
+.ap-ask-title,
+.ap-delete-title {
+  margin-bottom: 8px;
+  color: var(--text-secondary, #b2bbc5);
+  font-weight: 600;
+}
+.ap-ask-item {
+  display: block;
+  margin-bottom: 8px;
+}
+.ap-ask-q {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.ap-ask-req {
+  color: var(--danger, #ef4444);
+}
+.ap-ask-input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+}
+.ap-ask-select {
+  width: 100%;
+  height: var(--control-h-compact, 32px);
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: var(--field-bg, #0d1114);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+}
+.ap-ask-textarea {
+  resize: vertical;
+  min-height: 56px;
+}
+.ap-ask-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.ap-ask-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary, #b2bbc5);
+}
+.ap-ask-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+/* 费用提示要能看清：它说的是"再调用一次模型" */
+.ap-ask-hint {
+  flex: 1 1 140px;
+  color: var(--text-tertiary, #89949f);
+  line-height: 1.5;
+}
+.ap-ask-submit,
+.ap-delete-yes,
+.ap-delete-no {
+  padding: 4px 10px;
+  border: 1px solid var(--stroke-control, #89949f);
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  cursor: pointer;
+}
+.ap-ask-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ap-delete-yes {
+  border-color: var(--danger, #ef4444);
+  color: var(--danger, #ef4444);
+}
+.ap-delete-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.ap-delete-id {
+  color: var(--text-tertiary, #89949f);
+  font-size: 11px;
+}
+.ap-delete-note {
+  color: var(--text-secondary, #b2bbc5);
+}
+.ap-delete-note--bad {
+  color: var(--danger, #ef4444);
+}
+/* 未知态（请求超时）用警示色而不是危险色：它不是"失败了"，是"结果还不知道" */
+.ap-delete-note--warn {
+  color: var(--warning, #f59e0b);
+}
+.ap-answered {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+.ap-answered summary {
+  cursor: pointer;
+  user-select: none;
+}
+.ap-answered pre {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  color: var(--text-secondary, #b2bbc5);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ap-planning-dot {
+    animation: huabu-breathe calc(var(--motion-enter, 250ms) * 4) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) infinite;
+  }
+}

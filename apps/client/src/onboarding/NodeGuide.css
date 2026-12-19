@@ -1,0 +1,205 @@
+/* 节点图解弹窗：配色全部挂 CSS 变量，深浅主题跟随画布。 */
+
+.ng-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal, 80);
+}
+.ng-card {
+  width: min(760px, calc(100vw - 48px));
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  /* 与 SnapshotDialog 等弹窗同一套表面变量：深色主题下 --text-primary 是白字，
+     卡片必须用 --surface-raised，绝不能 fallback 成白底（白字白底全看不见） */
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+  border: 1px solid var(--border-l1, #ffffff12);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: 0 var(--space-6, 24px) 64px rgba(0, 0, 0, 0.28);
+  padding: 18px var(--space-5, 20px) 14px;
+}
+.ng-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ng-head h2 {
+  margin: 0;
+  font-size: var(--fs-dialog-title, 18px);
+  color: var(--text-primary, #f5f7fa);
+}
+.ng-close {
+  border: none;
+  background: transparent;
+  font-size: var(--fs-page-title, 22px);
+  line-height: 1;
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-control, 10px);
+}
+.ng-close:hover {
+  background: var(--controls-bg, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+.ng-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.ng-tab {
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  border-radius: var(--radius-chip, 6px);;
+  padding: 5px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ng-tab-active {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 8%, transparent);
+}
+.ng-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* 动画流水线的节点卡：底色比弹窗表面再抬一档 */
+.ng-demo-box {
+  fill: var(--controls-bg, #20262b);
+  stroke: var(--border-l1, #ffffff12);
+  stroke-width: 1.2;
+}
+.ng-source-box {
+  stroke: var(--brand, #04caf6);
+  stroke-width: 1.6;
+}
+.ng-demo-kind {
+  font-size: 11px;
+  fill: var(--text-tertiary, #89949f);
+}
+.ng-demo-name {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text-primary, #f5f7fa);
+}
+.ng-demo-sub {
+  font-size: var(--fs-micro, 11px);
+  fill: var(--text-tertiary, #89949f);
+}
+.ng-demo-edge {
+  fill: none;
+  stroke: var(--brand, #04caf6);
+  stroke-width: 1.6;
+  opacity: 0.55;
+  marker-end: url(#ng-arrow);
+}
+.ng-rule-edge {
+  fill: none;
+  stroke: var(--brand, #04caf6);
+  stroke-width: 1.6;
+  opacity: 0.6;
+}
+.ng-particle {
+  fill: var(--brand, #04caf6);
+}
+.ng-arrow-head {
+  fill: var(--brand, #04caf6);
+  opacity: 0.7;
+}
+.ng-edge-label {
+  font-size: 11px;
+  fill: var(--text-secondary, #b2bbc5);
+  /* 深色描边光晕：标签压在连线上也读得清 */
+  paint-order: stroke;
+  stroke: var(--surface-raised, #20262b);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.ng-caption,
+.ng-note {
+  font-size: var(--fs-label, 13px);
+  fill: var(--text-secondary, #b2bbc5);
+}
+/* 变暗但还要能读出「不能直接连」的说明，不能压到 0.2 一档 */
+.ng-dim {
+  opacity: 0.38;
+}
+/* 规则视图：左类型列表 + 右图 */
+.ng-rules {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.ng-kind-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.ng-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border-l1, #ffffff12);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  border-radius: var(--radius-control, 10px);
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  min-width: 96px;
+}
+.ng-chip-active {
+  border-color: var(--brand, #04caf6);
+  color: var(--brand-ink, var(--brand, #04caf6));
+  background: color-mix(in srgb, var(--brand, #04caf6) 8%, transparent);
+  font-weight: 600;
+}
+/* 各类型小圆点：与画布状态点的语汇一致，但按类型区分色相 */
+.ng-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.ng-dot-text { background: #6366f1; }
+.ng-dot-image { background: #10b981; }
+.ng-dot-video { background: #f59e0b; }
+.ng-dot-audio { background: #ec4899; }
+.ng-dot-transcribe { background: #14b8a6; }
+.ng-dot-script { background: #8b5cf6; }
+.ng-dot-character { background: #06b6d4; }
+.ng-dot-director { background: #64748b; }
+/* SVG 圆点版本：span 用 background，circle 用 fill */
+circle.ng-dot-text { fill: #6366f1; }
+circle.ng-dot-image { fill: #10b981; }
+circle.ng-dot-video { fill: #f59e0b; }
+circle.ng-dot-audio { fill: #ec4899; }
+circle.ng-dot-transcribe { fill: #14b8a6; }
+circle.ng-dot-script { fill: #8b5cf6; }
+circle.ng-dot-character { fill: #06b6d4; }
+circle.ng-dot-director { fill: #64748b; }
+.ng-footer {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 窄视口：规则视图的类型列表换行到图上方，别把图挤没了 */
+@media (max-width: 720px) {
+.ng-rules {
+    flex-direction: column;
+  }
+.ng-kind-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

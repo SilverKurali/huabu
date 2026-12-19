@@ -1,0 +1,101 @@
+diff -ruN --label a/photocraft --label b/photocraft a/photocraft b/photocraft
+--- a/photocraft
++++ b/photocraft
+@@ -36,7 +36,10 @@
+ js-sys = "0.3"
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "DomRect", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "Storage", "Event", "EventTarget", "MouseEvent", "PointerEvent", "BeforeUnloadEvent", "AbortController", "AbortSignal", "DomException", "Response", "IdbFactory", "IdbOpenDbRequest", "IdbDatabase", "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbObjectStore", "IdbCursor", "IdbCursorWithValue", "RequestInit", "RequestMode", "Navigator"] }
+ 
+-[dev-dependencies]
++# Work5 derived build: the interface-language request is applied through the app's own
++# `prefs.set` command, whose parameters are JSON.
+ serde_json = { workspace = true }
++
++[dev-dependencies]
+ photocraft-paint = { workspace = true }
+ photocraft-psd = { workspace = true }
+diff -ruN --label a/photocraft --label b/photocraft a/photocraft b/photocraft
+--- a/photocraft
++++ b/photocraft
+@@ -225,6 +225,9 @@
+         // Fetch now the fallbacks of the scripts the browser's languages use (an Arabic reader gets
+         // the Arabic font before typing); the rest is fetched when text or a font menu needs it.
+         served_fonts::request_for_languages(browser_languages().iter().map(String::as_str));
++        // Work5: the interface is Chinese by default, whatever the browser's languages are, so the
++        // Chinese fallback has to be on its way before the first frame draws a menu label.
++        served_fonts::request_for_languages(["zh-Hans", "zh-Hant"]);
+         ctx.request_repaint();
+     });
+ }
+@@ -320,6 +323,11 @@
+                 }
+             });
+         }
++        // Work5: the interface draws its own text, not through the document's font database, so a
++        // served face has to reach egui as well (that is the only CJK the web build can have).
++        for (family, bytes) in &arrived {
++            photocraft_ui_egui::cjk_fonts::install_served(ctx, &format!("served-{family}"), bytes.clone());
++        }
+         served_fonts::install(&mut self.app, arrived);
+     }
+ }
+@@ -336,6 +344,17 @@
+     }
+ 
+     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
++        // Work5: the host page asks for an interface language by setting
++        // `photocraft.language.request`; the app's own `prefs.set` applies and persists it, so a
++        // switch never reloads the page and never drops the open document.
++        if let Some(code) = take_language_request()
++            && self.app.session.prefs().interface.language != code
++        {
++            let params = serde_json::json!({ "values": { "interface.language": code } });
++            if let Err(e) = self.app.run("prefs.set", params) {
++                log::error!("couldn't apply the interface language: {e}");
++            }
++        }
+         let dropped = ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files));
+         if !dropped.is_empty() {
+             let names: Vec<String> =
+@@ -460,6 +479,18 @@
+ 
+ const PREFS_KEY: &str = "photocraft.preferences";
+ 
++/// Work5: the interface language the host page asks for, once (the key is consumed so the next
++/// frame does not repeat the write).
++fn take_language_request() -> Option<String> {
++    let store = local_storage()?;
++    let value = store.get_item(LANGUAGE_REQUEST_KEY).ok().flatten()?;
++    let _ = store.remove_item(LANGUAGE_REQUEST_KEY);
++    let code = value.trim().to_owned();
++    (!code.is_empty()).then_some(code)
++}
++
++const LANGUAGE_REQUEST_KEY: &str = "photocraft.language.request";
++
+ fn local_storage() -> Option<web_sys::Storage> {
+     web_sys::window()?.local_storage().ok().flatten()
+ }
+diff -ruN --label a/photocraft --label b/photocraft a/photocraft b/photocraft
+--- a/photocraft
++++ b/photocraft
+@@ -972,6 +972,20 @@
+     }
+ }
+ 
++/// Registers a host-served font file (the web build fetches these next to the page; see
++/// `crate::served_fonts`) as an interface fallback in both UI families.
++///
++/// A browser page has no system fonts and the web wasm embeds none of the craft faces, so a served
++/// file is the only way the interface itself — menus, panels, tooltips, dialogs — can draw Chinese.
++/// It is appended at the lowest priority, so Latin text keeps Inter and a face that arrives later
++/// never reflows existing labels.
++pub fn install_served(ctx: &egui::Context, name: &str, bytes: Vec<u8>) {
++    let families: Vec<InsertFontFamily> =
++        [FontFamily::Proportional, FontFamily::Monospace].into_iter().map(|family| InsertFontFamily { family, priority: FontPriority::Lowest }).collect();
++    ctx.add_font(FontInsert::new(name, FontData::from_owned(bytes), families));
++    ctx.request_repaint();
++}
++
+ /// Installs the lazy CJK and other-script fallback (system fonts; nothing on the web).
+ pub fn install(ctx: &egui::Context) {
+     install_with(ctx, Sources::system());

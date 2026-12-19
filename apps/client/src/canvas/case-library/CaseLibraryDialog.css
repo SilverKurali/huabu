@@ -1,0 +1,705 @@
+/*
+ * 案例库的局部样式：选卡片 → 答一句 → 结果预览，不做成表单。
+ *
+ * 只做布局与可读性：颜色/字号/圆角全部走既有主题 token，不新增一套配色，
+ * 也不引任何图标包（契约禁止新增依赖，封面占位就是一块空底色）。
+ * 品牌青只出现在两处：选中的分类 chip、右下角唯一的「插入到画布」。
+ * 三个宽度（1000 / 1280 / 1440）都要可用：面板吃满可用宽度但封顶，
+ * 卡片网格与详情栏各自滚动，页面本身绝不溢出。
+ */
+
+.cl-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6, 24px);
+  background: color-mix(in srgb, var(--canvas-bg, #101315) 72%, transparent);
+}
+
+.cl-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1180px, 100%);
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: var(--radius-node, 12px);
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  background: var(--surface-panel, #191e22);
+  box-shadow: 0 var(--space-6, 24px) 64px color-mix(in srgb, var(--canvas-bg, #101315) 82%, transparent);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif);
+}
+
+/* 顶部：标题 + 一句口语化副标题，右侧一个不起眼的「关闭」 */
+.cl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  padding: var(--space-4, 16px) var(--space-4, 16px) 0;
+}
+
+.cl-head-main {
+  min-width: 0;
+}
+
+.cl-title {
+  font-size: var(--fs-dialog-title, 18px);
+  letter-spacing: 0.2px;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-sub {
+  margin-top: var(--space-1, 4px);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-link {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-chip, 6px);
+  background: transparent;
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-micro, 11px);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cl-link:hover {
+  color: var(--text-primary, #f5f7fa);
+  border-color: var(--stroke-strong, #ffffff1c);
+}
+
+.cl-link:focus-visible,
+.cl-chip-btn:focus-visible,
+.cl-tab:focus-visible,
+.cl-card:focus-visible,
+.cl-cta:focus-visible,
+.cl-detail-link:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 2px;
+}
+
+/* 第 1 层：先挑一类，再挑一条。问句在上，数量与字数上限靠右淡字 */
+.cl-ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-bottom: 1px solid var(--stroke-subtle, #ffffff12);
+}
+
+.cl-find {
+  display: block;
+}
+
+.cl-ask-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+  margin-bottom: 5px;
+}
+
+.cl-ask-q {
+  font-size: var(--fs-label, 13px);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-ask-limit {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-find-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.cl-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  outline: none;
+}
+
+.cl-search-input:focus {
+  border-color: var(--stroke-emphasis, #ffffff2b);
+}
+
+.cl-search-input::placeholder {
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 分类 chip：横排、带数量；选中态品牌青描边 + 7% 品牌底（不加阴影、不加发光） */
+.cl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  /* 折叠态锁一行高：19 个分类全铺开要三行、最底下一行还是 8px 小字。
+     展开时由 .cl-tags--all 取消封顶，否则用户点了「更多分类」只看到一个 78px 滚动条。 */
+  max-height: 78px;
+  overflow-y: auto;
+}
+
+.cl-tags--all {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.cl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.cl-tab:hover {
+  border-color: var(--stroke-strong, #ffffff1c);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-tab[aria-pressed='true'] {
+  border-color: var(--brand, #04caf6);
+  background: color-mix(in srgb, var(--brand, #04caf6) 7%, var(--canvas-node-bg, #171b1f));
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-tab-count {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 次要动作：搜索/清空/翻页/重试，一律是安静的小 chip，不和主 CTA 抢强调 */
+.cl-chip-btn {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-micro, 11px);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cl-chip-btn:hover:not(:disabled) {
+  border-color: var(--stroke-strong, #ffffff1c);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 提示：一行字，不是一条横幅；错误只换字色 */
+.cl-notice {
+  margin: var(--space-3, 12px) var(--space-4, 16px) 0;
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+}
+
+.cl-notice[data-tone='ok'] {
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.cl-notice[data-tone='error'] {
+  color: var(--danger, #ef4444);
+}
+
+.cl-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(296px, 356px);
+  gap: var(--space-4, 16px);
+  min-height: 0;
+  padding: var(--space-3, 12px) var(--space-4, 16px) var(--space-4, 16px);
+}
+
+.cl-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.cl-state {
+  padding: var(--space-6, 24px) var(--space-2, 8px);
+  color: var(--text-tertiary, #89949f);
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.75;
+}
+
+.cl-state--error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-primary, #f5f7fa);
+}
+
+/* 案例卡：封面 + 标题 + 一句话 + 标签。卡片里不放任何输入框 */
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: var(--space-3, 12px);
+  margin: 0;
+  padding: 0 0 var(--space-3, 12px);
+  list-style: none;
+}
+
+.cl-card-item {
+  min-width: 0;
+}
+
+.cl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface-raised, #20262b);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.cl-card:hover {
+  border-color: var(--stroke-strong, #ffffff1c);
+}
+
+/* 选中态不用品牌青（一屏的品牌青留给分类 chip 和主 CTA），用一级描边 + 深底 + 右上角对勾 */
+.cl-card[aria-pressed='true'] {
+  border-color: var(--stroke-emphasis, #ffffff2b);
+  background: var(--surface-panel, #191e22);
+}
+
+.cl-card-check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--stroke-strong, #ffffff1c);
+  border-radius: 50%;
+  background: var(--canvas-node-bg, #171b1f);
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-micro, 11px);
+  line-height: 1;
+}
+
+.cl-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--canvas-node-bg, #171b1f);
+}
+
+.cl-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 无封面或加载失败：安静的石墨占位卡（无裂图、无渐变装饰） */
+.cl-cover-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 4px);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2, 8px);
+  border-bottom: 1px solid var(--border-l1, #ffffff12);
+  background: color-mix(in srgb, var(--surface-panel, #191e22) 70%, var(--canvas-node-bg, #171b1f));
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-cover-fallback-icon {
+  flex: 0 0 auto;
+  opacity: 0.72;
+}
+
+.cl-cover-fallback-label {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.4;
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 11px 12px;
+}
+
+.cl-card-name {
+  font-size: var(--fs-label, 13px);
+  line-height: 1.45;
+  color: var(--text-primary, #f5f7fa);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cl-card-note {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.55;
+  color: var(--text-tertiary, #89949f);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cl-card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-card-author {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-card-likes {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px);
+}
+
+.cl-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-chip, 6px);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.cl-tag-pill--sm {
+  padding: 1px 6px;
+}
+
+.cl-tag-more {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  margin-top: auto;
+  padding-top: var(--space-3, 12px);
+  border-top: 1px solid var(--stroke-subtle, #ffffff12);
+}
+
+.cl-pager-text {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 右侧：这一条讲什么 + 插入后画布上会出现什么 + 唯一主 CTA */
+.cl-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4, 16px);
+  border: 1px solid var(--stroke-subtle, #ffffff12);
+  border-radius: var(--radius-node, 12px);
+  background: var(--surface-raised, #20262b);
+}
+
+.cl-detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  flex: 1 1 auto;
+  padding: var(--space-6, 24px) var(--space-4, 16px);
+  text-align: center;
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-detail-empty-icon {
+  opacity: 0.72;
+}
+
+.cl-detail-empty-title {
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-label, 13px);
+  font-weight: 500;
+}
+
+.cl-detail-empty-desc {
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.75;
+}
+
+.cl-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.cl-detail-title {
+  font-size: var(--fs-body, 14px);
+  line-height: 1.5;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-detail-meta {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-detail-text {
+  margin: 0;
+  font-size: var(--fs-meta, 12px);
+  line-height: 1.75;
+  color: var(--text-secondary, #b2bbc5);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 可留空的细节：默认折叠，标题本身就是一句"可以不管" */
+.cl-more {
+  border: 0;
+  padding: 0;
+}
+
+.cl-more > summary {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cl-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cl-more[open] > summary {
+  margin-bottom: var(--space-2, 8px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.cl-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+.cl-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 原作链接：文案链接 + 一行说明，不做按钮，也不与主 CTA 抢强调 */
+.cl-src {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.cl-detail-link {
+  align-self: flex-start;
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--fs-meta, 12px);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cl-detail-note {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+  color: var(--text-tertiary, #89949f);
+}
+
+/* 结果预览：一条链路，替代原先那种"三行标签 + 三行内容"的读数表 */
+.cl-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding-top: var(--space-3, 12px);
+  border-top: 1px solid var(--stroke-subtle, #ffffff12);
+}
+
+.cl-preview-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+}
+
+.cl-preview-title {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+}
+
+.cl-preview-count {
+  margin-left: auto;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cl-chain-node {
+  max-width: 15em;
+  padding: 2px 8px;
+  border-radius: var(--radius-chip, 6px);
+  background: var(--controls-bg, #20262b);
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-secondary, #b2bbc5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-chain-node--case {
+  color: var(--text-primary, #f5f7fa);
+  /* 案例名可能很长（《长安异闻录》第一卷｜算命 之类），右边还有大片空白，
+     所以让它换行而不是打省略号——被截断的名字比多占一行更难读。 */
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.cl-chain-arrow {
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-preview-note {
+  font-size: var(--fs-micro, 11px);
+  line-height: 1.6;
+  color: var(--text-tertiary, #89949f);
+}
+
+.cl-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: var(--space-2, 8px);
+}
+
+/* 一屏唯一的主 CTA */
+.cl-cta {
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 10px);
+  padding: 8px 16px;
+  background: var(--brand, #04caf6);
+  color: var(--on-brand, #000000);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cl-cta:hover {
+  background: var(--brand-hover, #3fdafd);
+}
+
+/* 带流程的案例有两颗按钮：主按钮是「把整条流程放到画布」，
+   「只要提示词」是次要动作——用中性描边，不跟主按钮抢品牌青 */
+.cl-cta-quiet {
+  border: 1px solid var(--border-l3, #ffffff2b);
+  border-radius: var(--radius-control, 10px);
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text-secondary, #b2bbc5);
+  font-size: var(--fs-meta, 12px);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cl-cta-quiet:hover {
+  background: var(--surface-raised, #20262b);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.cl-cta-quiet:focus-visible {
+  outline: 2px solid var(--brand, #04caf6);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1080px) {
+  .cl-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cl-detail {
+    max-height: 52vh;
+  }
+}
+
+/* 折叠入口：和分类 chip 同款外观，但用虚线边区分"这是开关不是分类" */
+.cl-tab--more {
+  border-style: dashed;
+  color: var(--text-secondary, #b2bbc5);
+}
