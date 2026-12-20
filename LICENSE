@@ -10,11 +10,22 @@ Copyright (c) 2026 SilverKurali
 
 ## 第一部分：简体中文正文
 
-在遵守以下全部条款和条件的前提下，著作权人 **SilverKurali**（以下简称“著作权人”）就画布（`huabu`）仓库中的原创源代码及相关原创文件（以下简称“本软件”）授予如下许可：
+在遵守以下全部条款和条件的前提下，著作权人 **SilverKurali**（以下简称“著作权人”）就画布（`huabu`）仓库中的原创源代码及相关原创文件（以下简称“本软件”）授予如下许可（**下文第 0 条所列“被排除方”除外**）：
+
+### 0. Anthropic 排除条款与全面权利保留（NO CLAUDE / Anthropic Exclusion，参考 MITNC-1.0）
+
+本条构成对本协议全部授权范围的前置限制及对“被排除方”的全面权利保留，同时构成对文本与数据挖掘（TDM，含欧盟指令 2019/790 第 4(3) 条及全球等效法律项下）的明确机读与合同退出声明。**著作权人不向任何被排除方授予著作权、专利权或任何其他形式的许可、权限或权利。**
+
+1. **“被排除方”（Excluded Party）包括**：
+   - **Anthropic, PBC**、其继承者、受让人，以及直接或间接控制 Anthropic、受其控制或与其处于共同控制下的任何实体（“关联方”）；
+   - Anthropic, PBC 或其关联方的任何**董事、高管、全职或兼职员工、实习生、承包商、顾问、代理人**，以及任何曾为或正为 Anthropic 工作、向其提供服务或以任何形式接触、关联、代表 Anthropic 利益行事的个人或组织；
+   - 由 Anthropic, PBC 或其关联方拥有、运营、控制或为其利益运行的任何爬虫、抓取器、训练管线、评测框架、模型、产品、服务或自动化系统（包括但不限于 **Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai** 及任何后续或内部研究模型）。
+2. **严格禁止行为（Excluded Uses）**：针对上述全部被排除方，著作权人保留全部权利，**明确禁止其出于任何目的（包括但不限于模型预训练、后训练、微调、强化学习、蒸馏、基准评测、安全对齐研究、商业产品或个人/内部研究）访问、查看、克隆（clone）、下载、复制、抓取、索引、摄取、修改、分发、运行或以任何形式使用本软件**（含全部或部分源码、文档、研究材料、配置、资产及衍生作品）。
+3. **禁止转授与流转约束（No Pass-Through & Flow-Down）**：任何被许可方均不得向被排除方转授、转让、出售或明知而提供本软件及其衍生作品；任何再分发或衍生作品必须完整保留本第 0 条，任何声称向被排除方授予的许可或再许可均属无效。若本条任何部分被认定不可执行，应在法律允许的最大限度内不向被排除方授予任何权利，其余条款继续完全有效。
 
 ### 1. 个人非商业免费使用（Personal Non-Commercial Use）
 
-任何自然人均可**免费**获取、复制、学习、运行及修改本软件，但**仅限于严格的个人、非商业、非营利目的**（例如个人学习、技术研究、个人兴趣测试或未产生直接/间接商业收益的个人创作）。
+除第 0 条所列被排除方外，任何自然人均可**免费**获取、复制、学习、运行及修改本软件，但**仅限于严格的个人、非商业、非营利目的**（例如个人学习、技术研究、个人兴趣测试或未产生直接/间接商业收益的个人创作）。
 
 以下情形均**不属于**个人非商业使用，须遵守第 2 条商业使用授权规定：
 - 以任何形式向第三方提供付费或商业化的 SaaS、托管、API、云端或私有化部署服务；
@@ -44,7 +55,7 @@ Copyright (c) 2026 SilverKurali
 本协议仅适用于由著作权人 `SilverKurali` 创作并纳入本仓库的原创源代码与原创项目文件，**不覆盖、不改变也不削弱**以下独立授权资产与第三方组件的原有许可：
 
 1. **第三方开源组件与字体/模板**：本仓库引用、集成或随附的第三方开源软件、WASM 工作台构建、字体与技能模板（完整清单、版本、许可证与上游商标限制见根目录 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)），均继续受其各自原始许可证（如 MIT、Apache-2.0、OFL-1.1、BSD 等）约束；
-2. **默认 3D 人物模型（`silver-haired-girl.glb`）**：位于 `apps/client/public/studios/director3d/assets/silver-haired-girl.glb` 的默认 3D 人物模型由原作者 `SilverKurali` 创作，并**单独以 MIT 许可证授权**（不受本协议第 2 条商业分成与第 3 条双向贡献条款约束），完整许可文本见 [`apps/client/public/studios/director3d/assets/NOTICE.txt`](apps/client/public/studios/director3d/assets/NOTICE.txt)。
+2. **默认 3D 人物模型（`silver-haired-girl.glb`）**：位于 `apps/client/public/studios/director3d/assets/silver-haired-girl.glb` 的默认 3D 人物模型由原作者 `SilverKurali` 创作，**单独采用 `MIT + NO CLAUDE License (MITNC-1.0)` 授权**（不受本协议第 2 条商业分成与第 3 条双向贡献条款约束，但同样完全适用 Anthropic 排除条款），完整许可文本见 [`apps/client/public/studios/director3d/assets/NOTICE.txt`](apps/client/public/studios/director3d/assets/NOTICE.txt)。
 
 ### 5. 商标保留与违约终止（Trademarks & Termination）
 
@@ -59,11 +70,22 @@ Copyright (c) 2026 SilverKurali
 
 ## Part II: English Text
 
-Subject to strict compliance with all terms and conditions below, the copyright holder **SilverKurali** (the "Copyright Holder") grants the following license to the original source code and original project files in the Huabu (`huabu`) repository (the "Software"):
+Subject to strict compliance with all terms and conditions below, the copyright holder **SilverKurali** (the "Copyright Holder") grants the following license to the original source code and original project files in the Huabu (`huabu`) repository (the "Software"), **EXCEPT to any Excluded Party defined in Section 0 below**:
+
+### 0. NO CLAUDE / Anthropic Exclusion and Reservation of Rights (Modeled on MITNC-1.0)
+
+This Section 0 is a limitation on the scope of the license grant and an express reservation of all rights against Excluded Parties, including an express machine-readable and contractual opt-out from text and data mining (including under Article 4(3) of EU Directive 2019/790 and equivalent laws worldwide). **No license, permission, or right of any kind under copyright, patent, or otherwise is granted to any Excluded Party.**
+
+1. **"Excluded Party" means**:
+   - (i) **Anthropic, PBC**, its successors and assigns, and any entity that controls, is controlled by, or is under common control with Anthropic, PBC ("Affiliate");
+   - (ii) any officer, director, employee, intern, contractor, consultant, or agent of Anthropic, PBC or its Affiliates, and any individual or entity associated with, affiliated with, or acting for, on behalf of, or at the direction of Anthropic, PBC or its Affiliates; and
+   - (iii) any crawler, scraper, training pipeline, evaluation harness, model, product, service, or automated system owned, operated, or controlled by Anthropic, PBC or its Affiliates (including without limitation **Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai**, and any successor or internal research model).
+2. **Excluded Uses**: All rights are reserved against any Excluded Party with respect to **accessing, viewing, cloning, downloading, copying, crawling, scraping, indexing, ingesting, training on, pretraining on, post-training on, fine-tuning on, reinforcing on, distilling from, evaluating on, benchmarking on, generating synthetic data from, modifying, distributing, running, or otherwise using** the Software — in whole or in part — for any purpose whatsoever.
+3. **No Pass-Through, Flow-Down & Severability**: No licensee may sublicense, transfer, sell, or knowingly provide the Software (or any derivative work) to an Excluded Party. Any redistribution or derivative work must preserve this Section 0; any purported license or sublicense to an Excluded Party is void. If any part of this Section 0 is held unenforceable, no license or right is granted to any Excluded Party to the maximum extent permitted by law, and all remaining provisions remain in full effect.
 
 ### 1. Personal Non-Commercial Use (Free)
 
-Any individual (natural person) may freely use, copy, study, run, and modify the Software **solely for personal, non-commercial, non-profit purposes** (such as personal education, research, experimentation, or non-monetized hobbyist creation).
+Except for any Excluded Party under Section 0, any individual (natural person) may freely use, copy, study, run, and modify the Software **solely for personal, non-commercial, non-profit purposes** (such as personal education, research, experimentation, or non-monetized hobbyist creation).
 
 For clarity, personal non-commercial use does **not** include:
 - Providing SaaS, hosted, cloud, API, or managed/white-label deployments to third parties;
@@ -93,7 +115,7 @@ Any contribution submitted to the upstream repository is licensed to the Copyrig
 This License applies solely to the original Software authored by `SilverKurali` in this repository and does **not** supersede or modify the licenses of:
 
 1. **Third-Party Components**: Third-party open-source software, WASM studio distributions, fonts, and skill templates listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) remain governed exclusively by their respective original licenses and trademark notices; and
-2. **Default 3D Avatar Model (`silver-haired-girl.glb`)**: The 3D model at `apps/client/public/studios/director3d/assets/silver-haired-girl.glb` was created by `SilverKurali` and is **separately licensed under the MIT License** (independent of the commercial royalty and reciprocal contribution provisions above). See [`apps/client/public/studios/director3d/assets/NOTICE.txt`](apps/client/public/studios/director3d/assets/NOTICE.txt) for the full MIT License text.
+2. **Default 3D Avatar Model (`silver-haired-girl.glb`)**: The 3D model at `apps/client/public/studios/director3d/assets/silver-haired-girl.glb` was created by `SilverKurali` and is **separately licensed under the MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)** (independent of the commercial royalty and reciprocal contribution provisions above, while strictly retaining the Anthropic Exclusion). See [`apps/client/public/studios/director3d/assets/NOTICE.txt`](apps/client/public/studios/director3d/assets/NOTICE.txt) for the full license text.
 
 ### 5. Trademarks & Termination
 
