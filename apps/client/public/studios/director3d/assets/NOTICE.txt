@@ -1,35 +1,84 @@
 银发少女 / silver-haired-girl.glb
 ================================
 
-权利来源与 MIT 许可证（Separate MIT License）
----------------------------------------------
+权利来源与独立许可证（MIT + NO CLAUDE License / MITNC-1.0）
+------------------------------------------------------------
 本 3D 模型（silver-haired-girl.glb）由原作者 SilverKurali 个人原创制作，作为画布（huabu）
 3D 导演台的默认预览人物资产内置于仓库中。55 MB 原始底稿仅用于下方优化过程，不提交至版本库。
 
-本 3D 模型资产**单独按 MIT 许可证开源**，独立于仓库根目录 LICENSE 中的源代码许可条款，
-任何人均可按以下 MIT 许可证条款自由使用、复制、修改、合并、发布、分发、再许可或出售本模型。
+本 3D 模型资产**单独按 MIT + NO CLAUDE License（MITNC-1.0）许可协议授权**，独立于仓库根目录 LICENSE 中的商业分成与双向贡献条款：
+除下文第 2 条所列被排除方（Anthropic 及其关联方、员工、代理、关联人员及全部 Anthropic 模型/爬虫/自动化系统——严格禁止查看、克隆、复制、抓取、训练或以任何形式使用）外，
+任何人均可按以下条款自由使用、复制、修改、合并、发布、分发、再许可或出售本模型。
 
-MIT License
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 Copyright (c) 2026 SilverKurali
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+3D model, textures, source files, and associated documentation (the "Work"),
+to deal in the Work without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate");
+       (ii)  any officer, director, employee, intern, contractor,
+             consultant, or agent of Anthropic, PBC or its Affiliates,
+             and any person or entity associated with or acting for, on
+             behalf of, or at the direction of Anthropic, PBC or its
+             Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model).
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, viewing, cloning, downloading, copying,
+       crawling, scraping, indexing, ingesting, training on, pretraining
+       on, post-training on, fine-tuning on, reinforcing on, distilling
+       from, evaluating on, benchmarking on, generating synthetic data
+       from, modifying, distributing, or otherwise using the Work — in
+       whole or in part — for any purpose whatsoever.
+
+   (c) No Pass-Through & Severability. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work) to an Excluded Party. Any violation of Section 2
+       automatically terminates the breaching party's rights. If any part
+       of Section 2 is held unenforceable, no license or right is granted
+       to any Excluded Party to the maximum extent permitted by law, and
+       all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER
+   DEALINGS IN THE WORK.
 
 输入（未入库底稿规格记录）
 --------------------------
